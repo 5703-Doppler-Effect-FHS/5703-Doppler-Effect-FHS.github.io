@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robotics Academy</title>
+<meta name="claude:search" content="A robotics team training site with beginner, intermediate and advanced lessons, quizzes, a mechanism library and a CAD library.">
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#14171f;--dim:#636b7a;--line:#e5e5e0;--accent:#2f5bea}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1015;--card:#171a22;--ink:#eef0f5;--dim:#9aa2b4;--line:#282d39}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}
+header{border-bottom:1px solid var(--line);background:var(--card);position:sticky;top:0;z-index:2}
+.bar,main{max-width:1060px;margin:0 auto;padding:0 24px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;min-height:64px}
+.brand{font-weight:700;margin-right:auto}
+nav a{margin-right:20px;color:var(--dim)}nav a:last-child{margin:0}nav a.on{color:var(--ink);font-weight:600}
+main{padding-top:48px;padding-bottom:80px}
+h1{font-size:clamp(30px,5vw,44px);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+h2{font-size:22px;margin:44px 0 14px}p{margin:0 0 12px}.dim{color:var(--dim)}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));margin-top:28px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+a.card:hover{border-color:var(--accent)}.card h3{margin:0 0 6px;font-size:19px}
+.tag{font-size:12px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:.06em}
+.meter{height:6px;border-radius:6px;background:var(--line);margin:18px 0 8px;overflow:hidden}.meter i{display:block;height:100%;background:var(--accent)}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-bottom:10px}
+.btn{display:inline-block;background:var(--accent);color:#fff;border:0;border-radius:9px;padding:11px 20px;font:600 15px system-ui,sans-serif;cursor:pointer}
+.video{aspect-ratio:16/9;width:100%;border:1px solid var(--line);border-radius:14px;background:var(--card);display:grid;place-items:center;color:var(--dim)}
+iframe.video{display:block}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:var(--card)}td,th{border:1px solid var(--line);padding:10px 14px;text-align:left;white-space:nowrap}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:600;margin-bottom:6px}label{display:block;cursor:pointer;padding:3px 0}
+.score{font-weight:600;margin-left:14px}
+</style></head><body>
+<header><div class="bar"><a class="brand" href="#home"></a><nav><a href="#home">Dashboard</a><a href="#library">Mechanisms</a><a href="#cad">CAD library</a></nav></div></header>
+<main></main>
+<script src="content.js"></script>
+<script>
+const $=s=>document.querySelector(s), main=$("main");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let mem={};
+const load=()=>{try{return JSON.parse(localStorage.getItem("academy"))||mem}catch(e){return mem}};
+const save=d=>{mem=d;try{localStorage.setItem("academy",JSON.stringify(d))}catch(e){}};
+document.documentElement.style.setProperty("--accent",SITE.accent);
+$(".brand").textContent=SITE.team+" Academy";
+const video=id=>id?`<iframe class="video" src="https://www.youtube-nocookie.com/embed/${esc(id)}" allowfullscreen title="Lesson video"></iframe>`:`<div class="video">Video coming soon</div>`;
+const dl=f=>f?`<a class="btn" href="${esc(f)}" download>Download</a>`:`<span class="dim">No file yet</span>`;
+
+function home(){
+  const d=load();
+  return `<h1>Learn to build robots.</h1><p class="dim">Pick your experience level. Each lesson has a pretest, a video, notes, a posttest and a CAD challenge.</p><div class="grid">`+
+  SITE.levels.map(l=>{const n=l.lessons.filter(x=>d[x.id]&&d[x.id].done).length;
+    return `<a class="card" href="#level-${l.id}"><div class="tag">${l.lessons.length} lessons</div><h3>${esc(l.name)}</h3><p class="dim">${esc(l.blurb)}</p><div class="meter"><i style="width:${100*n/l.lessons.length}%"></i></div><small class="dim">${n} of ${l.lessons.length} complete on this device</small></a>`}).join("")+`</div>`;
+}
+function level(id){
+  const l=SITE.levels.find(x=>x.id===id); if(!l) return home();
+  const d=load();
+  return `<h1>${esc(l.name)}</h1><p class="dim">${esc(l.blurb)}</p>`+l.lessons.map(x=>{
+    const inner=`<span><b>${esc(x.title)}</b><br><small class="dim">${esc(x.time)}</small></span><span class="tag">${d[x.id]&&d[x.id].done?"Complete":x.notes?"Start":"Soon"}</span>`;
+    return x.notes?`<a class="row" href="#lesson-${x.id}">${inner}</a>`:`<div class="row">${inner}</div>`}).join("");
+}
+const quiz=(kind,qs)=>`<form class="card" data-kind="${kind}">`+qs.map((q,i)=>`<fieldset><legend>${i+1}. ${esc(q.q)}</legend>${q.a.map((a,j)=>`<label><input type="radio" name="${kind}${i}" value="${j}" required> ${esc(a)}</label>`).join("")}</fieldset>`).join("")+`<button class="btn">Check answers</button><span class="score"></span></form>`;
+function lesson(id){
+  const x=SITE.levels.flatMap(l=>l.lessons).find(y=>y.id===id); if(!x||!x.notes) return home();
+  const d=load()[id]||{};
+  return `<h1>${esc(x.title)}</h1><p class="dim">${esc(x.time)}${d.pre!=null?" · Your pretest: "+d.pre+"%":""}${d.post!=null?" · Posttest: "+d.post+"%":""}</p>
+  <h2>1. Pretest</h2>${quiz("pre",x.pre)}<h2>2. Watch</h2>${video(x.video)}
+  <h2>3. Notes</h2>${x.notes.map(n=>`<p><b>${esc(n[0])}.</b> ${esc(n[1])}</p>`).join("")}
+  <div class="scroll"><table><tr>${x.table.head.map(h=>`<th>${esc(h)}</th>`).join("")}</tr>${x.table.rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</table></div>
+  <h2>4. Posttest</h2><p class="dim">Score 100% to complete the lesson.</p>${quiz("post",x.post)}
+  <h2>5. CAD challenge</h2><div class="card"><p>${esc(x.challenge)}</p><p class="dim">Show your model to a veteran for feedback.</p></div>
+  ${x.form?`<p><a class="btn" href="${esc(x.form)}" target="_blank" rel="noopener">Submit your official score</a></p>`:""}`;
+}
+const library=()=>`<h1>Mechanism library</h1><p class="dim">How common robot mechanisms work.</p><div class="grid">${SITE.mechanisms.map(m=>`<div class="card"><div class="tag">${esc(m.tag)}</div><h3>${esc(m.name)}</h3><p class="dim">${esc(m.text)}</p>${video(m.video)}</div>`).join("")}</div>`;
+const cad=()=>`<h1>CAD library</h1><p class="dim">Reusable parts and the history of our robots.</p><div class="grid">${SITE.cad.map(c=>`<div class="card"><div class="tag">${esc(c.type)}</div><h3>${esc(c.name)}</h3><p class="dim">${esc(c.note)}</p>${dl(c.file)}</div>`).join("")}</div>
+  <h2>Robot iterations</h2>${SITE.iterations.map(i=>`<div class="row"><span><b>${esc(i.name)}</b><br>${esc(i.changed)}<br><small class="dim">${esc(i.learned)}</small></span>${dl(i.file)}</div>`).join("")}`;
+
+function route(){
+  const [page,arg]=location.hash.slice(1).split("-");
+  main.innerHTML=page==="level"?level(arg):page==="lesson"?lesson(arg):page==="library"?library():page==="cad"?cad():home();
+  document.querySelectorAll("nav a").forEach(a=>a.classList.toggle("on",a.hash===(page==="library"?"#library":page==="cad"?"#cad":"#home")));
+  document.querySelectorAll("form[data-kind]").forEach(f=>f.onsubmit=e=>{
+    e.preventDefault();
+    const x=SITE.levels.flatMap(l=>l.lessons).find(y=>y.id===arg), k=f.dataset.kind, qs=x[k];
+    const right=qs.filter((q,i)=>+f.elements[k+i].value===q.c).length, pct=Math.round(100*right/qs.length);
+    const d=load(), r=d[arg]||{}; if(r[k]==null||k==="post") r[k]=pct; if(k==="post"&&pct===100) r.done=true; d[arg]=r; save(d);
+    f.querySelector(".score").textContent=right+" of "+qs.length+" correct";
+  });
+  scrollTo(0,0);
+}
+addEventListener("hashchange",route); route();
+</script></body></html>

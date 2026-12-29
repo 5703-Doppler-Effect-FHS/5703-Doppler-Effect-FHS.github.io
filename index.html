@@ -532,4 +532,6 @@ function route(){
 }
 ["practice-drawings.js","practice-drawings2.js","practice-drawings3.js"].forEach(f=>{const t=document.createElement("script");t.src=f;t.async=false;if(f.endsWith("3.js"))t.onload=()=>{if(/^#practice-./.test(location.hash))route()};document.body.append(t)});
 addEventListener("hashchange",route); addEventListener("members",paintWho); addEventListener("members",()=>{const h=location.hash;if(!h||h==="#home")decorate()}); route(); Members.sync(true);
-</script></body></html>
+</script>
+<script defer src="./shop-photos.js"></script>
+</body></html>

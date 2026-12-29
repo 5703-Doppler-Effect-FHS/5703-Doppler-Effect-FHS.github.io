@@ -13,8 +13,8 @@ function doPost(e) {
   try {
     lock.waitLock(20000);
     const b = JSON.parse(e.postData.contents);
-    const run = {join: join, signin: signin, sync: sync, team: team, totals: totals, review: review, gallery: gallery, upload: upload, file: file, unshare: unshare}[b.a];
-    if (!run || !Object.prototype.hasOwnProperty.call({join:1,signin:1,sync:1,team:1,totals:1,review:1,gallery:1,upload:1,file:1,unshare:1}, b.a)) fail("Unknown request.");
+    const run = {events: events, report: report, stats: stats, join: join, signin: signin, sync: sync, team: team, totals: totals, review: review, gallery: gallery, upload: upload, file: file, unshare: unshare}[b.a];
+    if (!run || !Object.prototype.hasOwnProperty.call({events:1,report:1,stats:1,join:1,signin:1,sync:1,team:1,totals:1,review:1,gallery:1,upload:1,file:1,unshare:1}, b.a)) fail("Unknown request.");
     out = run(b);
     out.ok = true;
   } catch (x) {
@@ -41,7 +41,7 @@ function tab(name, head) {
 }
 const members = () => tab("Members", ["id","name","joined","salt","pinHash","token","wrong","lockedUntil","data"]);
 const scores = () => tab("Scores", ["time","id","name","type","what","score"]);
-const reviewTab = () => tab("Reviews", ["id","date","lesson","stars","why","improve"]);
+const reviewTab = () => tab("Reviews", ["id","date","lesson","stars","why","improve","tags"]);
 function body(s) { const n = s.getLastRow() - 1; return n > 0 ? s.getRange(2, 1, n, s.getLastColumn()).getValues() : []; }
 
 function hex(text) {
@@ -127,15 +127,15 @@ function review(b) {
   // a leading = + - @ would be read as a formula by the sheet
   const clean = x => String(x || "").slice(0, 600).replace(/^([=+\-@])/, "'$1");
   if (!/^[a-z0-9]{1,12}-\d{1,2}$/.test(lesson) || !/^[a-z0-9]{1,12}$/.test(rid) || !(stars >= 0.5 && stars <= 5 && stars * 2 % 1 === 0)) fail("That review could not be read.");
-  if (!clean(b.why).trim() || !clean(b.better).trim()) fail("That review could not be read.");
+  const tags = (Array.isArray(b.tags) ? b.tags : []).filter(t => REVIEW_TAGS.indexOf(t) >= 0).join("; ");
   const s = reviewTab();
   if (body(s).some(r => r[0] === rid)) return {};
   const date = Utilities.formatDate(new Date(), "UTC", "yyyy-MM-dd");
-  s.getRange(s.getLastRow() + 1, 1, 1, 6).setNumberFormat("@").setValues([[rid, date, lesson, String(stars), clean(b.why), clean(b.better)]]);
+  s.getRange(s.getLastRow() + 1, 1, 1, 7).setNumberFormat("@").setValues([[rid, date, lesson, String(stars), clean(b.why), clean(b.better), tags]]);
   cache.put("reviews", String(n + 1), 3600);
   return {};
 }
-const allReviews = () => body(reviewTab()).map(r => ({t: r[1], lesson: r[2], stars: Number(r[3]), why: r[4], better: r[5]}));
+const allReviews = () => body(reviewTab()).map(r => ({t: r[1], lesson: r[2], stars: Number(r[3]), why: r[4], better: r[5], tags: r[6] || ""}));
 function profileOf(text) { try { return JSON.parse(text || "{}").profile || null; } catch (x) { return null; } }
 
 const allRows = () => body(scores()).map(r => ({m: r[1], t: r[0], k: r[3], i: r[4], s: Number(r[5])}));
@@ -205,4 +205,162 @@ function unshare(b) {
   DriveApp.getFileById(d.v[8]).setTrashed(true);
   designs().deleteRow(d.row);
   return {};
+}
+
+// ---------- site counts, problem reports and the dashboards ----------
+// Events hold a random browser id, never a name, an account or an IP address.
+const SEASON_START = "2026-08-01"; // change this each season
+const REVIEW_TAGS = ["Easy to Follow","Helpful Video","Useful Example","Too Difficult","Too Easy","Needs More Examples","Confusing Explanation","Incorrect Information","Broken Feature","Other"];
+const EVENT_TYPES = ["session","view","time","lesson","model","lab","cad_open","video_start","video_done","download","error","report","complete","search","search_none"].concat(KINDS);
+const eventTab = () => tab("Events", ["time","browser","session","type","item","value"]);
+const reportTab = () => tab("Reports", ["id","time","page","kind","text"]);
+const safe = (x, n) => String(x || "").slice(0, n).replace(/^([=+\-@])/, "'$1");
+
+function events(b) {
+  const anon = String(b.anon || ""), rows = Array.isArray(b.rows) ? b.rows.slice(0, 100) : [];
+  if (!/^[a-z0-9]{10}$/.test(anon)) fail("Bad request.");
+  const cache = CacheService.getScriptCache();
+  const mine = Number(cache.get("ev-" + anon) || 0), all = Number(cache.get("ev-all") || 0);
+  if (mine >= 1000 || all >= 20000) fail("Too many events right now.");
+  const seen = cache.getAll(rows.map(r => "e-" + (r && r.id))), add = [], marks = {};
+  const now = Date.now();
+  rows.forEach(r => {
+    if (!r || !/^[a-z0-9]{10}$/.test(r.id) || seen["e-" + r.id] || marks["e-" + r.id]) return;
+    if (EVENT_TYPES.indexOf(r.e) < 0 || !/^[a-z0-9]{10}$/.test(r.s) || !/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(r.t)) return;
+    const when = Date.parse(r.t);
+    if (!(when < now + 864e5 && when > now - 30 * 864e5)) return;
+    const item = String(r.k || "");
+    if (!/^[A-Za-z0-9_.:\- ]{0,60}$/.test(item)) return;
+    const v = r.v === "" || r.v == null ? "" : Math.round(Number(r.v));
+    if (v !== "" && !(v >= 0 && v <= 100000)) return;
+    marks["e-" + r.id] = "1";
+    add.push([r.t, anon, r.s, r.e, safe(item, 60), String(v)]);
+  });
+  if (add.length) {
+    const s = eventTab();
+    s.getRange(s.getLastRow() + 1, 1, add.length, 6).setNumberFormat("@").setValues(add);
+    cache.putAll(marks, 21600);
+    cache.put("ev-" + anon, String(mine + add.length), 3600);
+    cache.put("ev-all", String(all + add.length), 3600);
+  }
+  return {};
+}
+
+function report(b) {
+  const cache = CacheService.getScriptCache(), n = Number(cache.get("reports") || 0);
+  if (n >= 60) fail("Too many reports right now. Try again later.");
+  const rid = String(b.rid || ""), page = String(b.page || ""), text = String(b.text || "").trim();
+  if (!/^[a-z0-9]{10}$/.test(rid) || !/^[A-Za-z0-9_\-]{1,60}$/.test(page) || text.length < 5) fail("That report could not be read.");
+  const s = reportTab();
+  if (body(s).some(r => r[0] === rid)) return {};
+  s.getRange(s.getLastRow() + 1, 1, 1, 5).setNumberFormat("@").setValues([[rid, new Date().toISOString(), page, safe(b.kind, 60), safe(text, 600)]]);
+  cache.put("reports", String(n + 1), 3600);
+  return {};
+}
+
+// group helpers
+function tally(list, key) { const o = {}; list.forEach(x => { const k = key(x); if (k !== "" && k != null) (o[k] = o[k] || []).push(x); }); return o; }
+const uniq = list => Object.keys(list.reduce((o, x) => { o[x] = 1; return o; }, {})).length;
+const mean = list => list.length ? Math.round(10 * list.reduce((a, b) => a + b, 0) / list.length) / 10 : null;
+const eventRows = () => body(eventTab()).map(r => ({t: r[0], a: r[1], s: r[2], e: r[3], k: r[4], v: r[5] === "" ? null : Number(r[5])}));
+const finished = e => (e.e === "complete") || (e.e === "check" && e.v >= 75);
+
+function publicNumbers(ev) {
+  const of = t => ev.filter(e => e.e === t);
+  const stars = body(reviewTab()).map(r => Number(r[3])).filter(n => n > 0);
+  const skills = allRows().filter(r => r.k === "skill" && r.s >= 80);
+  return {
+    since: ev.length ? ev.reduce((m, e) => e.t < m ? e.t : m, ev[0].t).slice(0, 10) : "",
+    views: of("view").length, sessions: uniq(ev.map(e => e.s)), people: uniq(ev.map(e => e.a)),
+    lessonsDone: uniq(ev.filter(finished).map(e => e.a + "|" + e.k)),
+    units: uniq(ev.filter(e => e.e === "post" && e.v >= 80).map(e => e.a + "|" + e.k)),
+    assessments: of("pre").length + of("post").length,
+    cadPassed: uniq(ev.filter(e => e.e === "cad" && e.v >= 90).map(e => e.a + "|" + e.k)),
+    downloads: of("download").length,
+    skills: uniq(skills.map(r => r.m + "|" + r.i)),
+    reviews: stars.length, rating: mean(stars)
+  };
+}
+
+function stats(b) {
+  if (!b.code) {
+    const cache = CacheService.getScriptCache(), old = cache.get("public");
+    if (old) return {public: JSON.parse(old)};
+    const p = publicNumbers(eventRows());
+    cache.put("public", JSON.stringify(p), 600);
+    return {public: p};
+  }
+  checkCode(b.code, COACH_CODE, "coach");
+  const ev = eventRows(), now = new Date(), day = d => d.toISOString().slice(0, 10), back = n => day(new Date(now.getTime() - n * 864e5));
+  const range = String(b.range || "30"), valid = x => /^\d{4}-\d\d-\d\d$/.test(x);
+  let from = range === "today" ? day(now) : range === "7" ? back(6) : range === "30" ? back(29) : range === "season" ? SEASON_START : "2000-01-01", to = day(now);
+  if (range === "custom") { from = valid(b.from) ? b.from : back(29); to = valid(b.to) ? b.to : day(now); }
+  const inside = t => { const d = String(t).slice(0, 10); return d >= from && d <= to; };
+  const e = ev.filter(x => inside(x.t)), of = t => e.filter(x => x.e === t);
+  const span = Math.round((Date.parse(to) - Date.parse(from)) / 864e5) + 1;
+  const pFrom = day(new Date(Date.parse(from) - span * 864e5));
+  const prev = range === "all" ? [] : ev.filter(x => x.t.slice(0, 10) >= pFrom && x.t.slice(0, 10) < from);
+  const totalsOf = l => ({views: l.filter(x => x.e === "view").length, sessions: uniq(l.map(x => x.s)), people: uniq(l.map(x => x.a)),
+    minutes: Math.round(l.filter(x => x.e === "time").reduce((n, x) => n + x.v, 0) / 60)});
+  const active = n => uniq(ev.filter(x => x.t.slice(0, 10) >= back(n - 1)).map(x => x.a));
+  const rows = (o, f, sort, max) => Object.keys(o).map(k => [k].concat(f(o[k], k))).sort((a, c) => c[sort || 1] - a[sort || 1]).slice(0, max || 25);
+  const count = (l, max) => rows(tally(l, x => x.k), v => [v.length], 1, max);
+
+  const scoreRows = allRows().filter(r => inside(r.t));
+  const rev = body(reviewTab()).filter(r => inside(r[1]));
+  const revBy = tally(rev, r => r[2]);
+  const opened = tally(of("lesson"), x => x.k), done = tally(e.filter(finished), x => x.k);
+  const people = l => uniq((l || []).map(x => x.a));
+  const lessonKeys = Object.keys(Object.assign({}, opened, done, revBy));
+  const lessons = lessonKeys.map(k => [k, (opened[k] || []).length, people(done[k]),
+    mean((revBy[k] || []).map(r => Number(r[3]))), (revBy[k] || []).length]).sort((a, c) => c[1] - a[1]).slice(0, 120);
+
+  // tests: the first pretest and first posttest after it, per student and unit
+  const pair = {};
+  allRows().filter(r => r.k === "pre" || r.k === "post").sort((a, c) => a.t < c.t ? -1 : 1).forEach(r => {
+    const x = pair[r.m + "|" + r.i] = pair[r.m + "|" + r.i] || {a: null, b: null, unit: r.i, t: r.t};
+    if (r.k === "pre") { if (x.a === null && x.b === null) x.a = r.s; } else if (x.b === null) { x.b = r.s; x.t = r.t; }
+  });
+  const tests = Object.keys(tally(scoreRows.filter(r => r.k === "pre" || r.k === "post"), r => r.i)).map(u => {
+    const pre = scoreRows.filter(r => r.i === u && r.k === "pre").map(r => r.s), post = scoreRows.filter(r => r.i === u && r.k === "post").map(r => r.s);
+    const m = Object.keys(pair).map(k => pair[k]).filter(x => x.unit === u && x.a !== null && x.b !== null && inside(x.t));
+    return [u, mean(pre), mean(post), mean(m.map(x => x.b - x.a)), m.length, post.length ? Math.round(100 * post.filter(s => s >= 80).length / post.length) : null];
+  });
+
+  const profs = [], missed = {};
+  body(members()).forEach(v => {
+    let d = {}; try { d = JSON.parse(v[8] || "{}"); } catch (x) {}
+    if (d.profile && d.profile.conf) profs.push(d.profile);
+    Object.keys(d.hard || {}).forEach(w => { missed[w] = (missed[w] || 0) + 1; });
+  });
+  const confidence = Object.keys(profs.reduce((o, p) => Object.assign(o, p.conf), {})).map(c => {
+    const m = profs.filter(p => Number(p.conf[c]) > 0 && Number(((p.end || {})[c] || {}).level) > 0);
+    return [c, mean(m.map(p => Number(p.conf[c]))), mean(m.map(p => Number(p.end[c].level))), m.length];
+  }).filter(r => r[3]);
+
+  const cad = rows(tally(scoreRows.filter(r => r.k === "cad"), r => r.i), v => [v.length, uniq(v.filter(r => r.s >= 90).map(r => r.m)), Math.round(10 * v.length / uniq(v.map(r => r.m))) / 10], 1);
+  const tags = rows(tally(rev.reduce((l, r) => l.concat(String(r[6] || "").split("; ").filter(Boolean)), []), t => t), v => [v.length], 1);
+  const byDay = Object.keys(tally(of("view"), x => x.t.slice(0, 10))).sort().slice(-92).map(d => [d, of("view").filter(x => x.t.slice(0, 10) === d).length]);
+  const video = tally(e.filter(x => x.e === "video_start" || x.e === "video_done"), x => x.k);
+  const pages = rows(tally(e.filter(x => x.e === "view" || x.e === "time"), x => x.k), v => [v.filter(x => x.e === "view").length, Math.round(v.reduce((n, x) => n + (x.e === "time" ? x.v : 0), 0) / 60)], 1);
+  const returning = Object.keys(tally(e, x => x.a)).filter(a => uniq(ev.filter(x => x.a === a).map(x => x.t.slice(0, 10))) > 1).length;
+
+  const t = totalsOf(e);
+  return {public: publicNumbers(ev), mentor: Object.assign(t, {
+    since: ev.length ? ev[0].t.slice(0, 10) : "", from: from === "2000-01-01" ? "the start" : from, to: to,
+    prev: range === "all" ? {} : totalsOf(prev), dau: active(1), wau: active(7), mau: active(30), returning: returning,
+    byDay: byDay, pages: pages, lessons: lessons,
+    videos: rows(video, v => [v.filter(x => x.e === "video_start").length, v.filter(x => x.e === "video_done").length], 1),
+    models: rows(tally(e.filter(x => x.e === "model" || x.e === "lab"), x => x.e + ": " + x.k), v => [v.length], 1),
+    downloads: count(of("download")), tests: tests, confidence: confidence, cad: cad,
+    skills: rows(tally(scoreRows.filter(r => r.k === "skill" && r.s >= 80), r => r.i), v => [uniq(v.map(r => r.m))], 1),
+    missed: Object.keys(missed).map(w => [w, missed[w]]).sort((a, c) => c[1] - a[1]).slice(0, 20),
+    searches: of("search").length, noResultCount: of("search_none").length, noResult: count(of("search_none").filter(x => x.k)),
+    errors: count(of("error")),
+    abandoned: lessonKeys.filter(k => people(opened[k]) >= 5 && people(done[k]) / people(opened[k]) < 0.2).map(k => [k, people(opened[k]), people(done[k])]),
+    lowRated: lessons.filter(r => r[3] !== null && r[3] < 3.5).map(r => [r[0], r[3], r[4]]),
+    tags: tags,
+    comments: rev.filter(r => r[4] || r[5]).slice(-30).reverse().map(r => [r[1], r[2], Number(r[3]), [r[4], r[5]].filter(Boolean).join(" / ")]),
+    reports: body(reportTab()).filter(r => inside(r[1])).slice(-40).reverse().map(r => [String(r[1]).slice(0, 10), r[2], r[3], r[4]])
+  })};
 }

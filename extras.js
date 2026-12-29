@@ -3,7 +3,7 @@ const inline=s=>esc(s).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*
 function md(t){
   const out=[], L=t.trim().split("\n"); let i=0;
   while(i<L.length){const l=L[i];
-    if(l.startsWith("```")){const c=[];i++;while(i<L.length&&!L[i].startsWith("```"))c.push(L[i++]);i++;out.push(`<pre class="code">${esc(c.join("\n"))}</pre>`);continue}
+    if(l.startsWith("```")){const c=[];i++;while(i<L.length&&!L[i].startsWith("```"))c.push(L[i++]);i++;out.push(`<pre class="code" tabindex="0" aria-label="Code example">${esc(c.join("\n"))}</pre>`);continue}
     if(l.startsWith("## ")){out.push(`<h3>${inline(l.slice(3))}</h3>`);i++;continue}
     if(l.startsWith("> ")){out.push(`<p class="tip">${inline(l.slice(2))}</p>`);i++;continue}
     if(l[0]==="|"){const r=[];while(i<L.length&&L[i][0]==="|")r.push(L[i++].slice(1,-1).split("|").map(c=>inline(c.trim())));out.push(`<div class="scroll"><table><thead><tr>${r[0].map(c=>`<th>${c}</th>`).join("")}</tr></thead><tbody>${r.slice(1).map(x=>`<tr>${x.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`);continue}
@@ -51,7 +51,8 @@ const lessonName=k=>{const [u,n]=k.split("-"),x=findUnit(u);return x?x.lessons[n
 function modelPage(id){
   const m=MECHS[id]; if(!m)return mechanisms(); const ids=Object.keys(MECHS), next=ids[ids.indexOf(id)+1];
   return `<div class="crumb"><a href="#mechanisms">Mechanisms</a> / ${esc(m.t)}</div>`+h1(m.t)+`<p>${esc(m.w)}</p>`+model3d(id,1)+`<div class="facts"><div><h3>How it works</h3><p>${esc(m.h)}</p></div><div><h3>Where we use it</h3><p>${esc(m.u)}</p></div><div><h3>Watch out</h3><p>${esc(m.c)}</p></div></div>
-  <div class="list">${link("#lesson-"+m.l,"Go to the lesson",lessonName(m.l))}${next?link("#model-"+next,"Next model",MECHS[next].t):""}</div><p class="dim small">${m.src==="hyperion"?"Made from the Hyperion CAD file of December 27, 2026. The CAD file has the screw holes but not the screws, so we drew those in.":"Drawn from the real CAD files that REV, goBILDA and FIRST share. Clear plates, printed parts and cables were made by us to show how things fit."}</p>`;
+  <div class="list">${link("#lesson-"+m.l,"Go to the lesson",lessonName(m.l))}${next?link("#model-"+next,"Next model",MECHS[next].t):""}</div><p>${m.src==="hyperion"?"This is the Hyperion turret and launcher. Turn it or take it apart to see how the pieces sit together.":"We've made some components transparent so you can see how the mechanism fits together."}</p>
+  <details class="more credits"><summary><b>Model Details and Credits</b></summary><p class="dim small">${m.src==="hyperion"?"Made from the Hyperion CAD file dated December 27, 2026. The file has the screw holes but not the screws, so the screws shown here are for illustration.":"Manufacturer parts come from CAD files shared by REV Robotics, goBILDA and FIRST. Clear plates, printed parts and cables are our own illustrations."} <a class="under" href="#credits">All credits</a></p></details>`;
 }
 function mechanisms(){
   const all=terms(), used=new Set();

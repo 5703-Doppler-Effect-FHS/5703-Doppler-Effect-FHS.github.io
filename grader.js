@@ -83,18 +83,18 @@ const Grader=(()=>{
     // best way to line the two parts up
     const g=grid(bR,[26,26,26]), R=fill(ref,g.o,g.h,g.n); let best=null,flip=null;
     const bM=box(mine);
+    const ring=(m,s)=>{let e=0;for(const a of tR.rings){let d=9;for(const x of tM.rings){const c=pt(x.c,m,s);d=Math.min(d,Math.hypot(c[0]-a.c[0],c[1]-a.c[1],c[2]-a.c[2])+Math.abs(x.r-a.r))}e+=d}return tR.rings.length?e/tR.rings.length/9:0};
     for(const m of turns){
       const lo=[0,1,2].map(i=>m.g[i]>0?bM[m.p[i]]:-bM[m.p[i]+3]),hi=[0,1,2].map(i=>m.g[i]>0?bM[m.p[i]+3]:-bM[m.p[i]]);
       const s=[0,1,2].map(i=>(bR[i]+bR[i+3]-lo[i]-hi[i])/2), err=[0,1,2].reduce((e,i)=>e+Math.abs(hi[i]-lo[i]-dR[i])/dR[i],0);
-      const score=iou(R,fill(move(mine,m,s),g.o,g.h,g.n))-.05*err, c={m,s,lo,hi,score};
-      if(m.flip){if(!flip||score>flip.score)flip=c}else if(!best||score>best.score+1e-9)best=c;
+      const score=iou(R,fill(move(mine,m,s),g.o,g.h,g.n))-.05*err, c={m,s,lo,hi,score,rank:score-.05*ring(m,s)}; // small holes barely change the overlap, so they break ties
+      if(m.flip){if(!flip||c.rank>flip.rank)flip=c}else if(!best||c.rank>best.rank+1e-9)best=c;
     }
     const g2=grid(bR,[56,56,56]), R2=fill(ref,g2.o,g2.h,g2.n); 
-    const ring=(m,s)=>{let e=0;for(const a of tR.rings){let d=9;for(const x of tM.rings){const c=pt(x.c,m,s);d=Math.min(d,Math.hypot(c[0]-a.c[0],c[1]-a.c[1],c[2]-a.c[2])+Math.abs(x.r-a.r))}e+=d}return tR.rings.length?e/tR.rings.length/9:0};
     // try lining up by each face as well as by the middle
     const settle=c=>{let top=null;const opt=[0,1,2].map(i=>{const mid=c.s[i],a=bR[i]-c.lo[i],b=bR[i+3]-c.hi[i];return Math.abs(a-b)<.02?[mid]:[mid,a,b]});
       for(const x of opt[0])for(const y of opt[1])for(const z of opt[2]){const s=[x,y,z],sc=iou(R2,fill(move(mine,c.m,s),g2.o,g2.h,g2.n))-.05*ring(c.m,s);if(!top||sc>top.sc+1e-6)top={sc,s}}return {...c,...top}};
-    best=settle(best); if(flip.score>best.score+.004||flip.score>best.score-.02&&settle(flip).sc>best.sc+.01){notes.push("Your part is a mirror image of the drawing. Check which side the features are on.")}
+    best=settle(best); if(flip.rank>best.rank+.004||flip.rank>best.rank-.02&&settle(flip).sc>best.sc+.01){notes.push("Your part is a mirror image of the drawing. Check which side the features are on.")}
     const M=move(mine,best.m,best.s), b=box(M), d=dims(b);
     // fine comparison over both parts
     const all=[0,1,2].map(i=>Math.min(b[i],bR[i])).concat([3,4,5].map(i=>Math.max(b[i],bR[i]))), dA=dims(all), big=Math.max(...dA);

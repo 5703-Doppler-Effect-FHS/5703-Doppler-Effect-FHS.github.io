@@ -3,6 +3,7 @@
 /* ---------- icons ---------- */
 // Most drawings are from Lucide (lucide.dev, ISC license). Motor, drivetrain, gears and planetary are ours.
 const ICON={
+ ai:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>', ai1:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>', "AI examples":'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
  lv1:'<path d="M4 20V16"/><path d="M9 20V12" opacity=".28"/><path d="M14 20V8" opacity=".28"/><path d="M19 20V4" opacity=".28"/>',
  lv2:'<path d="M4 20V16"/><path d="M9 20V12"/><path d="M14 20V8" opacity=".28"/><path d="M19 20V4" opacity=".28"/>',
  lv3:'<path d="M4 20V16"/><path d="M9 20V12"/><path d="M14 20V8"/><path d="M19 20V4" opacity=".28"/>',
@@ -91,7 +92,7 @@ const icon=(k,s=26)=>`<svg class="icon" width="${s}" height="${s}" viewBox="0 0 
 
 /* ---------- 3D pictures of every key word ---------- */
 const where3d={}; for(const [k,s] of Object.entries(PIC3D))for(const t in s.i)where3d[(k.startsWith("cad3d")?"part:":"")+t]=[k,s.i[t][0]];
-const pic3d=(t,alt,cls="")=>{const w=where3d[t];if(!w)return "";const S=PIC3D[w[0]],i=w[1];return `<div class="cell ${cls}" role="img" aria-label="${esc(alt||t)}" style="background-image:url(${S.src});background-size:${S.cols*100}% ${S.rows*100}%;background-position:${100*(i%S.cols)/(S.cols-1)}% ${S.rows>1?100*Math.floor(i/S.cols)/(S.rows-1):0}%"></div>`};
+const pic3d=(t,alt,cls="")=>{const w=where3d[t];if(!w)return "";const S=PIC3D[w[0]],i=w[1];return `<div class="cell ${cls}" ${alt===" "?'aria-hidden="true"':`role="img" aria-label="${esc(alt||t)}"`} style="background-image:url(${S.src});background-size:${S.cols*100}% ${S.rows*100}%;background-position:${100*(i%S.cols)/(S.cols-1)}% ${S.rows>1?100*Math.floor(i/S.cols)/(S.rows-1):0}%"></div>`};
 const realPhoto=t=>(PICS[t]||"").startsWith("p:")?cell("photos",PICS[t].slice(2),t+", photo"):"";
 
 /* ---------- words you can point at ---------- */
@@ -152,14 +153,33 @@ addEventListener("keydown",e=>{if(e.key==="Escape")hideTip()}); addEventListener
 /* ---------- quick check at the end of a lesson ---------- */
 const hard=()=>load().hard||{};
 const markWord=(t,ok)=>{const d=load(),h=d.hard||(d.hard={}); if(ok){if(h[t]&&--h[t]<=0)delete h[t]}else h[t]=2; save(d)};
-const quickBox=()=>`<h2>Quick check</h2><div class="box game" id="quick"></div>`;
+const quickBox=()=>`<h2>Quick Check</h2><div class="box game" id="quick"></div>`;
+/* A picture for a word: the 3D render, else its drawing (unless the drawing spells the word out), else "". */
+const qart=(c,alt)=>{const p=pic3d(c[0],alt); if(p)return p; const a=[].concat(c[3]||"").join("");
+  if(!a.startsWith("<svg")||a.length<200)return ""; const words=(a.match(/>[^<]+</g)||[]).join(" ").toLowerCase(); if(words.includes(c[0].toLowerCase()))return "";
+  return `<div class="cell qsvg" role="img" aria-label="${esc(alt)}">${a}</div>`};
+/* The meaning with the word itself blanked, so a text question does not give its own answer away. */
+const qmean=c=>c[1].replace(new RegExp(c[0].replace(/[.*+?^${}()|[\]\\]/g,"\\$&"),"gi"),"_____");
 function quickCheck(id,n){
-  const box=$("#quick"); if(!box)return; const L=findUnit(id).lessons[n].concepts, all=[...new Set([...L,...findUnit(id).lessons.flatMap(l=>l.concepts)].map(c=>c[0]))];
-  const qs=shuffle(L).slice(0,4).map((c,k)=>{const o=shuffle(all.filter(x=>x!==c[0])).slice(0,k%2?2:3); return k%2?{q:`Which one shows <b>${esc(c[0])}</b>?`,c,pics:shuffle([c[0],...o])}:{q:"What is this?",c,show:1,names:shuffle([c[0],...o])}}); let i=0, ok=0;
-  const draw=()=>{const q=qs[i]; box.innerHTML=`<p class="dim">${i+1} of ${qs.length}. Just for practice.</p><h3>${q.q}</h3>${q.show?`<div class="qpic">${pic3d(q.c[0],"Picture to name")}</div><div class="answers">${q.names.map(x=>`<button type="button" class="opt" data-v="${esc(x)}">${esc(x)}</button>`).join("")}</div>`:`<div class="picks">${q.pics.map((x,k)=>`<button type="button" class="pick" data-v="${esc(x)}" aria-label="Picture ${k+1}">${pic3d(x,"Picture "+(k+1))}</button>`).join("")}</div>`}<div class="say" aria-live="polite"></div>`;
-    box.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const y=b.dataset.v===q.c[0]; ok+=y; markWord(q.c[0],y); box.querySelectorAll("[data-v]").forEach(x=>{x.disabled=true;if(x.dataset.v===q.c[0])x.classList.add("right");else if(x===b)x.classList.add("wrong")});
-      box.querySelector(".say").innerHTML=`<p><b>${y?"Yes!":"Not quite."}</b> ${esc(q.c[0])}: ${esc(q.c[1])}</p><button type="button" class="main">${i===qs.length-1?"Done":"Next"}</button>`; const nx=box.querySelector(".say button"); nx.focus({preventScroll:true}); nx.onclick=()=>{++i<qs.length?draw():end()}})};
-  const end=()=>{const s=Math.round(100*ok/qs.length); Members.record("check",id+"-"+n,s); box.innerHTML=`<div class="score">${ok} of ${qs.length}</div><p>${ok===qs.length?"You know these words.":"Words you missed are saved in your review cards."}</p><div class="btns"><button type="button" class="main" id="qa">Go again</button><a class="btn" href="#cards-${id}">Flash cards</a><a class="btn" href="#pairs-${id}">Match the pairs</a></div>`; $("#qa").onclick=()=>quickCheck(id,n)};
+  const box=$("#quick"); if(!box)return; const L=findUnit(id).lessons[n].concepts;
+  const pool=[...new Map([...findUnit(id).lessons.flatMap(l=>l.concepts),...L].map(c=>[c[0],c])).values()];
+  const others=(c,k,f=()=>1)=>shuffle(pool.filter(x=>x[0]!==c[0]&&f(x))).slice(0,k);
+  const asText=c=>({text:1,c,q:"Which word matches this meaning?",names:shuffle([c,...others(c,3)].map(x=>x[0]))});
+  const qs=shuffle(L).slice(0,4).map((c,k)=>{ if(!qart(c,"x"))return asText(c);
+    if(k%2){const o=others(c,2,x=>qart(x,"x")); return o.length<2?asText(c):{pick:1,c,q:`Which picture shows <b>${esc(c[0])}</b>?`,pics:shuffle([c,...o])}}
+    return {show:1,c,q:"What is this?",names:shuffle([c,...others(c,3)].map(x=>x[0]))}});
+  let i=0, ok=0;
+  const opt=x=>`<button type="button" class="opt" data-v="${esc(x)}">${esc(x)}</button>`;
+  const draw=()=>{const q=qs[i]; box.innerHTML=`<p class="dim">${i+1} of ${qs.length}. Just for practice.</p><h3 tabindex="-1">${q.q}</h3>`
+      +(q.pick?`<div class="qchoices">${q.pics.map((x,k)=>`<button type="button" class="pick" data-v="${esc(x[0])}" aria-label="Picture ${k+1}">${qart(x,"Picture "+(k+1))}</button>`).join("")}</div>`
+        :(q.show?`<div class="qpic">${qart(q.c,"Picture to name")}</div>`:`<p class="qmean">${esc(qmean(q.c))}</p>`)+`<div class="answers">${q.names.map(opt).join("")}</div>`)
+      +(q.text?"":`<p><button type="button" class="qwords under">Can't see the ${q.pick?"pictures":"picture"}? Use words instead</button></p>`)+`<div class="say" aria-live="polite"></div>`;
+    const w=box.querySelector(".qwords"); if(w)w.onclick=()=>{qs[i]=asText(q.c); draw(); box.querySelector("h3").focus({preventScroll:true})};
+    box.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>{const y=b.dataset.v===q.c[0]; ok+=y; markWord(q.c[0],y); if(w)w.remove();
+      box.querySelectorAll("[data-v]").forEach(x=>{x.disabled=true; const right=x.dataset.v===q.c[0]; if(right)x.classList.add("right"); else if(x===b)x.classList.add("wrong");
+        if(right||x===b){x.insertAdjacentHTML("beforeend",`<span class="qmark">${right?"✓ Correct":"✗ Your answer"}</span>`); if(q.pick)x.setAttribute("aria-label",x.getAttribute("aria-label")+(right?", correct":", not correct"))}});
+      box.querySelector(".say").innerHTML=`<p><b>${y?"Yes!":"Not quite."}</b> ${esc(q.c[0])}: ${esc(q.c[1])}</p><button type="button" class="main">${i===qs.length-1?"Done":"Next"}</button>`; const nx=box.querySelector(".say button"); nx.focus({preventScroll:true}); nx.onclick=()=>{if(++i<qs.length){draw();box.querySelector("h3").focus({preventScroll:true})}else end()}})};
+  const end=()=>{const s=Math.round(100*ok/qs.length); Members.record("check",id+"-"+n,s); setTimeout(()=>dispatchEvent(new Event("check-done"))); box.innerHTML=`<div class="score">${ok} of ${qs.length}</div><p>${ok===qs.length?"You know these words.":"Words you missed are saved in your review cards."}</p><div class="btns"><button type="button" class="main" id="qa">Go again</button><a class="btn" href="#cards-${id}">Flash cards</a><a class="btn" href="#pairs-${id}">Match the pairs</a></div>`; $("#qa").onclick=()=>quickCheck(id,n)};
   draw();
 }
 
@@ -170,7 +190,7 @@ const cardsPage=id=>id!=="review"&&!findUnit(id)?home():gameTop(id,"Flash cards"
 function cardsGame(id){
   let pile=shuffle(deckOf(id)), total=pile.length, first=0, seen=new Set(); const box=$("#cards");
   if(!total){box.innerHTML=`<div class="box"><h3>Nothing to review</h3><p>Words you miss in a quick check or a card game show up here.</p><a class="btn main" href="#home">Pick a lesson</a></div>`;return}
-  const draw=()=>{ if(!pile.length)return end(); const c=pile[0]; box.innerHTML=`<div class="dtop"><i style="width:${100*(total-new Set(pile.map(x=>x[0])).size)/total}%"></i></div><button type="button" class="flip" aria-label="Flip the card"><span class="face front">${pic3d(c[0],"Picture on the card")}<b>What is this?</b></span><span class="face back"><b>${esc(c[0])}</b><span>${esc(c[1])}</span><span class="dim">Example: ${esc(c[2])}</span></span></button><div class="btns mid" id="ab"><button type="button" class="main" id="fl">Flip</button></div>`;
+  const draw=()=>{ if(!pile.length)return end(); const c=pile[0]; box.innerHTML=`<div class="dtop"><i style="width:${100*(total-new Set(pile.map(x=>x[0])).size)/total}%"></i></div><button type="button" class="flip" aria-label="Flip the card"><span class="face front">${qart(c,"Picture on the card")?qart(c,"Picture on the card")+"<b>What is this?</b>":`<b class="fmean">${esc(qmean(c))}</b><span class="dim">Which word is this?</span>`}</span><span class="face back"><b>${esc(c[0])}</b><span>${esc(c[1])}</span><span class="dim">Example: ${esc(c[2])}</span></span></button><div class="btns mid" id="ab"><button type="button" class="main" id="fl">Flip</button></div>`;
     const f=box.querySelector(".flip"), turn=()=>{f.classList.add("on");$("#ab").innerHTML=`<button type="button" id="no">Missed it</button><button type="button" class="main" id="yes">Got it</button>`;$("#yes").focus({preventScroll:true});$("#yes").onclick=()=>next(true);$("#no").onclick=()=>next(false)};
     f.onclick=()=>{if(!f.classList.contains("on"))turn()}; $("#fl").onclick=turn};
   const next=y=>{const c=pile.shift(); if(!seen.has(c[0])){seen.add(c[0]);first+=y} markWord(c[0],y); if(!y)pile.splice(Math.min(3,pile.length),0,c); draw()};
@@ -179,8 +199,8 @@ function cardsGame(id){
 }
 const pairsPage=id=>!findUnit(id)?home():gameTop(id,"Match the pairs")+`<p class="dim">Tap a picture, then the word that goes with it.</p><div class="game" id="pairs"></div>`;
 function pairsGame(id){
-  const box=$("#pairs"), set=shuffle(deckOf(id)).slice(0,6).map(c=>c[0]), t0=Date.now(); let a=null,b=null,left=set.length,miss=0;
-  box.innerHTML=`<div class="pairs"><div class="ppics">${shuffle(set).map((t,i)=>`<button type="button" class="pick" data-p="${esc(t)}" aria-label="Picture ${i+1}" aria-pressed="false">${pic3d(t,"Picture "+(i+1))}</button>`).join("")}</div><div class="pwords">${shuffle(set).map(t=>`<button type="button" class="opt" data-w="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("")}</div></div><p class="say" aria-live="polite"></p>`;
+  const box=$("#pairs"), chosen=shuffle(deckOf(id)).slice(0,6), by=Object.fromEntries(chosen.map(c=>[c[0],c])), set=chosen.map(c=>c[0]), t0=Date.now(); let a=null,b=null,left=set.length,miss=0;
+  box.innerHTML=`<div class="pairs"><div class="ppics">${shuffle(set).map((t,i)=>`<button type="button" class="pick" data-p="${esc(t)}" aria-label="${qart(by[t],"x")?"Picture "+(i+1):esc(qmean(by[t]))}" aria-pressed="false">${qart(by[t],"Picture "+(i+1))||`<span class="pmean">${esc(qmean(by[t]))}</span>`}</button>`).join("")}</div><div class="pwords">${shuffle(set).map(t=>`<button type="button" class="opt" data-w="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join("")}</div></div><p class="say" aria-live="polite"></p>`;
   const say=box.querySelector(".say"), press=(l,x)=>l.forEach(y=>y.setAttribute("aria-pressed",y===x)), P=[...box.querySelectorAll("[data-p]")], W=[...box.querySelectorAll("[data-w]")];
   const test=()=>{ if(!a||!b)return; const t=a.dataset.p, y=t===b.dataset.w; markWord(t,y); const x=[a,b]; a=b=null; press(P);press(W);
     if(y){x.forEach(e=>{e.disabled=true;e.classList.add("right")});left--;say.textContent=t+". Yes!"}else{miss++;x.forEach(e=>{e.classList.add("wrong");setTimeout(()=>e.classList.remove("wrong"),500)});say.textContent="Not a pair. Try again."}
@@ -201,7 +221,7 @@ const ORDER={
  "code5-1":["Setting up odometry",["Bolt the pods on so they touch the floor","Plug them into the Pinpoint","Measure the pod offsets","Type the offsets into the code","Push the robot by hand","Check that the numbers match"]],
  "team1-0":["The design process",["Find the problem","List ideas","Pick one","Build a quick version","Test it","Improve it and test again"]]
 };
-const orderBox=k=>ORDER[k]?`<h2>Put it in order</h2><div class="box game" id="order"></div>`:"";
+const orderBox=k=>ORDER[k]?`<h2>Put It Together</h2><div class="box game" id="order"></div>`:"";
 function orderGame(k){
   const box=$("#order"); if(!box)return; const [t,steps]=ORDER[k]; let done=0,miss=0; const mix=shuffle(steps);
   box.innerHTML=`<h3>${esc(t)}</h3><p class="dim">Tap the steps from first to last.</p><div class="steps6">${mix.map(s=>`<button type="button" class="opt" data-s="${steps.indexOf(s)}"><i></i>${esc(s)}</button>`).join("")}</div><p class="say" aria-live="polite"></p>`; const say=box.querySelector(".say");
@@ -263,14 +283,14 @@ const CLIPS={
 };
 const mmss=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
 const clip=k=>{const L=CLIPS[k];return L?`<h2>Watch</h2>`+L.map((c,i)=>(i?`<details class="more"><summary><b>${esc(c[3])}</b> <span class="dim">${mmss(c[2]-c[1])}</span></summary>`:"")+`<figure class="clip"><video controls preload="metadata" playsinline src="${c[0]}#t=${c[1]},${c[2]}" data-from="${c[1]}"></video><figcaption><b>${esc(c[3])}</b><br><span class="dim">Our team's video, ${mmss(c[1])} to ${mmss(c[2])}. </span><button type="button" class="linkb" data-full>Play the whole video from the start</button></figcaption></figure>`+(i?"</details>":"")).join(""):""};
-document.addEventListener("toggle",e=>{if(e.target.matches("details.more")&&!e.target.open)e.target.querySelector("video").pause()},true);
+document.addEventListener("toggle",e=>{if(e.target.matches("details.more")&&!e.target.open)e.target.querySelectorAll("video").forEach(v=>v.pause())},true);
 document.addEventListener("loadedmetadata",e=>{const v=e.target,t=+v.dataset.from;if(t&&v.getAttribute("src").includes("#")&&v.currentTime<t-1)v.currentTime=t},true);
 document.addEventListener("click",e=>{const b=e.target.closest("[data-full]");if(b){const v=b.closest("figure").querySelector("video");v.src=v.getAttribute("src").split("#")[0];v.play().catch(()=>{})}});
 
 /* ---------- a picture next to each part of a lesson ---------- */
 const GUIDEPIC={}; // heading: word whose picture goes next to it
 function guidePics(k){
-  const g=$(".guide"); if(!g)return; const used=new Set();
+  const g=$(".guide"); if(!g||k.startsWith("ai"))return; const used=new Set();
   const heads=[...g.querySelectorAll("h3")]; const secs=heads.length?heads.map(h=>{const l=[];for(let n=h.nextElementSibling;n&&n.tagName!=="H3";n=n.nextElementSibling)l.push(n);return [h,l]}):[];
   for(const [h,l] of secs){ if(GUIDEPIC[h.textContent]===0)continue; if(l.some(n=>n.matches(".code,.scroll")))continue; const txt=h.textContent+" "+l.map(n=>n.textContent).join(" "); let m,t=null; wordRe.lastIndex=0; const c=[]; while(m=wordRe.exec(txt)){const v=findWord(m[0]);if(v&&!used.has(v.p)&&where3d[v.p])c.push(v)}
     t=GUIDEPIC[h.textContent]?{p:GUIDEPIC[h.textContent]}:c.find(v=>v.k)||c[0]; if(!t)continue; used.add(t.p); const f=document.createElement("figure"); f.className="side3d"; f.innerHTML=pic3d(t.p)+`<figcaption>${esc(t.p)}</figcaption>`; h.after(f) }
@@ -310,14 +330,14 @@ function cadNum(id){
 }
 const exName=(id,name)=>`${cadNum(id)}. ${name}`;
 const exList=()=>[...SITE.practice].sort((a,b)=>cadNum(a.id).localeCompare(cadNum(b.id),undefined,{numeric:true}));
-const practiceCard=(p,best)=>`<a class="card pc" href="#practice-${p.id}">${pic3d("part:fin-"+p.id,p.name)||`<img src="${esc(p.drawing||"")}" alt="">`}<b>${esc(exName(p.id,p.name))}</b><br><span class="dim">${best==null?esc(p.tip):`Best score: ${best}${best>=90?" ✓":""}`}</span>${skillTags(p.skills)}</a>`;
+const practiceCard=p=>partCard(p);
 function practiceBody(p){
   const pr=!!where3d["part:fin-"+p.id];
   return (pr?`<h2>The finished part</h2><p class="dim">Turn it in 3D, then use Cut open to see inside.</p><div class="two">${turnBox(p.id,p.name)}<div class="m3"><div class="stage">${pic3d("part:alt-"+p.id,p.name+" from another side")}</div></div></div>`:"")+
-  `<h2>The drawing</h2>${DRAWINGS[p.id]?`<div class="sheet draw" role="img" aria-label="Drawing of the ${esc(p.name.toLowerCase())} with sizes, from the top, front and in 3D">${DRAWINGS[p.id]}</div>`:`<img class="sheet" src="${esc(p.drawing)}" alt="Drawing of the ${esc(p.name.toLowerCase())}">`}
+  `<h2>The drawing</h2>${DRAWINGS[p.id]?`<div class="sheet draw" role="img" aria-label="Drawing of the ${esc(p.name.toLowerCase())} with sizes, from the top, front and in 3D">${DRAWINGS[p.id]}</div>`:drawingsState<2?(needDrawings(),`<div class="sheet wait" role="status">Loading the drawing...</div>`):`<img class="sheet" src="${esc(p.drawing)}" alt="Drawing of the ${esc(p.name.toLowerCase())}">`}
   <div class="between"><span class="dim">Sizes are in millimeters. ⌀ is diameter and R is radius. Dashed lines are hidden edges.</span><span class="btns"><button type="button" class="main" id="bigdraw">Open large drawing</button> <button type="button" id="savedraw">Save the drawing</button></span></div>
   <h2>How to model it</h2><ol class="stepcards">${p.steps.map((s,i)=>`<li>${pr?pic3d(`part:st-${p.id}-${i}`,"Step "+(i+1)):""}<span><b>${i+1}.</b> ${esc(s)}</span></li>`).join("")}</ol>
-  <h2>Tutorial video</h2>${p.video?`<figure class="clip">${ownVideo(p.video)}</figure>`:`<div class="slot short">Our tutorial for this part goes here</div>`}`;
+  ${p.video?`<h2>Tutorial Video</h2><figure class="clip">${ownVideo(p.video)}</figure>`:""}`;
 }
 document.addEventListener("click",e=>{if(e.target.id==="savedraw"){const id=location.hash.split("-")[1];if(DRAWINGS[id])saveBlob(new Blob([DRAWINGS[id]],{type:"image/svg+xml"}),id+"-drawing.svg").catch(()=>{})}});
 // the drawing full screen, with zoom: tap the drawing or the button
@@ -393,7 +413,7 @@ function progressPage(){
   ${nh?`<p><a class="btn" href="#cards-review">Review ${nh} ${nh===1?"word":"words"} you missed</a></p>`:""}
   <h2>Before and after</h2>${g.length?legend+g.map(x=>barPair(esc(itemName("post",x.u)),x.a,x.b)).join(""):`<p class="dim">Take a pretest, do the lessons, then take the posttest. Your improvement shows up here.</p>`}
   ${tests.length>1?`<h2>Every test, oldest first</h2>`+lineChart(tests.map(r=>[KIND[r.k]+", "+itemName(r.k,r.i),r.s,r.k==="post"]),"Test scores over time"):""}
-  <h2>Units</h2><div class="scroll"><table><thead><tr><th>Unit</th><th class="n">Read</th><th class="n">Before</th><th class="n">Best after</th></tr></thead><tbody>${list.map(u=>{const r=d[u.id]||{};return `<tr><td><a class="under" href="#unit-${u.id}">${esc(u.title)}</a></td><td class="n">${Object.keys(r.read||{}).length} / ${u.lessons.length}</td><td class="n">${r0(r.pre)}</td><td class="n">${r0(r.post)}${r.done?" ✓":""}</td></tr>`}).join("")}</tbody></table></div>
+  <h2>Units</h2><div class="scroll"><table><thead><tr><th>Unit</th><th class="n">Lessons completed</th><th class="n">Before</th><th class="n">Best after</th></tr></thead><tbody>${list.map(u=>{const r=d[u.id]||{};return `<tr><td><a class="under" href="#unit-${u.id}">${esc(u.title)}</a></td><td class="n">${u.lessons.filter((l,i)=>lessonState(u.id,i,d)>=3).length} / ${u.lessons.length}<br><span class="dim small">${u.lessons.filter((l,i)=>lessonState(u.id,i,d)>=1).length} opened</span></td><td class="n">${r0(r.pre)}</td><td class="n">${r0(r.post)}${r.done?" ✓":""}</td></tr>`}).join("")}</tbody></table></div>
   <h2>Other scores</h2><table><tbody><tr><td><a class="under" href="#ftcquiz">FTC rules quiz</a></td><td class="n">${r0(d.ftcquiz)}</td></tr><tr><td><a class="under" href="#awardquiz">Awards quiz</a></td><td class="n">${r0(d.awardquiz)}</td></tr>${SITE.practice.filter(p=>parts[p.id]!=null).map(p=>`<tr><td><a class="under" href="#practice-${p.id}">${esc(p.name)}</a></td><td class="n">${parts[p.id]} / 100</td></tr>`).join("")}</tbody></table>
   ${hist.length?`<h2>History</h2><div class="scroll hist"><table><thead><tr><th>When</th><th>What</th><th class="n">Score</th><th class="n">Change</th></tr></thead><tbody>${hist.slice(0,100).map(r=>`<tr><td>${day(r.t)}</td><td>${KIND[r.k]||""}: ${esc(itemName(r.k,r.i))}</td><td class="n">${r.s}%</td><td class="n">${r.up==null?"first try":r.up>0?"+"+r.up:r.up}</td></tr>`).join("")}</tbody></table></div>`:""}
   <p class="btns" style="margin-top:28px"><a class="btn" href="#team">Team stats</a><button type="button" id="wipe">Erase my progress</button></p>`;

@@ -1,6 +1,6 @@
 // Color per subject, the home page pictures, and the 3D printing, recording notes and Extra tips pages.
-const TONE={start:"#b7791f",cad:"#2563eb",build:"#d9641e",wire:"#d03c3c",mech:"#7c4ddb",code:"#168a5b",comp:"#c23d7f",team:"#0f8796",tips:"#64748b"};
-const TILEPIC={start:"wheels",cad:"gears",build:"m3",wire:"hubs",mech:"turret",code:"odometry",comp:"field",team:"arm"};
+const TONE={start:"#b7791f",cad:"#2563eb",build:"#d9641e",wire:"#d03c3c",mech:"#7c4ddb",code:"#168a5b",comp:"#c23d7f",ai:"#4f46e5",team:"#0f8796",tips:"#64748b"};
+const TILEPIC={start:"wheels",cad:"gears",build:"m3",wire:"hubs",mech:"turret",code:"odometry",comp:"field",ai:"aiwalls",team:"arm"};
 const toneFor=hash=>{const [page,id]=hash.replace("#","").split("-");
   if(page==="cat")return id; if(["unit","lesson","test","cards","pairs"].includes(page)){const u=findUnit(id);return u?u.cat.id:""}
   if(page==="lab"){const u=LABS[id]&&findUnit(LABS[id].u[0].split("-")[0]);return u?u.cat.id:"mech"}
@@ -37,6 +37,6 @@ function printerPage(){
 }
 const howBox=p=>{const h=HOWTO[p.id];return h?`<details class="howto"><summary>Detailed steps, with every click and size <span class="dim small">(try it yourself first)</span></summary><ol>${h.s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="tip"><b>Common mistake:</b> ${esc(h.m)}</p></details>`:""};
 function howtoPage(){
-  return crumb(["Design and CAD","#cat-cad"],["CAD practice","#practice"],["Recording notes"])+h1("Recording notes")+`<p>The steps for every practice part in one place, to follow while you record.</p><div class="btns"><button type="button" onclick="document.querySelectorAll('.howto').forEach(d=>d.open=true);print()">Print all</button></div>`
+  return crumb(["Design and CAD","#cat-cad"],["CAD practice","#practice"],["Modeling notes"])+h1("Modeling Notes")+`<p>Steps for every practice part, with the mistake people make most. Try the part on your own before you open its notes.</p><div class="btns"><button type="button" onclick="document.querySelectorAll('.howto').forEach(d=>d.open=true);print()">Print all</button></div>`
   +["Beginner","Intermediate","Advanced","Expert"].map(l=>`<h2>${l}</h2>`+exList().filter(p=>p.level===l).map(p=>`<details class="howto"><summary>${esc(exName(p.id,p.name))}</summary><ol>${HOWTO[p.id].s.map(x=>`<li>${esc(x)}</li>`).join("")}</ol><p class="tip"><b>Common mistake:</b> ${esc(HOWTO[p.id].m)}</p><p><a class="under" href="#practice-${p.id}">Open the drawing and checker</a></p></details>`).join("")).join("");
 }

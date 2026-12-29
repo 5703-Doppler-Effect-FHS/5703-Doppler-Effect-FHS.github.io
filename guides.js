@@ -241,7 +241,7 @@ Things come loose for two reasons: they shake, or they were only held in one pla
 - Add a **gusset** to any corner that carries load.
 - Put a nut or an insert in plastic, never only the screw.
 ## Putting in a heat-set insert
-1. Set the iron to about 220 °C for PETG or PLA.
+1. Set the iron to about 225 °C for PLA or 245 °C for PETG, which is 10 to 20 °C above the printing temperature.
 2. Rest the insert on the hole with the narrow side down.
 3. Let the heat pull it in. Push gently, about 5 seconds.
 4. Stop just below the surface and press it flat with a cold metal block.`,

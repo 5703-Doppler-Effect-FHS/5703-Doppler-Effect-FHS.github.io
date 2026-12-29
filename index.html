@@ -6,7 +6,6 @@
 <meta property="og:description" content="Screws, CAD, wiring, mechanisms, Java and match day, with 3D models, quizzes and CAD practice.">
 <meta property="og:type" content="website"><meta property="og:image" content="https://5703-doppler-effect-fhs.github.io/share.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<meta name="claude:search" content="A robotics team learning guide: short lessons with 3D pictures, photos, video and unit tests, moving 3D models of real FTC parts you can turn and pull apart, hover definitions, flash cards and matching games, CAD practice with drawings, finished parts and automatic grading, downloadable CAD files, sign in with saved scores and a team results page, and an FTC rules section with a highlighted manual reader, quizzes, an awards guide and an advancement points calculator. A wide sky blue opening picture with sound wave rings, plain white pages, one color per subject, and a dark mode.">
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;600;700;800&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("theme2")||"light"}catch(e){}</script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
@@ -79,7 +78,7 @@ footer{border-top:1px solid var(--line);padding:20px 0;font-size:16px}
 #tip{position:absolute;z-index:50;width:min(300px,calc(100vw - 20px));background:var(--bg);color:var(--ink);border:1px solid var(--ink);border-radius:12px;overflow:hidden;box-shadow:0 6px 24px #0003;font-size:16px;line-height:1.45}#tip[hidden]{display:none}#tip>div:last-child{padding:10px 14px 12px}#tip p{margin:2px 0 6px}
 .side3d{float:right;width:min(250px,42%);margin:4px 0 14px 22px;border-radius:12px;overflow:hidden;background:#f1f2f3}.side3d figcaption{margin:0;padding:4px 10px;background:var(--soft);font-size:15px}.guide h3{clear:right}.guide:after{content:"";display:block;clear:both}
 .game .opt.right,.pick.right{border-color:#2c8a46;box-shadow:inset 0 0 0 2px #2c8a46;opacity:1}.game .opt.wrong,.pick.wrong{border-color:#c33a30;box-shadow:inset 0 0 0 2px #c33a30;opacity:1}.game .opt:disabled:not(.right):not(.wrong){opacity:.45}.pick{padding:0;overflow:hidden;border-color:var(--line);border-radius:12px;background:#f1f2f3;border-width:2px}.pick[aria-pressed=true],.game .opt[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink)}.pick:disabled:not(.right):not(.wrong){opacity:.5}
-.qpic{max-width:420px;border-radius:12px;overflow:hidden}.answers{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:8px}.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.say{min-height:1.6em;margin-top:12px}
+.qpic{max-width:420px;border-radius:12px;overflow:hidden}.answers{display:grid;grid-template-columns:1fr 1fr;gap:0 10px;margin-top:8px}.qchoices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.qchoices .pick{display:block;min-width:0}.qsvg{display:flex!important;align-items:center;color:#16202e;background:#f1f2f3}.qsvg svg{width:100%;height:100%}.qmean{font-size:19px;border-left:4px solid var(--line);padding-left:14px}.qmark{display:block;font-weight:700;font-size:14px;padding:6px}.qwords{border:0;background:none;padding:8px 0;font-size:15px}.opt .qmark{display:inline;margin-left:8px}.fmean{font-size:20px;padding:22px}.pmean{display:block;padding:12px;font-size:15px;line-height:1.4;color:#16202e;text-align:left}@media(max-width:560px){.qchoices{grid-template-columns:1fr 1fr}.answers{grid-template-columns:1fr}}.say{min-height:1.6em;margin-top:12px}
 .bar2{height:8px;border-radius:4px;background:var(--line);overflow:hidden;max-width:520px;margin:14px auto}.flip{display:grid;width:100%;max-width:520px;margin:0 auto;padding:0;border-radius:14px;perspective:1200px;border:0;background:none;text-align:center}.face{grid-area:1/1;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);transition:transform .45s;backface-visibility:hidden;-webkit-backface-visibility:hidden}.front b{padding:12px}.back{transform:rotateY(180deg);justify-content:center;gap:10px;padding:22px}.back b{font-size:28px}.flip.on .front{transform:rotateY(-180deg)}.flip.on .back{transform:none}.mid{justify-content:center;margin-top:16px}
 .pairs{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;align-items:start;margin-top:14px}.ppics{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}.pwords .opt{margin:0 0 8px}
 .steps6{display:grid;gap:8px;max-width:560px}.steps6 .opt{margin:0;display:flex;gap:12px;align-items:center;color:var(--ink)}.steps6 i{font-style:normal;font-weight:700;width:28px;height:28px;border:2px solid var(--line);border-radius:50%;display:grid;place-items:center;flex:none;font-size:15px}
@@ -99,7 +98,7 @@ form label,.signbox{display:block}form label{margin:0 0 14px}input[type=password
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px;margin:18px 0}.stats div{border:1px solid var(--line);border-radius:12px;padding:14px 18px}.stats b{display:block;font-size:26px;line-height:1.25;font-variant-numeric:tabular-nums}.stats span{color:var(--dim);font-size:16px}
 .ba{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;margin:14px 0}.ba>div{display:flex;align-items:center;gap:10px}.ba .b0,.ba .b1{display:block;height:14px;border-radius:0 4px 4px 0;min-width:2px;max-width:calc(100% - 60px)}.b0{background:#a4a8ad}.b1{background:var(--ink)}.ba em{font-style:normal;font-size:16px}.ba .dim{font-style:normal;font-size:16px}.keyb{font-size:16px;margin-top:8px}.keyb i{display:inline-block;width:14px;height:14px;border-radius:3px;margin:0 6px 0 0;vertical-align:-1px}.keyb i+i,.keyb i:not(:first-child){margin-left:16px}.keyb .dot0,.keyb .dot1{border-radius:50%;border:2px solid var(--ink)}.dot1{background:var(--ink)}
 .line{width:100%;min-width:480px}.line text{font-size:13px;fill:var(--dim)}.hist{max-height:420px;overflow:auto}
-@media(max-width:620px){.concept{grid-template-columns:1fr}.list a.withpic{grid-template-columns:84px 1fr auto;gap:12px;padding-right:12px}.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:14px}.tile b{font-size:17px}.play,.pairs,.two{grid-template-columns:1fr}.two{gap:12px}.side3d{float:none;width:100%;margin:6px 0 12px}.picks{gap:8px}.answers{grid-template-columns:1fr}.brand{font-size:15px;width:100%}.bar{gap:4px 10px!important}.who,#theme{padding:5px 10px;font-size:15px}.stats{grid-template-columns:1fr 1fr;gap:10px}.stats b{font-size:21px}.ppics{grid-template-columns:repeat(3,1fr);gap:8px}.forms{grid-template-columns:1fr}}
+@media(max-width:620px){.concept{grid-template-columns:1fr}.list a.withpic{grid-template-columns:84px 1fr auto;gap:12px;padding-right:12px}.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:14px}.tile b{font-size:17px}.play,.pairs,.two{grid-template-columns:1fr}.two{gap:12px}.side3d{float:none;width:100%;margin:6px 0 12px}.qchoices{gap:8px}.answers{grid-template-columns:1fr}.brand{font-size:15px;width:100%}.bar{gap:4px 10px!important}.who,#theme{padding:5px 10px;font-size:15px}.stats{grid-template-columns:1fr 1fr;gap:10px}.stats b{font-size:21px}.ppics{grid-template-columns:repeat(3,1fr);gap:8px}.forms{grid-template-columns:1fr}}
 .jumps{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 8px}.jumps button{border-color:var(--line);border-radius:999px;padding:4px 14px;font-size:15px}
 .remember{max-width:760px;border-left:4px solid var(--ink);background:var(--soft);border-radius:0 10px 10px 0;padding:12px 18px;margin:28px 0}.remember p{margin:4px 0 0}
 .words{max-width:760px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
@@ -191,22 +190,24 @@ details.more{max-width:760px;border:1px solid var(--line);border-radius:10px;mar
 .tiles.groups .tile{gap:2px}.tiles.groups .tile>a{padding:9px 0;border-top:1px solid var(--line)}
 .slot{aspect-ratio:16/9;border:2px dashed color-mix(in srgb,var(--c) 55%,var(--line));border-radius:12px;background:color-mix(in srgb,var(--c) 7%,var(--bg));display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;padding:12px}.slot svg{width:48px;height:48px;color:var(--c)}
 </style>
-<link rel="stylesheet" href="polish.css?v=3"></head><body>
-<header><div class="wrap bar"><a class="brand" href="#home"></a><a id="whob" class="btn who" href="#signin"></a><button id="theme" type="button"></button><button id="menu" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><nav id="mainnav" aria-label="Main"><a href="#home" data-ic="lessons">Lessons</a><div class="dd"><button type="button" aria-expanded="false" aria-controls="m-mech" data-ic="mech">Mechanisms</button><div class="menu" id="m-mech"><a href="#mechanisms" data-ic="spin"><b>3D models</b><span>Real FTC parts, moving</span></a><a href="#labs" data-ic="flask"><b>Experiments</b><span>Change a number, see what happens</span></a><a href="#fix" data-ic="fix"><b>Find the problem</b><span>Test a broken robot and name the cause</span></a><a href="#repair" data-ic="repair"><b>Hyperion repair guides</b><span>Swap a motor, chain or servo</span></a><a href="#tips" data-ic="tips"><b>Shop notes</b><span>What we learned by building</span></a></div></div><div class="dd"><button type="button" aria-expanded="false" aria-controls="m-cad" data-ic="cad">CAD</button><div class="menu" id="m-cad"><a href="#practice" data-ic="ruler"><b>CAD practice</b><span>Drawings, FTC parts, assemblies and challenges</span></a><a href="#videos" data-ic="topics"><b>Fusion topics</b><span>What to learn, in order</span></a><a href="#cad" data-ic="file"><b>CAD files</b><span>Ready parts to download</span></a><a href="#addin" data-ic="part"><b>FTC Parts Library</b><span>Real REV and goBILDA parts inside Fusion</span></a><a href="#printer" data-ic="printer"><b>3D printing</b><span>Slicer, filament and upkeep</span></a></div></div><a href="#shop" data-ic="cart">Shop</a><a href="#ftc" data-ic="rules">FTC rules</a><a href="#glossary" data-ic="words">Glossary</a><div class="dd"><button type="button" aria-expanded="false" aria-controls="m-team" data-ic="team">Team</button><div class="menu" id="m-team"><a href="#week" data-ic="week"><b>First week</b><span>Five short days for new members</span></a><a href="#skills" data-ic="skill"><b>Skill checks</b><span>Show it for real, with a mentor</span></a><a href="#progress" data-ic="trend"><b>My progress</b><span>Your scores, before and after</span></a><a href="#team" data-ic="chart"><b>Team stats</b><span>How the whole team is doing</span></a><a href="#coach" data-ic="coach"><b>Mentor page</b><span>What to teach and who needs help</span></a><a href="#plan" data-ic="plan"><b>Our plan</b><span>How the team keeps going</span></a><a href="#season" data-ic="season"><b>Season handover</b><span>What we leave for next year</span></a></div></div></nav></div></header>
+<link rel="stylesheet" href="polish.css?v=10"></head><body>
+<a class="skip" href="#" onclick="const m=document.querySelector('main');m.tabIndex=-1;m.focus();return false">Skip to content</a>
+<header><div class="wrap bar"><a class="brand" href="#home"></a><a id="whob" class="btn who" href="#signin"></a><button id="searchbtn" type="button" aria-label="Search the site" aria-keyshortcuts="Control+K Meta+K"></button><button id="theme" type="button"></button><button id="menu" type="button" aria-expanded="false" aria-controls="mainnav">Menu</button><nav id="mainnav" aria-label="Main"><div class="dd"><button type="button" aria-expanded="false" aria-controls="m-learn" data-ic="lessons">Learn</button><div class="menu" id="m-learn"><a href="#home" data-ic="lessons"><b>Home</b><span>Where to start and what is next</span></a><a href="#lessons" data-ic="steps"><b>All Lessons</b><span>Browse and filter every lesson</span></a><a href="#cat-ai" data-ic="ai"><b>AI in Engineering</b><span>Use AI well for design and code</span></a><a href="#welcome-survey" data-ic="trend"><b>Learning Path</b><span>Pick your role and get an order</span></a><a href="#week" data-ic="week"><b>First Week</b><span>Five short days for new members</span></a><a href="#videos" data-ic="watch"><b>Video Tutorials</b><span>Fusion topics, in order</span></a></div></div><div class="dd"><button type="button" aria-expanded="false" aria-controls="m-explore" data-ic="spin">Explore</button><div class="menu" id="m-explore"><a href="#mechanisms" data-ic="spin"><b>3D Models</b><span>Real FTC parts, moving</span></a><a href="#labs" data-ic="flask"><b>Experiments</b><span>Change a number, see what happens</span></a><a href="#fix" data-ic="fix"><b>Find the Problem</b><span>Test a broken robot and name the cause</span></a><a href="#repair" data-ic="repair"><b>Hyperion Repair Guides</b><span>Swap a motor, chain or servo</span></a></div></div><div class="dd"><button type="button" aria-expanded="false" aria-controls="m-cad" data-ic="cad">CAD</button><div class="menu" id="m-cad"><a href="#practice" data-ic="ruler"><b>CAD Practice</b><span>Drawings, parts, assemblies and challenges</span></a><a href="#howto" data-ic="cad1"><b>Modeling Notes</b><span>How to model in Fusion, step by step</span></a><a href="#cad" data-ic="file"><b>CAD Downloads</b><span>Ready parts to download</span></a><a href="#addin" data-ic="part"><b>FTC Parts Library</b><span>Real REV and goBILDA parts in Fusion</span></a><a href="#printer" data-ic="printer"><b>3D Printing</b><span>Slicer, filament and upkeep</span></a></div></div><div class="dd"><button type="button" aria-expanded="false" aria-controls="m-res" data-ic="rules">Resources</button><div class="menu" id="m-res"><a href="#shop" data-ic="cart"><b>Parts Shop</b><span>Find parts and build a price list</span></a><a href="#ftc" data-ic="rules"><b>FTC Rules</b><span>The game, matches and inspection</span></a><a href="#glossary" data-ic="words"><b>Glossary</b><span>What each word means</span></a><a href="#tips" data-ic="tips"><b>Shop Notes</b><span>What we learned by building</span></a></div></div><div class="dd"><button type="button" aria-expanded="false" aria-controls="m-prog" data-ic="trend">Progress</button><div class="menu" id="m-prog"><a href="#progress" data-ic="trend"><b>My Progress</b><span>Your lessons and scores</span></a><a href="#skills" data-ic="skill"><b>Skill Checks</b><span>Show it for real, with a mentor</span></a><a href="#review" data-ic="check"><b>Words to Review</b><span>Words you have missed</span></a></div></div><div class="dd"><button type="button" aria-expanded="false" aria-controls="m-team" data-ic="team">Team</button><div class="menu" id="m-team"><a href="#team" data-ic="chart"><b>Team Statistics</b><span>How the whole team is doing</span></a><a href="#coach" data-ic="coach"><b>Mentor Page</b><span>What to teach and who needs help</span></a><a href="#plan" data-ic="plan"><b>Sustainability Plan</b><span>How the team keeps going</span></a><a href="#season" data-ic="season"><b>Season Handover</b><span>What we leave for next year</span></a><a href="#impact" data-ic="trend"><b>Team Impact</b><span>Anonymous site totals</span></a><a href="#dashboard" data-ic="chart"><b>Mentor Dashboard</b><span>Private numbers for leaders</span></a></div></div></nav></div></header>
 <main class="wrap"></main>
-<footer><div class="wrap btns"><a class="under" href="#progress">My progress</a><a class="under" href="#team">Team stats</a><a class="under" href="#plan">Our plan</a><a class="under" href="#credits">Credits</a><a class="under" href="#tips">Shop notes</a><a class="under" href="#sources">Sources</a><span class="dim">Doppler Effect, FTC Team 5703</span></div></footer>
+<footer><div class="wrap btns"><a class="under" href="#progress">My Progress</a><a class="under" href="#team">Team Stats</a><a class="under" href="#plan">Sustainability Plan</a><a class="under" href="#credits">Credits</a><a class="under" href="#tips">Shop Notes</a><a class="under" href="#sources">Sources</a><a class="under" href="#impact">Team Impact</a><a class="under" href="#privacy">Privacy</a><span class="dim">Doppler Effect, FTC Team 5703</span></div></footer>
 <script src="settings.js"></script>
-<script src="members.js"></script>
+<script src="members.js?v=10"></script>
 <script src="content.js"></script>
 <script src="pics.js"></script>
 <script src="fusion.js"></script>
 <script>const DRAWINGS={}</script>
-<script src="grader.js"></script>
+<script src="grader.js?v=10"></script>
 <script src="manual.js"></script>
-<script src="guides.js"></script>
+<script src="guides.js?v=10"></script>
 <script src="howto.js"></script>
 <script src="addon.js"></script>
 <script src="design.js"></script>
+<script src="ai.js?v=10"></script>
 <script src="lessons2.js"></script>
 <script src="tips.js"></script>
 <script src="labs.js"></script>
@@ -232,7 +233,7 @@ function jumps(page,id,extra){
   if(page==="cat")html=`<h2>Subjects</h2>`+SITE.categories.map(c=>item("#cat-"+c.id,c.name,c.id===id,0,c.id,TONE[c.id])).join("");
   const u=["unit","lesson","test","cards","pairs"].includes(page)&&findUnit(id);
   if(u&&page!=="lesson")html=`<h2><a href="#cat-${u.cat.id}">${icon(u.cat.id,18)}${esc(u.cat.name)}</a></h2>`+u.cat.units.map(x=>item("#unit-"+x.id,x.title,x.id===id,isDone(d,x),x.id)).join("");
-  if(u&&page==="lesson")html=`<h2><a href="#unit-${id}">${icon(id,18)}${esc(u.title)}</a></h2>`+u.lessons.map((l,i)=>item(`#lesson-${id}-${i}`,l.title,i===+extra,i!==+extra&&isRead(d,id,i),lessonIcon(id,i))).join("");
+  if(u&&page==="lesson")html=`<h2><a href="#unit-${id}">${icon(id,18)}${esc(u.title)}</a></h2>`+u.lessons.map((l,i)=>item(`#lesson-${id}-${i}`,l.title,i===+extra,i!==+extra&&lessonState(id,i,d)>=3,lessonIcon(id,i))).join("");
   const on=["lesson","ftc","mechanisms","labs","tips","practice","videos","cad","printer","awards","plan"].includes(page)&&!(page==="practice"&&id), hs=on?[...main.querySelectorAll("h2")].filter(h=>!h.closest("dialog,.card,.rail,[hidden]")):[];
   if(!html&&hs.length<3)return;
   const nav=document.createElement("nav"); nav.className="rail no-w"; nav.setAttribute("aria-label","Course and page"); nav.innerHTML=`<div>${html}${hs.length>1?`<h2>On this page</h2>`:""}</div>`;
@@ -266,7 +267,7 @@ const isDone=(d,u)=>d[u.id]&&d[u.id].done, isRead=(d,id,i)=>d[id]&&d[id].read&&d
 
 const tile=(ic,href,t,sub,done,all)=>`<a class="tile" style="--c:${TONE[toneFor(href)]||TONE.tips}" href="${href}">${icon(ic,34)}<b>${esc(t)}</b><span class="dim">${esc(sub)}</span>${all?`<span class="mini"><i style="width:${100*done/all}%"></i></span><span class="dim small">${done} of ${all} units done</span>`:""}</a>`;
 const group=(ic,t,l)=>`<div class="tile" style="--c:${TONE[toneFor(l[0][0])]||TONE.tips}">${icon(ic,30)}<b>${esc(t)}</b>${l.map(([h,n])=>`<a href="${h}">${esc(n)}</a>`).join("")}</div>`;
-const thumb=t=>`<span class="th">${pic3d(t," ")}</span>`;
+const thumb=t=>`<span class="th" aria-hidden="true">${pic3d(t," ").replace(' role="img" aria-label=" "',"")}</span>`;
 const plink=(t,href,title,sub,right=chev,ic)=>`<a class="withpic" href="${href}">${t?thumb(t):""}<span><b>${ic?icon(ic,22):""}${esc(title)}</b><br><span class="dim">${esc(sub)}</span></span><span>${right}</span></a>`;
 function home(){
   const d=load(), all=units(), next=all.find(u=>!isDone(d,u)&&d[u.id]), fresh=!all.some(u=>d[u.id]), go=next||all.find(u=>!isDone(d,u))||all[0], nh=Object.keys(d.hard||{}).length;
@@ -283,26 +284,37 @@ function category(id){
 }
 function unitPage(id){
   const u=findUnit(id); if(!u)return home(); const d=load(), r=d[id]||{}, enough=u.lessons.flatMap(l=>l.concepts).length>=4;
-  return crumb([u.cat.name,"#cat-"+u.cat.id],[u.title])+`<div class="headic">${icon(id,36)}${h1(u.title)}</div>`+`<p class="dim">Take the pretest, read the lessons, then take the posttest. A low pretest score is fine: it is there to show how much you learned.</p><div class="list">${enough?link("#test-"+id+"-pre","Pretest","10 questions. Guessing is fine.",r.pre!=null?r.pre+"%":chev):""}${unitGroups(u,(l,i)=>plink(([l.concepts[1],...l.concepts].find(c=>c&&pic3d(c[0]," "))||l.concepts[0])[0],`#lesson-${id}-${i}`,`Lesson ${i+1}: ${l.title}`,l.concepts.map(c=>c[0]).join(", "),isRead(d,id,i)?"Read ✓":chev,lessonIcon(id,i)))}${enough?link("#test-"+id+"-post","Posttest","10 questions. Get 80% to finish the unit.",r.post!=null?r.post+"%":chev):""}</div>
+  return crumb([u.cat.name,"#cat-"+u.cat.id],[u.title])+`<div class="headic">${icon(id,36)}${h1(u.title)}</div>`+`<p class="dim">Take the pretest, read the lessons, then take the posttest. A low pretest score is fine: it is there to show how much you learned.</p><div class="list">${enough?link("#test-"+id+"-pre","Pretest","10 questions. Guessing is fine.",r.pre!=null?r.pre+"%":chev):""}${unitGroups(u,(l,i)=>plink(([l.concepts[1],...l.concepts].find(c=>c&&pic3d(c[0]," "))||l.concepts[0])[0],`#lesson-${id}-${i}`,`Lesson ${i+1}: ${l.title}`,l.concepts.map(c=>c[0]).join(", "),lessonState(id,i,d)?stateTag(lessonState(id,i,d)):chev,lessonIcon(id,i)))}${enough?link("#test-"+id+"-post","Posttest","10 questions. Get 80% to finish the unit.",r.post!=null?r.post+"%":chev):""}</div>
   <h2>Games to help you remember</h2><div class="tiles two2">${tile("cards","#cards-"+id,"Flash cards","See the picture, say the word.")}${tile("pairs","#pairs-"+id,"Match the pairs",d.pairs&&d.pairs[id]?`Your best: ${d.pairs[id]} seconds.`:"Pictures and words, against the clock.")}</div>`;
 }
 const play=`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="3"/><path d="M19 15l15 9-15 9z" fill="currentColor"/></svg>`;
 const ownVideo=v=>/\.(mp4|webm)$/i.test(v)?`<video controls preload="metadata" src="${esc(v)}"></video>`:`<button type="button" class="vid" data-yt="${esc(v)}" aria-label="Play our video">${shot(v)}${play}</button>`;
-const media=(l,k)=>{ if(!l.videos.length&&!l.photos.length&&!(l.video&&!l.slot))return "";
-  const own=l.video&&!l.slot?`<figure>${ownVideo(l.video)}<figcaption>Our team's video</figcaption></figure>`:"";
-  const none=[!l.video&&!l.slot&&!(k in CLIPS)?"video":"",l.photos.length?"":"photos"].filter(Boolean);
-  return `<h2>Videos and photos</h2><div class="shots">${own}
-  ${l.videos.map(([v,t,by])=>`<figure><button type="button" class="vid" data-yt="${esc(v)}" aria-label="Play ${esc(t)}">${shot(v)}${play}</button><figcaption><b>${esc(t)}</b><br><span class="dim">${esc(by)}, <a class="under" href="https://www.youtube.com/watch?v=${esc(v)}" target="_blank" rel="noopener">open on YouTube</a></span></figcaption></figure>`).join("")}
-  ${l.photos.map(([src,t])=>`<figure><img src="${esc(src)}" alt="${esc(t)}" loading="lazy"><figcaption>${esc(t)}</figcaption></figure>`).join("")}</div>`};
-const slot=l=>!l.video?"":`<h2>Watch</h2><figure class="clip">${l.video?ownVideo(l.video)+"<figcaption>Our team's video</figcaption>":`<div class="slot no-w">${play}<span>${esc(l.title)} video goes here</span></div>`}</figure>`;
+const ytFig=([v,t,by])=>`<figure><button type="button" class="vid" data-yt="${esc(v)}" aria-label="Play ${esc(t)}">${shot(v)}${play}</button><figcaption><b>${esc(t)}</b><br><span class="dim">${esc(by)}, <a class="under" href="https://www.youtube.com/watch?v=${esc(v)}" target="_blank" rel="noopener">open on YouTube</a></span></figcaption></figure>`;
+// one video at the top of the lesson, the rest folded away near the end
+function lessonMedia(l,k,vids){
+  let top="", rest=vids;
+  if(CLIPS[k])top=clip(k); else if(l.video)top=`<h2>Watch</h2><figure class="clip">${ownVideo(l.video)}<figcaption>Our team's video</figcaption></figure>`;
+  else if(vids.length){top=`<h2>Watch</h2><div class="featured">${ytFig(vids[0])}</div>`;rest=vids.slice(1)}
+  const n=rest.length+l.photos.length;
+  const more=n?`<details class="more morev"><summary><b>More ${rest.length?"Videos":""}${rest.length&&l.photos.length?" and ":""}${l.photos.length?"Photos":""} (${n})</b></summary><div class="shots">${rest.map(ytFig).join("")}${l.photos.map(([src,t])=>`<figure><img src="${esc(src)}" alt="${esc(t)}" loading="lazy"><figcaption>${esc(t)}</figcaption></figure>`).join("")}</div></details>`:"";
+  return {top,more};
+}
 const app=l=>l.app?`<h2>Try it in 3D</h2><p>Stack cartridges, look inside, and watch the speed and torque change. <a class="under" href="${esc(l.app)}" target="_blank" rel="noopener">Open it on its own page</a></p><iframe class="app" title="3D gearbox explorer" sandbox="allow-scripts" src="${esc(l.app)}#${root.dataset.theme}"></iframe>`:"";
 function lessonPage(id,n){
   const u=findUnit(id), l=u&&u.lessons[n]; if(!l)return home();
   const d=load(), r=d[id]||(d[id]={}); (r.read=r.read||{})[n]=1; save(d);
   const next=+n+1<u.lessons.length?link(`#lesson-${id}-${+n+1}`,"Next lesson",u.lessons[+n+1].title):link(`#test-${id}-post`,"Take the posttest","10 questions");
   const g=GUIDE[id+"-"+n]||{}, vids={...l,videos:[...l.videos,...(MOREVIDEOS[id+"-"+n]||[]).filter(v=>!l.videos.some(x=>x[0]===v[0]))]};
-  return crumb([u.cat.name,"#cat-"+u.cat.id],[u.title,"#unit-"+id],[l.title])+h1(l.title)+(l.slot?slot(l):clip(id+"-"+n))+(g.m?`<h2>In 3D</h2><div class="models">${g.m.map(m=>model3d(m)).join("")}</div>`:"")+app(l)+`${l.guide?`<div class="guide">${l.guide.map(([t,p])=>`<h3>${esc(t)}</h3><p>${esc(p)}</p>`).join("")}</div>`:""}${g.b?`<div class="guide">${md(g.b)}${g.h||""}</div>`:""}${g.calc?gearCalc():""}${REMEMBER[id+"-"+n]?`<div class="remember"><b>Remember</b><p>${esc(REMEMBER[id+"-"+n])}</p></div>`:""}${lessonExtras(id+"-"+n)}
-  <h2>Words to know</h2><div class="words">${l.concepts.map(c=>{const code=!String(c[3]).startsWith("<svg"),p=pic3d(c[0],c[0]+", 3D picture")||(code?"":`<div class="pic">${art(c[3])}</div>`),f=c[4]?`<img src="${esc(c[4])}" alt="${esc(c[0])}" loading="lazy">`:realPhoto(c[0]);return `<section class="concept" data-own="${esc(c[0])}"><div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><p class="ex"><b>Example:</b> ${esc(c[2])}</p>${code?`<div class="code">${art(c[3])}</div>`:""}</div><div class="cpics${f?" duo":""}">${p?`<figure>${p}</figure>`:""}${f?`<figure>${f}<figcaption>Real photo</figcaption></figure>`:""}</div></section>`}).join("")}</div>${playBox(id+"-"+n)}${g.t?`<div class="try"><h3>Try it</h3><p>${inline(g.t)}</p></div>`:""}${orderBox(id+"-"+n)}${quickBox()}${media(vids,id+"-"+n)}<div class="list" style="margin-top:30px">${next}</div>`;
+  const k=id+"-"+n, N=u.lessons.length, M=lessonMedia(l,k,vids.videos);
+  const words=()=>`<h2>Words to Know</h2><div class="words">${l.concepts.map(c=>{const code=!String(c[3]).startsWith("<svg"),p=pic3d(c[0],c[0]+", 3D picture")||(code?"":`<div class="pic">${art(c[3])}</div>`),f=c[4]?`<img src="${esc(c[4])}" alt="${esc(c[0])}" loading="lazy">`:realPhoto(c[0]);return `<section class="concept" data-own="${esc(c[0])}"><div><h3>${esc(c[0])}</h3><p>${esc(c[1])}</p><p class="ex"><b>Example:</b> ${esc(c[2])}</p>${code?`<div class="code">${art(c[3])}</div>`:""}</div><div class="cpics${f?" duo":""}">${p?`<figure>${p}</figure>`:""}${f?`<figure>${f}<figcaption>Real photo</figcaption></figure>`:""}</div></section>`}).join("")}</div>`;
+  const goals=l.concepts.map(c=>`<b>${esc(c[0])}</b>`), list=goals.length>1?goals.slice(0,-1).join(", ")+" and "+goals[goals.length-1]:goals[0];
+  return crumb([u.cat.name,"#cat-"+u.cat.id],[u.title,"#unit-"+id],[l.title])+h1(l.title)
+  +`<p class="lvline">${levelTag(lessonLevel(u,+n))} <span class="dim">About ${lessonMinutes(u,+n)} min</span> ${stateTag(lessonState(id,+n))}</p>
+  <div class="lprog" role="img" aria-label="Lesson ${+n+1} of ${N} in ${esc(u.title)}">${u.lessons.map((x,i)=>`<i class="${i===+n?"now":lessonState(id,i)>=3?"done":""}"></i>`).join("")}<span class="dim small">Lesson ${+n+1} of ${N}</span></div>
+  <p class="goals">After this lesson you should be able to explain ${list}.</p>`
+  +M.top+(g.m?`<h2>In 3D</h2><div class="models">${g.m.map(m=>model3d(m)).join("")}</div>`:"")+app(l)+`${l.guide?`<div class="guide">${l.guide.map(([t,p])=>`<h3>${esc(t)}</h3><p>${esc(p)}</p>`).join("")}</div>`:""}${g.b?`<div class="guide">${md(g.b)}${g.h||""}</div>`:""}${g.calc?gearCalc():""}${REMEMBER[k]?`<div class="remember"><b>Remember</b><p>${esc(REMEMBER[k])}</p></div>`:""}${lessonExtras(k)}`
+  +words()+`${playBox(k)}${g.t?`<div class="try"><h3>Try It</h3><p>${inline(g.t)}</p></div>`:""}${orderBox(k)}${quickBox()}${M.more}
+  <nav class="list pn" aria-label="Previous and next lesson" style="margin-top:30px">${+n>0?link(`#lesson-${id}-${+n-1}`,"Previous lesson",u.lessons[+n-1].title):link(`#unit-${id}`,"Back to the unit",u.title)}${next}</nav>`;
 }
 const shuffle=a=>a.map(v=>[Math.random(),v]).sort((m,n)=>m[0]-n[0]).map(v=>v[1]);
 function testPage(id,kind){
@@ -347,17 +359,23 @@ function quiz(u,kind){
   draw();
 }
 </script>
-<script src="extras.js"></script>
-<script src="more.js"></script>
-<script src="look.js"></script>
-<script src="path.js"></script>
-<script src="labpages.js"></script>
-<script src="build.js"></script>
+<script src="extras.js?v=10"></script>
+<script src="more.js?v=10"></script>
+<script src="look.js?v=10"></script>
+<script src="path.js?v=10"></script>
+<script src="labpages.js?v=10"></script>
+<script src="build.js?v=10"></script>
 <script src="fusion2.js"></script>
-<script src="pages.js"></script>
+<script src="pages.js?v=10"></script>
 <script src="shopdata.js?v=3"></script>
-<script src="shop.js?v=3"></script>
+<script src="shop.js?v=10"></script>
 <script src="polish.js"></script>
+<script src="progress.js?v=10"></script>
+<script src="search.js?v=10"></script>
+<script src="dashboard.js?v=10"></script>
+<script src="titlecase.js?v=10"></script>
+<script src="cadui.js?v=10"></script>
+<script src="analytics.js?v=10"></script>
 <script>
 const search=t=>`<p><input type="search" placeholder="${t}" aria-label="${t}"></p><p id="none" class="dim" hidden>Nothing matches. Try a shorter word.</p>`;
 const glossary=()=>{const all=terms().sort((a,b)=>a.c[0].localeCompare(b.c[0])), L=t=>/[a-z]/i.test(t.c[0][0])?t.c[0][0].toUpperCase():"#", letters=[...new Set(all.map(L))];
@@ -365,11 +383,11 @@ const glossary=()=>{const all=terms().sort((a,b)=>a.c[0].localeCompare(b.c[0])),
 main.addEventListener("click",e=>{const b=e.target.closest("[data-jump]");if(b)pickLetter(b.dataset.jump)});
 /* ---------- CAD practice ---------- */
 const levelOf=l=>`<span class="dim"> ${l.length} ${l.length===1?"part":"parts"}</span>`;
-const asmCard=(a,best)=>{const n=a.parts.filter(i=>best[i]>=90).length;return `<a class="card pc" href="#practice-${a.id}">${pic3d("part:fin-"+a.id,a.name)}<b>${esc(exName(a.id,a.name))}</b><br><span class="dim">${n?`Passed ${n} of ${a.parts.length} parts`:esc(a.tip)}</span>${skillTags(a.skills)}</a>`};
+const asmCard=a=>asmCardHtml(a);
 function practiceList(){
   const best=load().parts||{};
   return `<div class="headic">${icon("ruler",36)}${h1("Shapes from drawings")}</div>`+`<p>Pick a drawing, model it in Fusion, then upload your file. You get a score out of 100 and a list of what to fix. 90 is a pass.</p><p><a class="btn" href="#videos">Fusion topics in order</a></p>
-  <p class="dim">Start at Beginner. Expert parts are hard on purpose and can take over an hour.</p>${["Beginner","Intermediate","Advanced","Expert"].map(v=>{const l=SITE.practice.filter(p=>p.level===v&&!p.asm&&!p.ftc),a=SITE.assemblies.filter(x=>x.level===v);return l.length?`<h2>${icon(headIcon(v),24)}${v}${levelOf([...l,...a])}</h2><div class="cards">${l.map(p=>practiceCard(p,best[p.id])).join("")}${a.map(x=>asmCard(x,best)).join("")}</div>`:""}).join("")}
+  <p class="dim">Start at Beginner. Expert parts are hard on purpose and can take over an hour. Times are estimates.</p>${cadBar()}${["Beginner","Intermediate","Advanced","Expert"].map(v=>{const l=SITE.practice.filter(p=>p.level===v&&!p.asm&&!p.ftc),a=SITE.assemblies.filter(x=>x.level===v);return l.length?`<div class="cadgroup"><h2>${icon(headIcon(v),24)}${v}${levelOf([...l,...a])}</h2><div class="cards">${l.map(p=>practiceCard(p,best[p.id])).join("")}${a.map(x=>asmCard(x,best)).join("")}</div></div>`:""}).join("")}
   <h2>Practice one tool</h2><div class="list">${SITE.techniques.map(([t,d,ids])=>`<div class="row tool"><span><b>${esc(t)}</b><br><span class="dim">${esc(d)}</span></span><span>${ids.map(i=>{const p=SITE.practice.find(x=>x.id===i);return `<a class="under" href="#practice-${i}">${esc(exName(i,p.name))}</a>`}).join("")}</span></div>`).join("")}</div>
   <h2>More places to practice</h2><div class="list">${SITE.practiceLinks.map(([t,s,h])=>`<a href="${esc(h)}" target="_blank" rel="noopener"><span><b>${esc(t)}</b><br><span class="dim">${esc(s)}</span></span><span>↗</span></a>`).join("")}</div>`;
 }
@@ -378,7 +396,7 @@ function videosPage(){
   let n=0; const find=i=>SITE.practice.find(p=>p.id===i)||SITE.assemblies.find(a=>a.id===i);
   return crumb([`Design and CAD`,"#cat-cad"],["Fusion topics"])+`<div class="headic">${icon("topics",36)}${h1("Fusion topics, in order")}</div>`+`<p>What to learn in Fusion, from first sketch to finished print.</p><div class="btns"><a class="btn" href="#howto">Step-by-step modeling notes</a></div>`
   +SITE.cadVideos.map(([g,l])=>`<h2>${esc(g)}</h2>${l.map(v=>`<section class="vt" id="v-${v.id}"><h3>${++n}. ${esc(v.title)}</h3><div class="${v.video?"two":""}">${v.video?`<div><figure class="clip">${ownVideo(ytId(v.video))}</figure></div>`:""}<div><ul>${v.points.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>${v.try.length?`<p class="dim">Practice it on ${v.try.map(i=>`<a class="under" href="#practice-${i}">${esc(exName(i,find(i).name))}</a>`).join(", ")}</p>`:""}</div></div></section>`).join("")}`).join("")
-  +`<details class="rec"><summary>Notes for whoever records these</summary><ul><li>Record the screen in 1080p and check that the text is readable.</li><li>Say what you are about to click before you click it.</li><li>Show the key you press on screen each time.</li><li>Keep each video under about 10 minutes. Split it if it runs longer.</li><li>Model something real from start to finish in each one.</li><li>Show one common mistake and how to fix it.</li></ul></details>`;
+  ;
 }
 function assemblyPage(a){
   const best=load().parts||{};
@@ -395,6 +413,7 @@ function practicePage(id){
   ${practiceBody(p)}
   ${howBox(p)}
   <h2>Check your model</h2><ol><li>In Fusion, right click your body and choose <b>Save As Mesh</b>.</li><li>Pick <b>STL (Binary)</b>, <b>Millimeter</b> and <b>High</b> refinement, then save it.</li><li>Upload the file here. It stays on your computer.</li></ol>
+  ${GRADING}
   <label class="drop"><input type="file" accept=".stl"><b>Choose your STL file</b><br><span class="dim">or drag it here</span></label><div id="result" aria-live="polite"></div>
   ${next?`<div class="list" style="margin-top:30px">${link("#practice-"+next.id,"Next exercise",exName(next.id,next.name))}</div>`:""}`;
 }
@@ -415,7 +434,7 @@ function grader(id){
       <div class="maps">${["top","front","right"].map(v=>`<figure><canvas data-v="${v}"></canvas><figcaption class="dim">${v[0].toUpperCase()+v.slice(1)} view</figcaption></figure>`).join("")}</div>
       ${g.parts.length?`<h3 style="margin-top:20px">How the score adds up</h3>${g.parts.map(([n,v,m])=>`<div class="meter"><span>${n}</span><i><b style="width:${100*v/m}%"></b></i><span>${Math.round(v)} / ${m}</span></div>`).join("")}${g.minus?`<p class="dim">Minus ${Math.round(g.minus)} for missing or extra features.</p>`:""}<p class="dim">A part with a wrong size, hole or edge cannot score above 89.</p>`:""}</div>`;
       $$("[data-v]").forEach(c=>Grader.draw(c,g.view,c.dataset.v));
-    }catch(e){out.innerHTML=`<div class="box"><b>We could not check that file.</b><p style="margin:6px 0 0">${esc(e.message)}</p></div>`}
+    }catch(e){if(typeof Stats!=="undefined")Stats.track("error","grade:"+p.id); out.innerHTML=`<div class="box"><b>We could not check that file.</b><p style="margin:6px 0 0">${esc(e.message)}</p></div>`}
     input.value="";
   };
   input.onchange=()=>run(input.files[0]);
@@ -520,17 +539,23 @@ function route(){
   const [page,id,extra]=location.hash.slice(1).split("-"); closeSolid(); if(live){live.api.destroy();live=null} stopLab();
   main.innerHTML=page==="welcome"?welcomePage(id):page==="cat"?category(id):page==="unit"?unitPage(id):page==="lesson"?lessonPage(id,extra):page==="test"?testPage(id,extra):page==="mechanisms"?mechanisms():page==="labs"?labsPage():page==="lab"?labPage(id):page==="skills"?skillsPage():page==="skill"?skillPage(id):page==="fix"?fixPage(id):NEWPAGES[page]?NEWPAGES[page][0](id):page==="review"?reviewPage():page==="sources"?sourcesPage():page==="practice"?(!id?practiceHome():practiceSection(id)||practicePage(id)):page==="build"?buildPage(id):page==="challenge"?challengePage(id):page==="videos"?videosPage():page==="printer"?printerPage():page==="tips"?notesPage():page==="howto"?howtoPage():page==="cad"?cadPage():page==="addin"?addinPage():page==="cards"?cardsPage(id):page==="pairs"?pairsPage(id):page==="signin"?signinPage():page==="team"?teamPage():page==="plan"?planPage():page==="glossary"?glossary():page==="model"?modelPage(id):page==="awards"?awards():page==="award"?awardPage(id):page==="advance"?advance():page==="awardquiz"?awardQuizPage():page==="progress"?progressPage():page==="credits"?credits():page==="ftc"?ftc():page==="ftcquiz"?quizPage():page==="manual"?readerPage():home();
   main.style.animation="none";main.offsetWidth;main.style.animation="";
-  const tab=["ftc","ftcquiz","manual","awards","award","advance","awardquiz"].includes(page)?"#ftc":page==="model"?"#mechanisms":page==="lab"?"#labs":page==="sources"?"#tips":page==="skill"?"#skills":page==="review"?"#progress":["labs","fix","skills","mechanisms","practice","cad","addin","glossary","printer","team","progress","plan","tips","week","coach","repair","season","shop"].includes(page)?"#"+page:["howto","build","challenge"].includes(page)?"#practice":page==="videos"?"#videos":["signin","credits"].includes(page)?"":"#home"; shutMenu(); $$("#mainnav a").forEach(a=>{const on=a.hash===tab;a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")}); shutDrops(); $$(".dd").forEach(d=>d.firstChild.classList.toggle("on",!!d.querySelector("a.on")));
-  if(page==="test"&&$("#quiz"))quiz(findUnit(id),extra); if(page==="practice"&&id)grader(id); if(page==="practice"&&id==="challenges")showGallery($("#newest")); if(page==="challenge")runChallenge(id); if(page==="ftcquiz")ftcQuiz(); if(page==="awardquiz")awardQuiz(); if(page==="progress")runProgressPage(); if(page==="signin")runSignin(); if(main.querySelector("#counter"))paintCounter(); if(page==="team")runTeam(); if(page==="plan")$("#print").onclick=()=>print(); if(page==="cards")cardsGame(id); if(page==="pairs"&&findUnit(id))pairsGame(id);
+  const tab=["ftc","ftcquiz","manual","awards","award","advance","awardquiz"].includes(page)?"#ftc":page==="model"?"#mechanisms":page==="lab"?"#labs":page==="sources"?"#tips":page==="skill"?"#skills":page==="review"?"#review":["labs","fix","skills","mechanisms","practice","cad","addin","glossary","printer","team","progress","plan","tips","week","coach","repair","season","shop","lessons","howto","ftc","videos","review","impact","dashboard"].includes(page)?"#"+page:["build","challenge"].includes(page)?"#practice":page==="videos"?"#videos":["signin","credits"].includes(page)?"":"#home"; shutMenu(); $$("#mainnav a").forEach(a=>{const on=a.hash===tab;a.classList.toggle("on",on);on?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current")}); shutDrops(); $$(".dd").forEach(d=>d.firstChild.classList.toggle("on",!!d.querySelector("a.on")));
+  if(page==="test"&&$("#quiz"))quiz(findUnit(id),extra); if(page==="practice"&&id)grader(id); if(page==="practice")runCadBar(!id); if(page==="practice"&&id==="challenges")showGallery($("#newest")); if(page==="challenge")runChallenge(id); if(page==="ftcquiz")ftcQuiz(); if(page==="awardquiz")awardQuiz(); if(page==="progress")runProgressPage(); if(page==="signin")runSignin(); if(main.querySelector("#counter"))paintCounter(); if(page==="team")runTeam(); if(page==="plan")$("#print").onclick=()=>print(); if(page==="cards")cardsGame(id); if(page==="pairs"&&findUnit(id))pairsGame(id);
   if(page==="lesson"&&findUnit(id)&&findUnit(id).lessons[extra]){const k=id+"-"+extra;guidePics(k);if(PLAY[k])PLAY[k].run();orderGame(k);quickCheck(id,+extra)}
   if(["lesson","model","lab","fix","skill","tips","awards","award","advance","practice","build","challenge","ftc","cad","addin"].includes(page))lightWords(main); jumps(page,id,extra); if(page==="glossary")pickLetter("1"); paintWho(); runGear(); runPts(); if(page==="manual")reader(id);
   if(page==="welcome")runWelcome(id);
   runLabPages(page,id,extra); if(NEWPAGES[page])NEWPAGES[page][1](id);
-  const s=$("input[type=search]"); if(s&&page!=="labs"&&page!=="shop")s.oninput=()=>{if(page==="glossary")pickLetter(s.value.trim()?"all":"1"); const q=s.value.toLowerCase().trim();let n=0;$$("[data-find]").forEach(c=>{const on=c.dataset.find.includes(q);c.style.display=on?"":"none";n+=on});$$("[data-group]").forEach(g=>g.style.display=[...g.querySelectorAll("[data-find]")].some(c=>c.style.display!=="none")?"":"none");$("#none").hidden=n>0};
+  const s=$("input[type=search]:not([name=q])"); if(s&&page!=="labs"&&page!=="shop")s.oninput=()=>{if(page==="glossary")pickLetter(s.value.trim()?"all":"1"); const q=s.value.toLowerCase().trim();let n=0;$$("[data-find]").forEach(c=>{const on=c.dataset.find.includes(q);c.style.display=on?"":"none";n+=on});$$("[data-group]").forEach(g=>g.style.display=[...g.querySelectorAll("[data-find]")].some(c=>c.style.display!=="none")?"":"none");$("#none").hidden=n>0};
   const h=main.querySelector("h1"); document.title=(h?h.textContent+" | ":"")+SITE.team; scrollTo(0,0); if(!first&&h)h.focus({preventScroll:true}); first=false;
   decorate(page,id,extra); leftLesson(page,id,extra);
 }
-["practice-drawings.js","practice-drawings2.js","practice-drawings3.js"].forEach(f=>{const t=document.createElement("script");t.src=f;t.async=false;if(f.endsWith("3.js"))t.onload=()=>{if(/^#practice-./.test(location.hash))route()};document.body.append(t)});
+// the drawings are large, so they load the first time an exercise is opened
+let drawingsState=0;
+function needDrawings(){ if(drawingsState)return; drawingsState=1; let left=3;
+  ["practice-drawings.js","practice-drawings2.js","practice-drawings3.js"].forEach(f=>{const t=document.createElement("script");t.src=f;t.async=false;
+    t.onload=()=>{if(!--left){drawingsState=2;if(/^#practice-./.test(location.hash))route()}};
+    t.onerror=()=>{t.remove();drawingsState=0;const e=document.querySelector(".sheet.wait");if(e)e.textContent="The drawing did not load. Check your internet, then reload the page."};
+    document.body.append(t)}); }
 addEventListener("hashchange",route); addEventListener("members",paintWho); addEventListener("members",()=>{const h=location.hash;if(!h||h==="#home")decorate()}); route(); Members.sync(true);
 </script>
 <script defer src="./shop-photos.js"></script>

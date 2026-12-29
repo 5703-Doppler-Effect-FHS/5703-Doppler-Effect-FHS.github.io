@@ -1,0 +1,31 @@
+SITE STATISTICS, REVIEWS AND PROBLEM REPORTS
+
+Nothing is counted until the team's Google Sheet is connected. No paid service is needed.
+
+New team sheet: follow SETUP-SCORES.txt. It already includes everything below.
+
+Sheet already connected:
+1. Open the team's Google Sheet, then Extensions > Apps Script.
+2. Copy your TEAM_CODE and COACH_CODE somewhere safe.
+3. Replace all the code with the new scores-script.txt and put your two codes back.
+4. Check SEASON_START near the bottom.
+5. Deploy > Manage deployments > pencil icon > Version: New version > Deploy.
+   The web app link stays the same.
+6. In the Reviews tab, type "tags" in cell G1 if it is empty.
+7. Upload the new website files.
+
+Check it works:
+1. Open the live site, visit a few pages, wait a minute.
+2. The Sheet should now have an Events tab.
+3. Open Team > Mentor Dashboard and type the coach code.
+
+To turn counting off for everyone, add   analytics:false,   inside SETTINGS in settings.js.
+A browser can also turn it off on the Privacy page.
+
+What is stored: time, a random browser id, a random visit id, the event, the page or item, and a number.
+No names, IP addresses or device details. Events never connect to student accounts.
+
+Limits: these are honest totals, not an audit. Anyone on the internet can send events to a public
+web app, so the script limits how many it accepts per hour. Blockers and private windows lower the
+counts. The dashboard reads the whole Events tab, so after a season or two move old rows to another
+sheet if it gets slow.

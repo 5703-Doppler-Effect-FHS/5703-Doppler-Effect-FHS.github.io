@@ -22,6 +22,13 @@ const profile=()=>load().profile||null;
 const learnPath=(p=profile())=>{if(!p||!p.roles||!p.roles.length)return [];
   return [...new Set(["start1","start2",...ROLES.filter(r=>p.roles.includes(r[0])).flatMap(r=>r[3])])].filter(id=>findUnit(id))};
 
+/* What students see for each section. The ids (start, cad, build...) stay the same, so saved answers still line up. */
+const CONFLABEL={ai:["AI in Engineering","Using AI to design and code, and checking its work."],start:["FTC Fundamentals","How a season and a match work, and the words teams use."],cad:["CAD & Fusion","Modeling parts and assemblies in Fusion and getting them ready to make."],build:["Fabrication","Hardware, tools, frames, materials and putting a robot together."],wire:["Electronics & Wiring","Hubs, motors, sensors, batteries and reliable cables."],mech:["Mechanical Design","Gears, belts, arms, intakes and shooters."],code:["Programming","TeleOp, autonomous, sensors and robot control."],comp:["Competition Preparation & Strategy","Match prep, competition procedures, field rules, alliance collaboration and strategy."],team:["Team Operations","The engineering portfolio, judging, awards, outreach and running the team."]};
+const confName=c=>(CONFLABEL[c.id]||[c.name])[0];
+const SCALE=[[1,"I've never done this before"],[2,"I understand the basics"],[3,"I can do this with some help"],[4,"I can do this independently"],[5,"I could teach someone else"],[0,"I haven't tried this yet"]];
+const scaleKey=()=>`<ul class="scalekey">${SCALE.map(([v,t])=>`<li><b>${v||"N/A"}</b> ${t}</li>`).join("")}</ul>`;
+const scaleChoices=(name,picked)=>choices(name,SCALE.map(([v,t])=>[v,`<span aria-hidden="true">${v||"N/A"}</span><span class="vh">${v?v+", ":""}${t}</span>`]),picked);
+
 /* ---------- small pop up ---------- */
 let pop;
 function closePop(){if(pop){const d=pop;pop=null;d.close();d.remove()}}
@@ -46,17 +53,17 @@ function runWelcome(step){
   const lock=old.conf&&Object.keys(old.conf).length;
   f.innerHTML=`<h2>What do you do, or want to do?</h2><p class="dim">Pick all that fit.</p><div class="roles">${ROLES.map(([id,t,s])=>`<label style="--c:${TONE[id]||TONE.tips}"><input type="checkbox" name="role" value="${id}"${roles.has(id)?" checked":""}><span><b>${icon(id,22)}${t}</b><br><span class="dim">${s}</span></span></label>`).join("")}</div>
   ${lock?`<p class="dim">Your starting answers are kept as they are, so we can compare later.</p>`:`<h2>How experienced are you overall?</h2>${choices("exp",EXP.map((t,i)=>[i+1,t]),old.exp)}
-  <h2>How confident are you in each section?</h2><p class="dim">1 is not at all. 5 is very confident.</p><div class="confs">${SITE.categories.map(c=>`<fieldset style="--c:${TONE[c.id]}"><legend>${esc(c.name)}</legend>${choices("c-"+c.id,[1,2,3,4,5].map(n=>[n,n]),conf[c.id])}</fieldset>`).join("")}</div>`}
+  <h2>Where Are You Now?</h2><p>Pick a number for each area. We ask again after you finish a subject, so you and the team can see what the lessons changed. It is not graded.</p>${scaleKey()}<div class="confs">${SITE.categories.map(c=>`<fieldset style="--c:${TONE[c.id]}"><legend>${esc(confName(c))}</legend><p class="dim small">${(CONFLABEL[c.id]||["",""])[1]}</p>${scaleChoices("c-"+c.id,conf[c.id])}</fieldset>`).join("")}</div>`}
   <p class="err" role="alert"></p><button class="main">Show my path</button>`;
   // "not sure" stands on its own
-  f.onchange=e=>{if(e.target.name==="role"&&e.target.checked)f.querySelectorAll('[name="role"]').forEach(x=>{if(x!==e.target&&(e.target.value==="new"||x.value==="new"))x.checked=false})};
+  f.onchange=e=>{f.querySelector(".err").textContent=""; if(e.target.name==="role"&&e.target.checked)f.querySelectorAll('[name="role"]').forEach(x=>{if(x!==e.target&&(e.target.value==="new"||x.value==="new"))x.checked=false})};
   f.onsubmit=e=>{e.preventDefault(); const er=f.querySelector(".err"), picked=[...f.querySelectorAll('[name="role"]:checked')].map(x=>x.value);
     if(!picked.length){er.textContent="Pick at least one thing you do. \"Not sure yet\" is fine.";return}
     const p={...old,roles:picked,at:Date.now()};
-    if(!lock){const get=n=>{const x=f.querySelector(`[name="${n}"]:checked`);return x?+x.value:0};
-      p.exp=get("exp"); p.conf={}; for(const c of SITE.categories)p.conf[c.id]=get("c-"+c.id);
+    if(!lock){const get=n=>{const x=f.querySelector(`[name="${n}"]:checked`);return x?+x.value:null};
+      p.exp=get("exp"); p.conf={}; for(const c of SITE.categories)p.conf[c.id]=get("c-"+c.id); p.scale=2;
       if(!p.exp){er.textContent="Pick how experienced you are overall.";return}
-      const miss=SITE.categories.find(c=>!p.conf[c.id]); if(miss){er.textContent=`Pick a number for ${miss.name}.`;return}
+      const miss=SITE.categories.find(c=>p.conf[c.id]==null); if(miss){er.textContent=`Pick a number, or N/A, for ${confName(miss)}.`;return}
       p.t=new Date().toISOString()}
     const d=load(); d.profile=p; save(d); flag.set("welcomed","1"); location.hash="home"};
 }
@@ -68,12 +75,12 @@ function confidenceCheck(cat){
   const c=SITE.categories.find(x=>x.id===cat); if(!c||!needsCheck(c))return;
   const start=profile().conf[cat];
   const d=openPop(`<form><h2>You finished ${esc(c.name)}</h2><p>Do you feel more confident than when you started?</p>${choices("more",[["yes","Yes"],["same","About the same"],["no","No"]])}
-    <p>Rate yourself again. You said <b>${start} of 5</b> at the start.</p>${choices("level",[1,2,3,4,5].map(n=>[n,n]))}<p class="dim small">1 is not at all. 5 is very confident.</p>
+    <p>Rate yourself again for <b>${esc(confName(c))}</b>. You said <b>${start} of 5</b> at the start.</p>${scaleKey()}${scaleChoices("level")}
     <p class="err" role="alert"></p><div class="between"><button type="button" data-later>Ask me later</button><button class="main">Save</button></div></form>`);
   d.querySelector("[data-later]").onclick=closePop;
   d.querySelector("form").onsubmit=e=>{e.preventDefault(); const more=d.querySelector('[name="more"]:checked'), level=d.querySelector('[name="level"]:checked');
     if(!more||!level){d.querySelector(".err").textContent="Answer both questions, or pick Ask me later.";return}
-    const x=load(); (x.profile.end=x.profile.end||{})[cat]={t:new Date().toISOString(),more:more.value,level:+level.value}; save(x); closePop(); decorate(...location.hash.slice(1).split("-"))};
+    const x=load(); (x.profile.end=x.profile.end||{})[cat]={t:new Date().toISOString(),more:more.value,level:+level.value||null}; save(x); closePop(); decorate(...location.hash.slice(1).split("-"))};
 }
 
 /* ---------- lesson reviews, no name attached ---------- */
@@ -83,22 +90,21 @@ const setRated=k=>flag.set("rated:"+who2(),(flag.get("rated:"+who2())||"")+","+k
 const skipped=new Set();
 const lessonOf=k=>{const [u,n]=k.split("-"),x=findUnit(u);return x&&x.lessons[n]?{u:x,l:x.lessons[n],n:+n}:null};
 const starRow=()=>`<div class="stars" role="radiogroup" aria-label="Stars out of 5">${[1,2,3,4,5].map(n=>`<span class="star"><i></i>${[n-.5,n].map(v=>`<button type="button" role="radio" aria-checked="false" aria-label="${v} out of 5 stars" data-v="${v}"></button>`).join("")}</span>`).join("")}<b class="starn">Pick stars</b></div>`;
+const REVIEWTAGS=["Easy to Follow","Helpful Video","Useful Example","Too Difficult","Too Easy","Needs More Examples","Confusing Explanation","Incorrect Information","Broken Feature","Other"];
 function reviewPop(key){
   const x=lessonOf(key); if(!x)return;
   let stars=0;
   const skip=()=>{skipped.add(key)};
-  const d=openPop(`<form novalidate><h2>How was this lesson?</h2><p><b>${esc(x.l.title)}</b> <span class="dim">(${esc(x.u.title)})</span></p><p class="dim small">This is anonymous. Your name is not saved with it. You can skip it.</p>
-    ${starRow()}<label>Why that rating?<textarea name="why" rows="2" maxlength="600"></textarea></label><label>How could we improve it?<textarea name="better" rows="2" maxlength="600"></textarea></label>
-    <p class="err" role="alert"></p><div class="between"><button type="button" data-skip>Skip</button><button class="main">Send review</button></div></form>`,skip);
+  const d=openPop(`<form novalidate><h2>How Was This Lesson?</h2><p><b>${esc(x.l.title)}</b> <span class="dim">(${esc(x.u.title)})</span></p><p class="dim small">Your name is not saved with it. Only team leaders can read it. Stars alone are enough.</p>
+    ${starRow()}<fieldset class="tags"><legend>Anything that fits? (optional)</legend>${REVIEWTAGS.map(t=>`<label><input type="checkbox" name="tag" value="${t}"><span>${t}</span></label>`).join("")}</fieldset><label>Comments (optional)<textarea name="why" rows="2" maxlength="600"></textarea></label>
+    <p class="err" role="alert"></p><div class="between"><button type="button" data-skip>Skip</button><button class="main">Send Review</button></div></form>`,skip);
   const row=d.querySelector(".stars"), paint=v=>{row.querySelectorAll(".star").forEach((s,i)=>s.firstChild.style.width=Math.max(0,Math.min(1,v-i))*100+"%");row.querySelector(".starn").textContent=v?`${v} of 5`:"Pick stars"};
   row.querySelectorAll("button").forEach(b=>{b.onclick=()=>{stars=+b.dataset.v;paint(stars);row.querySelectorAll("button").forEach(o=>o.setAttribute("aria-checked",o===b))};b.onmouseenter=()=>paint(+b.dataset.v)});
   row.onmouseleave=()=>paint(stars);
   d.querySelector("[data-skip]").onclick=()=>{skip();closePop()};
-  d.querySelector("form").onsubmit=e=>{e.preventDefault(); const f=e.target, why=f.elements.why.value.trim(), better=f.elements.better.value.trim(), er=d.querySelector(".err");
+  d.querySelector("form").onsubmit=e=>{e.preventDefault(); const f=e.target, why=f.elements.why.value.trim(), tags=[...f.querySelectorAll('[name="tag"]:checked')].map(c=>c.value), er=d.querySelector(".err");
     if(!stars){er.textContent="Pick a number of stars, or press Skip.";return}
-    if(why.length<3){er.textContent="Please say why you gave that rating.";f.elements.why.focus();return}
-    if(better.length<3){er.textContent="Please say how we could improve. \"Nothing to change\" is fine.";f.elements.better.focus();return}
-    Members.review({lesson:key,stars,why,better}); setRated(key); closePop();
+    Members.review({lesson:key,stars,why,better:"",tags}); setRated(key); closePop();
     const b=$("#ratebtn"); if(b&&b.dataset.k===key){b.disabled=true;b.textContent="Thanks for the review"}
     toast("Thanks for the review.")};
 }
@@ -150,17 +156,17 @@ function decorate(page,id,extra){
 function teamExtra(T,box){
   const avg1=l=>l.length?(l.reduce((a,b)=>a+b,0)/l.length).toFixed(1):"-";
   const profs=T.members.map(m=>({name:m.name,p:m.profile})).filter(x=>x.p&&x.p.conf);
-  const rows=SITE.categories.map(c=>{const start=profs.map(x=>x.p.conf[c.id]).filter(Boolean), pair=profs.filter(x=>x.p.conf[c.id]&&(x.p.end||{})[c.id]);
+  const rows=SITE.categories.map(c=>{const start=profs.map(x=>x.p.conf[c.id]).filter(Boolean), pair=profs.filter(x=>x.p.conf[c.id]&&((x.p.end||{})[c.id]||{}).level);
     return {c,n:start.length,s:avg1(start),m:pair.length,a:avg1(pair.map(x=>x.p.conf[c.id])),b:avg1(pair.map(x=>x.p.end[c.id].level)),yes:pair.filter(x=>x.p.end[c.id].more==="yes").length}});
   const reviews=(T.reviews||[]).filter(r=>lessonOf(r.lesson)&&r.stars>0).sort((a,b)=>a.t<b.t?1:-1), by={};
   for(const r of reviews)(by[r.lesson]=by[r.lesson]||[]).push(r);
   const name=k=>{const x=lessonOf(k);return `${x.u.title}: ${x.l.title}`};
   const list=Object.entries(by).map(([k,l])=>({k,l,av:l.reduce((a,r)=>a+ +r.stars,0)/l.length})).sort((a,b)=>a.av-b.av);
   box.insertAdjacentHTML("beforeend",`<h2>Confidence, start and after</h2><p class="dim small">From the start survey (${profs.length} ${profs.length===1?"person":"people"}) and the question asked after finishing a section. Out of 5. "Start" and "After" compare the same people.</p>
-  ${profs.length?`<div class="scroll"><table><thead><tr><th>Section</th><th class="n">All at start</th><th class="n">Finished</th><th class="n">Start</th><th class="n">After</th><th class="n">Feel more confident</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.c.name)}</td><td class="n">${r.s}</td><td class="n">${r.m}</td><td class="n">${r.a}</td><td class="n">${r.b}</td><td class="n">${r.m?`${r.yes} of ${r.m}`:"-"}</td></tr>`).join("")}</tbody></table></div><p class="btns"><button type="button" id="ccsv">Save survey answers (CSV)</button></p>`:`<p class="dim">No survey answers yet.</p>`}
+  ${profs.length?`<div class="scroll"><table><thead><tr><th>Section</th><th class="n">All at start</th><th class="n">Finished</th><th class="n">Start</th><th class="n">After</th><th class="n">Feel more confident</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(confName(r.c))}</td><td class="n">${r.s}</td><td class="n">${r.m}</td><td class="n">${r.a}</td><td class="n">${r.b}</td><td class="n">${r.m?`${r.yes} of ${r.m}`:"-"}</td></tr>`).join("")}</tbody></table></div><p class="btns"><button type="button" id="ccsv">Save survey answers (CSV)</button></p>`:`<p class="dim">No survey answers yet.</p>`}
   <h2>Lesson reviews</h2><p class="dim small">Anonymous. Lowest rated first.</p>
-  ${list.length?list.map(({k,l,av})=>`<details class="rv"><summary><b>${av.toFixed(1)} ★</b> ${esc(name(k))} <span class="dim">(${l.length})</span></summary>${l.map(r=>`<div><b>${+r.stars} ★</b> <span class="dim">${esc(String(r.t).slice(0,10))}</span><p><b>Why:</b> ${esc(r.why)}</p><p><b>Improve:</b> ${esc(r.better)}</p></div>`).join("")}</details>`).join("")+`<p class="btns"><button type="button" id="rcsv">Save reviews (CSV)</button></p>`:`<p class="dim">No reviews yet.</p>`}`);
+  ${list.length?list.map(({k,l,av})=>`<details class="rv"><summary><b>${av.toFixed(1)} ★</b> ${esc(name(k))} <span class="dim">(${l.length})</span></summary>${l.map(r=>`<div><b>${+r.stars} ★</b> <span class="dim">${esc(String(r.t).slice(0,10))}</span>${r.tags?`<p class="dim small">${esc([].concat(r.tags).join("; "))}</p>`:""}${r.why?`<p><b>Comment:</b> ${esc(r.why)}</p>`:""}${r.better?`<p><b>Improve:</b> ${esc(r.better)}</p>`:""}</div>`).join("")}</details>`).join("")+`<p class="btns"><button type="button" id="rcsv">Save reviews (CSV)</button></p>`:`<p class="dim">No reviews yet.</p>`}`);
   const ex=T.sample?"example-":"", on=(i,f)=>{const b=box.querySelector("#"+i);if(b)b.onclick=f};
   on("ccsv",()=>csv([["Name","Roles","Overall experience at start",...SITE.categories.flatMap(c=>[c.name+" start",c.name+" after",c.name+" more confident"])],...profs.map(({name,p})=>[name,(p.roles||[]).join(" "),EXP[p.exp-1]||"",...SITE.categories.flatMap(c=>{const e=(p.end||{})[c.id]||{};return [p.conf[c.id]||"",e.level||"",e.more||""]})])],ex+"team-survey.csv"));
-  on("rcsv",()=>csv([["Date","Lesson","Stars","Why","How to improve"],...reviews.map(r=>[String(r.t).slice(0,10),name(r.lesson),r.stars,r.why,r.better])],ex+"lesson-reviews.csv"));
+  on("rcsv",()=>csv([["Date","Lesson","Stars","Comment","How to improve","Tags"],...reviews.map(r=>[String(r.t).slice(0,10),name(r.lesson),r.stars,r.why,r.better,[].concat(r.tags||[]).join("; ")])],ex+"lesson-reviews.csv"));
 }

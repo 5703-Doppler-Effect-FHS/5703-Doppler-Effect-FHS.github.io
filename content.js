@@ -1,12 +1,13 @@
-// EDIT THIS FILE to change anything on the site. Everything between quotes is text people see.
+// EDIT THIS FILE to change lessons. Keep every file in the main folder of the repo, not in folders.
+// Everything between quotes is text people see.
 //
-// A key term looks like this:   ["Term","What it means.","A real example.",picture or code,"photos/my-photo.jpg"]
+// A key term looks like this:   ["Term","What it means.","A real example.",picture or code,"my-photo.jpg"]
 //   The photo at the end is optional. Leave it out until you have one.
 //   The pretests and posttests are made from these terms automatically.
 //
 // A lesson can also have extras, after its list of terms:
-//   lesson("Name",[ ...terms... ],{video:"abc123XYZ",photos:[["photos/drill.jpg","Our drill press"]],videos:[["YouTubeID","Title","Channel"]]})
-//   video  = your team's own video: a YouTube ID, or a file such as "videos/screws.mp4"
+//   lesson("Name",[ ...terms... ],{video:"abc123XYZ",photos:[["drill.jpg","Our drill press"]],videos:[["YouTubeID","Title","Channel"]]})
+//   video  = your team's own video: a YouTube ID, or a file such as "gears.mp4"
 //   photos = your own pictures with a caption
 //   videos = helpful videos from other people
 
@@ -94,11 +95,11 @@ const SITE={
     ["Alliance","Two teams working together on the same side.","Red has your robot and another school's robot.",S(BOT(40,35)+BOT(156,35)+T(120,52,"+")+T(62,95,"your robot")+T(178,95,"partner"))],
     ["Auto","The first 30 seconds, when robots run by themselves.","Nobody touches a controller while the robot scores.",S(R(20,60,200,20)+R(20,60,42,20,1)+T(41,50,"30 s")+T(41,100,"code only"))],
     ["TeleOp","The two minutes when drivers control the robot.","It starts 8 seconds after the self-driving part ends.",S(R(20,60,200,20)+R(74,60,146,20,1)+T(147,50,"2 min")+T(147,100,"drivers"))],
-    ["Drive team","The students and coach who stand at the field during play.","Up to three drivers, one human player and one coach.",S([40,80,120,160,200].map(x=>MAN(x,40)).join("")+T(120,110,"drivers, human player, coach"))]],
+    ["Drive team","The students and coach who work at the field during play.","Up to four people, with no more than one coach.",S([45,95,145,195].map(x=>MAN(x,40)).join("")+T(120,110,"drivers, human player, coach"))]],
     {videos:[["sUH3z5a5S9I","This season's game: BIOBUZZ","FIRST Tech Challenge"]]}),
    lesson("A season",[
     ["Kickoff","The day in September when the new game is announced.","The whole team watches the reveal and starts listing ideas.",S(P("M40 40L95 25V95L40 80Z",1)+L(105,60,130,60)+L(102,40,125,28)+L(102,80,125,92)+T(175,64,"new game!"))],
-    ["Competition Manual","The official rule book for the season.","You look up R102 to check the 18 inch starting size.",S(R(70,15,100,110,1)+[40,58,76,94].map(y=>L(84,y,156,y)).join(""))],
+    ["Competition Manual","The official rule book for the season.","You look up R102 to check the 18 inch starting size. Open it from the FTC rules page.",S(R(70,15,100,110,1)+[40,58,76,94].map(y=>L(84,y,156,y)).join(""))],
     ["Inspection","The check a robot must pass before it can play.","A volunteer makes sure it fits the size limit and is wired safely.",S(BOT(50,50)+R(140,25,60,85)+YES(158,50)+YES(158,72)+YES(158,94))],
     ["Qualifier","An event where teams play, get judged and try to move on.","Doing well here can send you to the state championship.",F("event","do well","state")],
     ["Gracious Professionalism","Competing hard while being kind and helping others.","Lending a spare motor to a team you play next.",S(MAN(70,45)+MAN(170,45)+L(80,60,160,60)+T(120,50,"help"))]])]),
@@ -106,13 +107,13 @@ const SITE={
    lesson("Before you start",[
     ["Safety glasses","Eye protection you wear any time tools or robots are running.","A snapped zip tie bounces off the lens, not your eye.",S(R(45,50,60,40,1)+R(135,50,60,40,1)+L(105,62,135,62)+L(45,60,25,50)+L(195,60,215,50))],
     ["Tie back","Keeping hair, strings and sleeves away from spinning parts.","Hoodie strings go inside your shirt before drilling.",S(C(120,50,28)+P("M95 38Q120 10 145 38")+P("M147 45Q175 55 165 85")+R(145,42,10,8,1))],
-    ["Closed-toe shoes","Footwear that covers your whole foot.","A dropped battery lands on a sneaker, not on bare toes.",S(P("M50 40H95V75Q150 75 175 95V110H50Z",1)+L(50,102,175,102))],
+    ["Closed-toe shoes","Footwear that covers your whole foot.","A dropped battery lands on a sneaker, not on a bare foot.",S(P("M50 40H95V75Q150 75 175 95V110H50Z",1)+L(50,102,175,102))],
     ["Clear workspace","A table with only the tools and parts you need.","No loose screws where the wheels are about to spin.",S(L(20,95,220,95)+L(40,95,40,125)+L(200,95,200,125)+BOT(98,57))],
-    ["Ask first","Checking with a trained person before using a new tool.","A mentor shows you the drill press the first time.",S(MAN(80,45)+MAN(160,45)+P("M95 20H145V38H120L112 46V38H95Z")+T(120,33,"how?"))]]),
+    ["Ask first","Checking with a trained person before using a new tool.","A mentor shows you the drill press before you touch it.",S(MAN(80,45)+MAN(160,45)+P("M95 20H145V38H120L112 46V38H95Z")+T(120,33,"how?"))]]),
    lesson("While you work",[
-    ["Power off","Switching the robot off before your hands go inside it.","You flip the switch, then fix the chain.",S(R(90,30,60,80,1)+R(105,70,30,30,1)+T(120,55,"OFF"))],
+    ["Power off","Switching the robot fully down before your hands go inside it.","You flip the switch, then fix the chain.",S(R(90,30,60,80,1)+R(105,70,30,30,1)+T(120,55,"OFF"))],
     ["Hands clear","Calling out a warning before the robot moves.","You say \"clear!\" and wait until everyone steps back.",S(BOT(98,55)+C(120,72,52)+T(120,135,"stay outside"))],
-    ["Cut away","Pointing the blade so a slip moves away from your body.","The knife travels toward the empty side of the table.",S(MAN(50,45)+R(80,70,40,8,1)+P("M120 70L150 74L120 78Z")+A(155,74,205,74))],
+    ["Cut away","Pointing the blade so a slip moves outward, not into you.","The knife travels toward the empty side of the table.",S(MAN(50,45)+R(80,70,40,8,1)+P("M120 70L150 74L120 78Z")+A(155,74,205,74))],
     ["Hot tool","Something that burns, like a soldering iron or printer nozzle.","You put the iron back in its stand after every insert.",S(R(30,60,90,20,1)+P("M120 64L165 70L120 76Z")+[175,190,205].map(x=>P(`M${x} 90q8 -12 0 -24q-8 -12 0 -24`)).join(""))],
     ["Battery care","Handling packs so they never short, crush or overheat.","A pack with a torn wrap goes to a mentor, not the robot.",S(BAT(35,55)+YES(65,110)+R(145,55,50,26,1)+P("M155 55l8 10l-6 6l10 10")+NO(170,110))]])])]},
  {id:"cad",name:"Design and CAD",blurb:"Draw parts in Fusion, print them and fit them together.",units:[
@@ -122,7 +123,7 @@ const SITE={
     ["Dimension","A number that fixes the size of something in a drawing.","Typing 24 mm between two hole centers.",S(C(70,60,10)+C(170,60,10)+L(70,75,70,105)+L(170,75,170,105)+A(120,98,72,98)+A(120,98,168,98)+T(120,118,"24 mm"))],
     ["Constraint","A rule that controls how lines relate to each other.","Forcing two lines to stay parallel.",S(L(40,50,200,50)+L(40,95,200,95)+L(112,42,104,58)+L(124,42,116,58)+L(112,87,104,103)+L(124,87,116,103)+T(120,130,"parallel"))],
     ["Fully defined","A drawing where every size and position is locked.","No line can be dragged, and Fusion shows them all in black.",S(R(60,35,120,60,1)+C(60,95,5)+T(120,115,"120 x 60, pinned at corner")+T(120,27,"nothing can move"))],
-    ["Construction line","A helper line used for layout that does not become a solid edge.","A dashed center line used to space two holes evenly.",S(R(40,35,160,70)+L(120,20,120,125,1)+C(80,70,9)+C(160,70,9))]],{videos:[["iXxghtBnWaY","Learn Fusion, day 1: your first 3D model","DBA Design Studio"]]}),
+    ["Construction line","A dashed helper for layout that does not become a solid edge.","Drawn through the middle to space two holes evenly.",S(R(40,35,160,70)+L(120,20,120,125,1)+C(80,70,9)+C(160,70,9))]],{videos:[["iXxghtBnWaY","Learn Fusion, day 1: your first 3D model","DBA Design Studio"]]}),
    lesson("Making it 3D",[
     ["Extrude","Pulls a flat shape into a solid with thickness.","Turning a rectangle into a 4 mm thick plate.",S(P("M30 110L60 85H120L90 110Z",1)+A(130,90,130,45)+P("M140 70L170 45H230L200 70Z",1)+P("M140 70V95H200V70M200 95L230 70V45"))],
     ["Body","A single solid piece of shape inside a design.","One block in the browser list that you can show or hide.",S(P("M70 50L100 30H180L150 50Z",1)+P("M70 50V105H150V50M150 105L180 85V30")+T(120,130,"one solid"))],
@@ -134,7 +135,7 @@ const SITE={
     ["Clearance","A planned gap so two parts can fit or move.","Leaving 0.2 mm on each side so a lid slides on.",S(P("M50 30H190V120H170V50H70V120H50Z",1)+R(78,55,84,60,1)+T(120,135,"gap on each side"))],
     ["Tolerance","How far a real size may differ from the drawn size.","A 10 mm peg that prints anywhere from 9.8 to 10.2 mm.",S(R(70,40,100,45,1)+A(120,105,72,105)+A(120,105,168,105)+T(120,125,"10 ± 0.2 mm"))],
     ["Wall thickness","How much material lies between the inside and outside of a part.","A printed box with 2 mm sides instead of 0.8 mm.",S(R(50,25,140,90,1)+R(70,45,100,50)+A(30,70,50,70)+A(90,70,70,70)+T(120,132,"sides of a box"))],
-    ["Layer direction","The way printed layers stack, which sets where a part is weakest.","A hook that snaps between the lines because it was printed standing up.",S(R(60,25,50,90,1)+[40,55,70,85,100].map(y=>L(60,y,110,y)).join("")+A(150,70,200,70)+T(175,95,"splits here"))],
+    ["Layer direction","The way a print is stacked, which sets where it is weakest.","A hook that snaps between the lines because it was printed standing up.",S(R(60,25,50,90,1)+[40,55,70,85,100].map(y=>L(60,y,110,y)).join("")+A(150,70,200,70)+T(175,95,"splits here"))],
     ["Overhang","A part of a print that sticks out with nothing under it.","The flat top arm of a T shape that needs support.",S(P("M95 115V55H45V30H195V55H145V115Z",1)+L(45,115,195,115)+T(52,85,"no support"))]]),
    lesson("Working smarter",[
     ["STL","A mesh file made of triangles, commonly sent to a slicer.","Exporting a bracket so Bambu Studio can slice it.",S(P("M60 110L120 25L180 110Z",1)+L(90,68,150,68)+L(90,68,120,110)+L(150,68,120,110)+T(120,132,"triangles"))],
@@ -148,7 +149,7 @@ const SITE={
     ["Filament","The plastic string a printer melts.","A 1.75 mm roll of black PETG.",S(C(85,70,50,1)+C(85,70,16)+P("M85 20Q160 10 175 60V120"))],
     ["PETG","A tough plastic that bends a little before it breaks.","We print robot parts with it because it takes hits well.",S(P("M40 90Q120 40 200 90")+P("M40 102Q120 52 200 102")+A(120,25,120,55)+T(120,125,"bends, does not snap"))],
     ["Build plate","The flat surface a print sticks to.","Wipe it clean so corners do not lift.",S(P("M30 100L70 70H210L170 100Z",1)+P("M95 85V55H145V85"))],
-    ["First layer","The bottom layer, which holds everything above it.","Watch it finish before you walk away.",S(R(50,95,140,8,1)+R(70,80,100,15)+R(70,65,100,15)+L(20,103,220,103))]],
+    ["First layer","The bottom slice, which holds everything above it.","Watch it finish before you walk away.",S(R(50,95,140,8,1)+R(70,80,100,15)+R(70,65,100,15)+L(20,103,220,103))]],
     {videos:[["f05hmVVJJ-E","Bambu Studio basics","The 3D Print Zone"]]}),
    lesson("Making prints strong",[
     ["Walls","The solid outlines around the outside of a print.","Going from 2 to 4 makes a bracket much stiffer.",S(R(50,20,140,100)+R(58,28,124,84)+R(66,36,108,68)+T(120,74,"4 lines thick"))],
@@ -177,7 +178,7 @@ const SITE={
     ["Screw length","How long a screw is, usually measured from under the head.","The 10 in M3 x 10.",S(R(40,35,28,56,1)+threads(68,55,120)+L(68,92,68,112)+L(188,71,188,112)+A(128,108,70,108)+A(128,108,186,108)+T(128,126,"10 mm"))],
     ["Socket head","A tall round head with a six sided hole in the top.","The most common cap screw on FTC kits, tightened from above.",S(R(30,40,45,50,1)+threads(75,57,90)+C(195,65,28,1)+hex(195,65,13))],
     ["Button head","A low domed head for places with little room.","A rounded top that keeps a moving slide from catching.",S(P("M75 40Q35 45 35 65Q35 85 75 90Z",1)+threads(75,57,100))],
-    ["Countersunk","A cone shaped head that sits flush with the surface.","A screw in a wheel plate that nothing can snag on.",S(P("M30 50H90L105 72H125L140 50H210V115H30Z",1)+P("M90 50H140L122 68V105H108V68Z",1))]]), {guide:SCREW_GUIDE.slice(0,6)}),
+    ["Countersunk","A cone shaped head that sits flush with the surface.","A screw in a wheel plate that nothing can snag on.",S(P("M30 50H90L105 72H125L140 50H210V115H30Z",1)+P("M90 50H140L122 68V105H108V68Z",1))]]), {guide:SCREW_GUIDE.slice(0,6),video:""}),
    lesson("Nuts, holes and tightening",[
     ["Hex nut","A six sided piece with inside threads that goes on the end of a screw.","The plain metal piece you hold with a wrench while turning.",S(hex(80,70,42)+C(80,70,16)+R(160,48,28,45,1)+T(174,115,"side view"))],
     ["Nylock","A locking nut with a plastic ring that resists vibration.","The kind you use on a drivetrain so it does not shake loose.",S(R(70,60,100,40,1)+R(82,40,76,20)+L(100,40,100,100,1)+L(140,40,140,100,1)+T(120,28,"nylon ring")+T(120,120,"metal"))],
@@ -188,7 +189,7 @@ const SITE={
    lesson("Hand tools",[
     ["Hex key","An L shaped six sided bar that turns screws with inside sockets.","The 2.5 mm one used on M3 cap screws.",S(P("M60 25H76V100H200V116H60Z",1)+hex(68,18,9))],
     ["Wrench","A flat tool with an open jaw or ring that grips the outside of a nut.","Holding the back side still while you tighten the front.",S(P("M30 65H165Q175 40 205 45L190 62V78L205 95Q175 100 165 75H30Z",1))],
-    ["Nut driver","A screwdriver style handle with a deep six sided socket.","Spinning a 5.5 mm nut down a long stud inside a frame.",S(R(25,52,75,36,1)+R(100,64,75,12)+R(175,56,40,28)+hex(225,70,9))],
+    ["Nut driver","A screwdriver style handle with a deep six sided socket.","Spinning a 5.5 mm hex down a long stud inside a frame.",S(R(25,52,75,36,1)+R(100,64,75,12)+R(175,56,40,28)+hex(225,70,9))],
     ["Calipers","A sliding tool that measures sizes to a fraction of a millimeter.","Checking that a shaft is 7.98 mm wide.",S(R(20,45,200,18,1)+P("M30 63V115L45 63")+P("M110 63V115L95 63")+R(85,38,65,32)+T(117,59,"8.0"))],
     ["Flush cutters","Small snips that trim close to a surface.","Cutting the tail off a zip tie with no sharp stub.",S(P("M30 40L130 70L30 100M130 70L200 45M130 70L200 95")+C(130,70,5,1)+L(215,25,215,115))]]),
    lesson("Shop tools",[
@@ -202,7 +203,7 @@ const SITE={
     ["Heat-set insert","A brass threaded sleeve melted into plastic with a soldering iron.","Giving a printed mount metal threads you can reuse.",S(P("M30 60H95V115H30ZM145 60H210V115H145Z",1)+R(95,60,50,35)+[68,76,84].map(y=>L(95,y,145,y)).join("")+P("M112 15H128V45L120 55L112 45Z",1))],
     ["Standoff","A threaded post that holds two plates a set distance apart.","Keeping the two sides of a gearbox 24 mm from each other.",S(R(30,20,180,14,1)+R(30,106,180,14,1)+R(58,34,18,72)+R(164,34,18,72))],
     ["Gusset","A triangle shaped brace that stiffens a corner.","Adding a diagonal plate where an upright meets the base.",S(R(40,15,22,105)+R(62,98,150,22)+P("M62 45L135 98H62Z",1))],
-    ["Two-point mount","Fastening in two or more places so a part cannot pivot.","Using a pair of screws on a sensor so it cannot twist.",S(R(40,45,160,50,1)+C(75,70,11)+C(165,70,11)+L(68,70,82,70)+L(158,70,172,70))],
+    ["Two-point mount","Fastening at both ends so a part cannot swing.","Using a pair of screws on a sensor so it cannot twist.",S(R(40,45,160,50,1)+C(75,70,11)+C(165,70,11)+L(68,70,82,70)+L(158,70,172,70))],
     ["Threadlocker","A liquid that hardens in threads to stop loosening.","A drop of blue on a metal motor screw.",S(threads(40,62,150)+P("M110 15Q126 40 110 48Q94 40 110 15Z",1)+R(130,52,40,36))]],{videos:[["eVNfVQTYIz4","Installing heat-set inserts","PTSolns"]]}),
    lesson("Shafts and hubs",[
     ["Shaft","A rod that carries spinning parts and passes power along.","The hex rod that runs through your intake rollers.",S(R(20,62,200,16,1)+R(60,30,22,80)+R(150,42,22,56))],
@@ -212,7 +213,7 @@ const SITE={
     ["Spacer","A plain sleeve that fills a gap so parts stay in position.","A 3 mm ring that stops a wheel rubbing the frame.",S(R(20,64,200,12)+R(40,25,20,90,1)+R(60,50,40,40,1)+R(100,30,30,80))]])]),
   unit("build5","Motors and servos","Intermediate",[
    lesson("Motors",[
-    ["HD Hex Motor","The main motor on our robot, made by REV.","It spins about 6000 times a minute with nothing attached.",S(R(60,40,110,60,1)+R(170,62,30,16,1)+R(40,48,20,44)+T(115,74,"motor"))],
+    ["HD Hex Motor","The REV spinner that powers our wheels and arm.","It spins about 6000 times a minute with nothing attached.",S(R(60,40,110,60,1)+R(170,62,30,16,1)+R(40,48,20,44)+T(115,74,"motor"))],
     ["Speed","How many turns something makes each minute.","A flywheel at 3000 rpm.",S(C(110,70,40,1)+P("M110 18A52 52 0 0 1 162 70")+A(161,60,162,72)+T(205,75,"rpm"))],
     ["Torque","Twisting strength.","An arm with a heavy claw needs a lot of it.",S(C(60,70,10,1)+R(60,64,120,12,1)+A(172,30,172,60)+T(120,110,"push x distance"))],
     ["Stall","When a motor is powered but cannot turn.","An arm jammed on the frame, getting hot fast.",S(R(30,45,70,50,1)+R(100,62,40,16,1)+R(140,30,20,80,1)+NO(195,70))],
@@ -240,7 +241,7 @@ const SITE={
    lesson("Plan and test",[
     ["Prototype","A quick, rough version built to learn something.","Cardboard and tape to see if a claw shape works.",F("rough","test","improve")],
     ["Brainstorm","Listing many ideas before picking one.","Everyone draws three intakes and nobody says no yet.",S([50,120,190].map(x=>C(x,50,22,1)+L(x,72,x,82)).join("")+T(120,115,"many ideas first"))],
-    ["Decision matrix","A table that scores ideas so the choice is fair.","The roller intake gets 13 points and the claw gets 9.",S(R(30,25,180,90)+L(30,55,210,55)+L(30,85,210,85)+L(100,25,100,115)+L(155,25,155,115)+T(127,45,"fast")+T(182,45,"easy")+T(65,75,"roller")+T(65,105,"claw")+T(127,75,"5")+T(182,75,"4")+T(127,105,"3")+T(182,105,"3"))],
+    ["Decision matrix","A table that scores ideas so the choice is fair.","The roller intake scores 33 and the claw scores 23.",S(R(30,25,180,90)+L(30,55,210,55)+L(30,85,210,85)+L(100,25,100,115)+L(155,25,155,115)+T(127,45,"fast")+T(182,45,"easy")+T(65,75,"roller")+T(65,105,"claw")+T(127,75,"5")+T(182,75,"4")+T(127,105,"3")+T(182,105,"3"))],
     ["Cycle test","Running something many times to find weak spots.","Opening the claw 100 times and counting the misses.",S(P("M120 25A45 45 0 1 1 78 55")+A(80,62,77,50)+T(120,75,"x 100"))],
     ["Bill of materials","A list of every part you need and how many.","24 screws, 24 nuts, 4 bearings, 2 plates.",S(R(60,15,120,110)+T(105,40,"screws")+T(160,40,"24")+T(105,65,"nuts")+T(160,65,"24")+T(105,90,"plates")+T(160,90,"2"))]]),
    lesson("Easy to fix, hard to break",[
@@ -259,13 +260,26 @@ const SITE={
     ["Main power switch","One switch that turns off the whole robot.","It sits where anyone can reach it quickly.",S(BAT(20,57)+L(75,70,105,70)+R(105,52,34,36,1)+L(139,70,170,70)+R(170,50,50,40,1)+T(122,45,"on/off")+T(195,74,"hub"))]],
     {videos:[["9yTXpZ_AJBk","The Control and Expansion Hubs","Edwin Yazbec"]]}),
    lesson("Ports",[
-    ["Motor port","Where motor power cables plug in. Each hub has four.","Front left goes in port 0.",S(R(40,45,160,50,1)+[0,1,2,3].map(i=>R(54+i*36,60,22,20)+T(65+i*36,115,i)).join(""))],
+    ["Motor port","Where the thick two-wire power cables plug in. Each hub has four.","Front left goes in port 0.",S(R(40,45,160,50,1)+[0,1,2,3].map(i=>R(54+i*36,60,22,20)+T(65+i*36,115,i)).join(""))],
     ["Encoder port","Where the cable that counts motor turns plugs in.","Motor 2 needs its count cable in number 2 as well.",S(R(30,45,55,50,1)+L(85,60,150,60)+L(85,80,150,80,1)+R(150,45,60,50,1)+T(118,50,"power")+T(118,100,"counts"))],
-    ["Servo port","Where servo cables plug in. Each hub has six.","The dark wire goes to the ground pin.",S(R(20,50,200,40,1)+[0,1,2,3,4,5].map(i=>R(31+i*31,62,20,16)+T(41+i*31,110,i)).join(""))],
+    ["Servo port","Where servo cables plug in. Each hub has six.","The white signal wire goes to the S on the hub.",S(R(20,50,200,40,1)+[0,1,2,3,4,5].map(i=>R(31+i*31,62,20,16)+T(41+i*31,110,i)).join(""))],
     ["I2C port","Where smart sensors send numbers to the hub.","A color or distance sensor plugs in here.",S(R(30,50,55,40,1)+A(85,70,150,70)+R(150,45,60,50,1)+T(57,74,"sensor")+T(180,74,"hub"))],
     ["Digital port","Where simple on or off sensors plug in.","A touch sensor reads pressed or not pressed.",S(P("M30 95H75V45H120V95H165V45H210")+T(52,115,"off")+T(98,35,"on"))]],
-    {videos:[["Hx5LLxSHOMc","Wiring a robot, start to finish","Edwin Yazbec"]]})]),
-  unit("wire2","Clean, reliable wiring","Intermediate",[
+    {videos:[["Hx5LLxSHOMc","Wiring a robot, start to finish","Edwin Yazbec"]]}),
+   lesson("Every cable explained",[
+    ["Motor power cable","Two thick wires that carry up to 12 volts to make a shaft spin.","The hub swaps plus and minus to make it go backward.",S(R(20,50,50,40,1)+R(170,50,50,40,1)+L(70,62,170,62)+L(70,78,170,78)+T(45,74,"hub")+T(195,74,"motor")+T(120,55,"red")+T(120,95,"black"))],
+    ["Encoder cable","Four thin wires that report how far a motor has turned.","Black is ground, red is 3.3 V, white and blue carry the counts.",S(R(20,40,50,60,1)+R(170,40,50,60,1)+[50,63,77,90].map(y=>L(70,y,170,y)).join("")+T(45,74,"hub")+T(195,74,"count"))],
+    ["Servo cable","Three wires: ground, 5 volts and a signal that says which angle.","Black goes to the ground mark. This plug can go in backward.",S(R(20,45,50,50,1)+R(170,45,50,50,1)+[55,70,85].map(y=>L(70,y,170,y)).join("")+T(45,74,"hub")+T(195,74,"servo")+T(120,50,"ground")+T(120,115,"signal"))],
+    ["I2C cable","Four wires that let smart sensors send numbers to the hub.","White carries the data and blue keeps the beat.",S(R(20,40,50,60,1)+R(170,40,50,60,1)+[50,63].map(y=>L(70,y,170,y)).join("")+P("M70 80H90V72H105V80H120V72H150V80H170")+P("M70 95H80V87H90V95H100V87H110V95H120V87H130V95H140V87H150V95H170")+T(45,74,"hub")+T(195,74,"sensor"))],
+    ["RS485 cable","Three thin wires that let two hubs talk to each other.","It runs from the Control Hub to the Expansion Hub, next to a power cable.",S(R(15,40,80,60,1)+R(145,40,80,60,1)+[58,70,82].map(y=>L(95,y,145,y)).join("")+T(55,74,"Control")+T(185,74,"Expansion"))]],
+    {videos:[["jHfYzrSF4pY","Crimping a JST connector","enph twofivethree"]]}),
+   lesson("Where everything plugs in",[
+    ["Port map","A list of what is plugged into each numbered port.","Motor 0 is frontLeft, motor 1 is frontRight.",S(R(50,20,140,100)+L(50,45,190,45)+L(110,20,110,120)+T(80,37,"port")+T(150,37,"name")+T(80,65,"0")+T(150,65,"frontLeft")+T(80,90,"1")+T(150,90,"frontRight"))],
+    ["Analog port","Where sensors that send a changing voltage plug in.","A potentiometer on an arm sends 0 to 3.3 volts.",S(P("M30 100Q60 100 80 70T130 45T210 40")+L(30,115,215,115)+T(120,132,"voltage goes up and down"))],
+    ["+5V power port","Extra 5 volt supply for small things that are not servos.","It feeds an LED strip or a powered USB hub.",S(R(30,50,60,40,1)+A(90,70,150,70)+R(150,50,60,40,1)+T(60,74,"5 V")+T(180,74,"lights"))],
+    ["USB port","Where a webcam plugs into the hub.","The camera sends video through one cable.",S(R(30,45,70,50,1)+C(65,70,14)+C(65,70,5,1)+L(100,70,160,70)+R(160,58,40,24,1)+T(65,115,"camera"))],
+    ["Status light","The colored light on a hub that shows how it is doing.","Solid green means it is running and connected.",S(R(60,40,120,60,1)+C(150,70,10)+P("M150 48V40M166 58l6-5M166 82l6 5M150 92v8")+T(105,74,"hub"))]],
+    {videos:[["YdgaknRQvKQ","Control Hub: getting started","REV Robotics"],["mUgn_jmI3U0","Why robots disconnect, and the fix","Brogan M. Pratt"]]})]),  unit("wire2","Clean, reliable wiring","Intermediate",[
    lesson("Connectors",[
     ["XT30","The yellow plug used for robot battery power.","It only fits one way, so plus and minus cannot swap.",S(P("M80 40H160V100H95L80 85Z",1)+C(105,70,9)+C(138,70,9)+T(105,118,"+")+T(138,118,"-"))],
     ["JST VH","The two pin plug that carries motor power.","It clicks when it is all the way in.",S(R(85,45,70,45,1)+R(98,58,16,18)+R(126,58,16,18)+L(106,90,106,120)+L(134,90,134,120))],
@@ -295,10 +309,10 @@ const SITE={
   unit("mech2","Planetary gearboxes","Intermediate",[
    lesson("Inside a planetary gearbox",[
     ["Sun gear","The small gear in the middle. The motor turns it.","A 13 tooth one gives more torque than a 29 tooth one.",S(C(120,70,64)+G(120,70,20,10)+A(200,30,140,60)+T(205,24,"here"))],
-    ["Planet gears","The gears that roll around the middle gear.","REV cartridges have several that share the load.",S(C(120,70,64)+C(120,70,17)+G(120,30,16,9)+G(120,110,16,9)+G(80,70,16,9)+G(160,70,16,9))],
+    ["Planet gears","The small ones that roll around the middle one.","REV cartridges have several that share the load.",S(C(120,70,64)+C(120,70,17)+G(120,30,16,9)+G(120,110,16,9)+G(80,70,16,9)+G(160,70,16,9))],
     ["Ring gear","The outer gear with teeth on the inside. It stays still.","It is the black case of each cartridge.",S(C(120,70,64,1)+C(120,70,52)+Array.from({length:24},(_,i)=>L(120+52*Math.cos(i*.262),70+52*Math.sin(i*.262),120+46*Math.cos(i*.262),70+46*Math.sin(i*.262))).join(""))],
     ["Carrier","The plate that holds the rolling gears. It is the output.","It turns slower but much stronger than the motor.",S(C(120,70,58)+C(120,70,40,1)+[[120,38],[120,102],[88,70],[152,70]].map(([x,y])=>C(x,y,6)).join("")+C(120,70,10))],
-    ["In-line output","The output shaft sits on the same line as the motor.","That is why this gearbox is so compact.",S(R(30,45,70,50,1)+R(100,40,70,60,1)+R(170,62,45,16,1)+L(10,70,230,70,1))]],
+    ["In-line output","A shaft that sits on the same center as the motor.","That is why this gearbox is so compact.",S(R(30,45,70,50,1)+R(100,40,70,60,1)+R(170,62,45,16,1)+L(10,70,230,70,1))]],
     {app:"planetary-gearbox-explorer.html",videos:[["5piYEX-jRt4","Planetary gear set operation","WeberAuto"]]}),
    lesson("Using the UltraPlanetary",[
     ["UltraPlanetary","REV's gearbox made of cartridges you stack on a motor.","We use one on every HD Hex Motor.",S(R(20,45,70,50,1)+R(95,40,30,60,1)+R(130,40,30,60,1)+R(165,40,20,60)+R(185,63,35,14,1))],
@@ -309,9 +323,9 @@ const SITE={
   unit("mech3","Arms and lifts","Intermediate",[
    lesson("Arms",[
     ["Pivot","The point an arm turns around.","A shaft in two bearings, one on each side plate.",S(R(40,90,60,30,1)+C(70,85,8,1)+L(70,85,195,35)+P("M165 90A95 95 0 0 0 155 48"))],
-    ["Four-bar linkage","Four linked bars that keep the end level while lifting.","A cup stays upright all the way up.",S(L(50,110,150,60)+L(50,80,150,30)+L(50,80,50,110)+L(150,30,150,60)+[[50,110],[150,60],[50,80],[150,30]].map(([x,y])=>C(x,y,5,1)).join("")+R(150,38,45,14,1))],
+    ["Four-bar linkage","Pairs of pinned arms that keep the end level while lifting.","A cup stays upright all the way up.",S(L(50,110,150,60)+L(50,80,150,30)+L(50,80,50,110)+L(150,30,150,60)+[[50,110],[150,60],[50,80],[150,30]].map(([x,y])=>C(x,y,5,1)).join("")+R(150,38,45,14,1))],
     ["Counterbalance","A spring, band or weight that helps carry the arm.","Surgical tubing pulls up so the motor works less.",S(L(50,30,50,120)+L(50,90,190,70)+P("M50 35l20 6l8 -4l10 12l8 -4l10 12l8 -2l18 22"))],
-    ["End effector","The tool at the end of an arm.","A claw, a hook or a small roller.",S(L(20,70,130,70)+P("M130 70L165 40H200V55H172L148 75M130 70L165 100H200V85H172L148 65"))],
+    ["End effector","The tool on the tip of an arm.","A claw, a hook or a small roller.",S(L(20,70,130,70)+P("M130 70L165 40H200V55H172L148 75M130 70L165 100H200V85H172L148 65"))],
     ["Hard stop","A solid block that ends motion at a safe point.","The arm rests on a bolt instead of hitting the battery.",S(C(50,100,7,1)+L(50,100,190,75)+R(150,84,24,36,1))]]),
    lesson("Lifts",[
     ["Stage","One moving section of a lift.","A lift with three sections reaches higher than one.",S(R(60,60,40,70,1)+R(100,35,40,70,1)+R(140,10,40,70,1))],
@@ -357,7 +371,7 @@ const SITE={
     ["Telemetry","Text the robot sends to the driver screen.","Showing the arm position while you test.",`telemetry.addData("Arm", position);\ntelemetry.update();`]]),
    lesson("Moving things",[
     ["Hardware map","Connects a name in the robot configuration to an object in code.","Finding the device you called leftFront on the hub.",`DcMotor leftFront = hardwareMap.get(\n    DcMotor.class, "leftFront");`],
-    ["Motor power","A value from -1 to 1 that sets how hard a motor drives.","Half effort forward is written as 0.5.",`leftFront.setPower(0.5);  // half\nleftFront.setPower(0);    // stop`],
+    ["Motor power","A value from -1 to 1 that sets how hard the wheels are driven.","Half effort forward is written as 0.5.",`leftFront.setPower(0.5);  // half\nleftFront.setPower(0);    // stop`],
     ["Motor direction","A setting that flips which way counts as forward.","Fixing one side of the drivetrain that spins backwards.",`leftFront.setDirection(\n  DcMotorSimple.Direction.REVERSE);`],
     ["Servo position","A value from 0 to 1 that sends a small actuator to an angle.","Setting 0.8 to close a claw.",`Servo claw = hardwareMap.get(\n    Servo.class, "claw");\nclaw.setPosition(0.8);`],
     ["If statement","Runs code only when something is true.","Closing the claw only when A is pressed.",`if (gamepad1.a) {\n  claw.setPosition(0.8);\n}`]])]),
@@ -377,7 +391,7 @@ const SITE={
   unit("code3","Autonomous","Advanced",[
    lesson("Moving without a driver",[
     ["Autonomous","The part of a match where the robot acts with no human input.","The first 30 seconds, when the program scores by itself.",`@Autonomous(name = "Park")\npublic class Park\n    extends LinearOpMode { }`],
-    ["Encoder","A sensor in a motor that counts how far the shaft has turned.","Reading 1120 ticks after the wheels roll forward.",`int ticks =\n  leftFront.getCurrentPosition();`],
+    ["Encoder","A sensor in a motor that counts how far the shaft has turned.","Reading 530 ticks after a wheel turns once.",`int ticks =\n  leftFront.getCurrentPosition();`],
     ["Run to position","A motor mode that drives until it reaches a target count.","Sending a slide to the same height every time.",`slide.setTargetPosition(1500);\nslide.setMode(\n  DcMotor.RunMode.RUN_TO_POSITION);\nslide.setPower(0.6);`],
     ["Elapsed timer","An object that measures time since it was reset.","Running an intake for exactly two seconds.",`ElapsedTime t = new ElapsedTime();\nwhile (opModeIsActive()\n    && t.seconds() < 2) {\n  intake.setPower(1);\n}`],
     ["IMU heading","The angle the robot faces, measured by a sensor inside the hub.","Turning until the reading says 90 degrees.",`double yaw = imu\n  .getRobotYawPitchRollAngles()\n  .getYaw(AngleUnit.DEGREES);`]]),
@@ -401,24 +415,70 @@ const SITE={
     ["Exposure","How long the camera takes in light for each picture.","A short one keeps moving tags sharp.",S(R(25,40,85,60,1)+R(130,40,85,60)+T(67,75,"short: sharp")+T(172,75,"long: blur"))],
     ["Calibration","Teaching the code the exact shape of your camera's picture.","Without it, distances to the goal come out wrong.",S(Array.from({length:20},(_,i)=>R(70+(i%5)*20,30+Math.floor(i/5)*20,20,20,(i+Math.floor(i/5))%2)).join(""))]],
     {videos:[["CjoXoygzXzI","AprilTag quickstart (recorded for SDK 8)","FTC Team 7588"]]})]),
-  unit("code5","Following paths","Advanced",[
+  unit("code8","Auto techniques","Advanced",[
+   lesson("Autos that always work",[
+    ["Preload","The game pieces your robot holds before the match starts.","Scoring them first is the easiest way to begin auto.",S(BOT(98,62)+C(112,50,8,1)+C(130,50,8,1)+T(120,125,"already loaded"))],
+    ["Start position","The exact spot where you place the robot before a match.","Lined up with a tile seam, touching the wall.",S(R(40,20,160,100)+L(40,70,200,70,1)+L(120,20,120,120,1)+BOT(45,55)+A(110,100,75,90))],
+    ["Mirrored path","One route flipped so it works for both red and blue.","Change the sign of y instead of writing it all twice.",S(L(120,10,120,130,1)+P("M30 115Q40 40 100 35")+P("M210 115Q200 40 140 35")+T(55,130,"red")+T(185,130,"blue"))],
+    ["Timeout","A time limit that keeps code from waiting forever.","If the ball never arrives in 2 seconds, drive on.",`while (!hasBall()\n    && timer.seconds() < 2) {\n  intake.setPower(1);\n}`],
+    ["Auto selector","A menu that lets drivers choose a plan before the match.","Press X for blue and B for red during INIT.",`if (gamepad1.x) alliance = "blue";\nif (gamepad1.b) alliance = "red";\ntelemetry.addData("Side", alliance);`]],
+    {videos:[["RweqIqouYqM","Building reliable autos","Brogan M. Pratt"]]}),
+   lesson("Faster and smoother",[
+    ["Parallel action","Doing two jobs at the same time.","The lift goes up while the robot is still driving.",S(R(20,35,200,18,1)+R(60,62,120,18,1)+T(120,49,"drive")+T(120,76,"lift")+A(20,105,215,105)+T(120,125,"time"))],
+    ["Feedforward","Power you already know you need, before looking at any mistake.","A little push that just holds a lift up against gravity.",`power = kG              // known push\n      + kP * error;     // small fix`],
+    ["Motion profile","A plan that speeds up, cruises, then slows down smoothly.","Less wheel slip than jumping straight to full speed.",S(L(25,115,215,115)+P("M30 115L80 45H160L210 115")+T(120,38,"cruise")+T(30,75,"faster")+T(205,75,"slower"))],
+    ["Overshoot","Going past the target before coming back.","The arm swings to 95 degrees, then settles at 90.",S(L(25,50,215,50,1)+P("M25 115Q70 10 100 30T150 58T215 50")+T(195,38,"target"))],
+    ["Relocalize","Correcting the robot's position using something you know for sure.","Touching a wall or seeing an AprilTag resets the error.",S(R(40,20,160,100)+BOT(60,60)+C(170,45,8,1)+L(100,62,160,48,1)+T(170,75,"known"))]],
+    {videos:[["p6g8CbNj0eM","Doing several things at once in auto","Brogan M. Pratt"]]})]),
+  unit("code5","Odometry","Advanced",[
    lesson("Knowing where you are",[
     ["Pose","The robot's x, y and heading together.","12 inches right, 40 up, facing 90 degrees.",S(R(50,10,140,120)+BOT(100,60)+A(122,60,122,25)+T(120,122,"x, y, heading"))],
     ["Odometry pod","A small unpowered wheel that measures movement.","It keeps counting correctly when the drive wheels slip.",S(R(85,20,70,45,1)+C(120,85,28)+C(120,85,6,1)+L(30,113,210,113))],
-    ["Pinpoint","A goBILDA board that reads the pods and tracks position.","The hub just asks it, \"Where am I?\"",F("pods","board","x, y")],
+    ["Localization","Working out where the robot is on the field.","Wheel counts plus a camera check fix the position.",S(R(50,10,140,120)+C(120,70,8,1)+C(120,70,24)+L(120,30,120,110)+L(80,70,160,70))],
     ["Drift","Small errors that add up over time.","After five laps the code thinks it is 3 inches off.",S(P("M30 110Q90 40 205 35")+P("M30 110Q95 60 205 75")+A(205,55,205,38)+A(205,55,205,72))],
-    ["Localization","Working out where the robot is on the field.","Wheel counts plus a camera check fix the position.",S(R(50,10,140,120)+C(120,70,8,1)+C(120,70,24)+L(120,30,120,110)+L(80,70,160,70))]]),
-   lesson("Driving a path",[
-    ["Pedro Pathing","A free library that drives a robot along smooth curves.","We use it for our main auto.",S(P("M30 115C60 20 150 140 205 25")+C(30,115,6,1)+C(205,25,6,1))],
+    ["Gyro","A chip that measures how fast something is turning.","It is inside the hub and inside the Pinpoint.",S(BOT(98,58)+P("M75 40A60 60 0 0 1 165 40")+A(160,36,168,44))]],
+    {videos:[["RoDBoqOMc5A","Guide to dead wheel odometry","Brogan M. Pratt"]]}),
+   lesson("Setting up pods",[
+    ["Pinpoint","A goBILDA board that reads the pods and tracks position.","The hub just asks it, \"Where am I?\"",F("pods","board","x, y")],
+    ["Pod offset","How far a tracking wheel sits from the robot's center.","The forward one is 84 mm to the right, so we type -84.",S(R(60,15,120,110)+C(120,70,4,1)+R(150,60,10,22,1)+L(120,70,155,70,1)+T(138,62,"offset"))],
+    ["Forward pod","The tracking wheel that rolls when the robot drives ahead.","It goes into the X port.",S(R(70,20,100,90)+R(115,50,10,30,1)+A(120,45,120,8))],
+    ["Sideways pod","The tracking wheel that rolls when the robot slides left or right.","It goes into the Y port.",S(R(70,20,100,90)+R(105,60,30,10,1)+A(140,65,205,65))],
+    ["Push test","Moving the robot by hand and checking the numbers.","Pushed 48 inches, and x says 47.9.",S(MAN(45,45)+BOT(75,65)+A(125,75,200,75)+T(160,65,"48 in"))]],
+    {videos:[["zsgJBK6KkV4","Learning odometry for FTC, part 1","Ansh Gupta"]]})]),
+  unit("code6","Road Runner","Advanced",[
+   lesson("Setup and tuning",[
+    ["Road Runner","A free FTC library that plans a timed route and follows it.","Many FTC teams use it for their autos.",F("plan","follow","fix")],
+    ["Quickstart","A ready-made project you copy instead of starting from nothing.","You download it from GitHub and type in your motor names.",F("copy","edit","run")],
+    ["inPerTick","How many inches the robot moves for one encoder count.","Push 90 inches, read 30,000 counts, divide.",`inPerTick = 90.0 / 30000;\n// 0.003 inches per tick`],
+    ["Feedforward gains","The numbers kS, kV and kA that turn a speed into motor power.","kS gets it moving, kV keeps it moving, kA speeds it up.",`power = kS\n      + kV * velocity\n      + kA * acceleration;`],
+    ["FTC Dashboard","A web page that shows live graphs and lets you change numbers.","Watch the real speed line sit on top of the target line. Practice only.",S(R(40,15,160,105)+L(55,105,190,105)+P("M55 100Q90 35 125 50T190 40")+P("M55 103Q95 45 125 55T190 45")+T(120,30,"target / real"))]],
+    {videos:[["-Ts-JpeDwU4","Road Runner tuning","Chase Crawford"]]}),
+   lesson("Writing a path",[
+    ["Trajectory","A route with a speed planned for every moment.","Where to be at 1.0 s, 1.1 s, 1.2 s and so on.",S(P("M30 110Q70 20 130 70T215 30")+[[30,110],[62,62],[100,55],[140,78],[185,55],[215,30]].map(([x,y])=>C(x,y,4,1)).join(""))],
+    ["Spline path","A smooth curve that joins two points without a sharp corner.","The robot flows through it instead of stopping to turn.",S(P("M30 110C100 110 130 30 210 30")+C(30,110,6,1)+C(210,30,6,1))],
+    ["Action","One job your auto can run, like a drive or a claw move.","\"open claw\" and \"drive to goal\" are both one.",`Actions.runBlocking(\n  new SequentialAction(\n    driveToGoal,\n    claw.open()));`],
+    ["Tangent","The direction a curve is heading at one point.","Leaving at 0 degrees means starting off to the right.",S(P("M30 110Q120 110 150 50T215 25")+C(120,95,5,1)+A(120,95,165,55))],
+    ["MeepMeep","A program that draws your route on a field picture on your laptop.","You spot a crash with the wall before the robot does it.",S(R(60,15,120,100,1)+P("M75 100Q90 40 165 35")+BOT(140,30)+L(40,122,200,122))]],
+    {videos:[["_rFzSFqK8KU","Your first Road Runner auto","Chase Crawford"]]})]),
+  unit("code7","Pedro Pathing","Advanced",[
+   lesson("Setup and tuning",[
+    ["Pedro Pathing","A free library that keeps steering the robot back onto a curve.","If another robot bumps us, it heads back to the line.",S(P("M30 115C60 20 150 140 205 25")+C(30,115,6,1)+C(205,25,6,1))],
+    ["Follower","The object in the code that drives the robot along the route.","You must update it in every loop.",`follower = Constants.create(hardwareMap);\nfollower.setPose(start);\n// in loop()\nfollower.update();`],
+    ["AutoTune","A web page on the robot that finds the right numbers for you.","You push the robot when it asks, then copy the result.",F("push","measure","copy")],
+    ["Constants file","One place that stores the motor names and tuned numbers.","Every auto reads the same settings from it.",S(R(75,12,90,110,1)+[34,52,70,88,106].map(y=>L(88,y,152,y)).join(""))],
+    ["Foresight","Pedro 3's method for braking at the right moment.","It learns how far your robot slides before it stops.",S(L(20,95,220,95)+BOT(40,55)+A(90,70,150,70)+L(175,45,175,95)+T(130,60,"brake")+T(178,38,"stop"))]],
+    {videos:[["YSukggRAsm4","Setting up and tuning Pedro Pathing 3","Pedro Pathing"]]}),
+   lesson("Writing an auto",[
     ["Bezier curve","A smooth line shaped by control points.","Drag a point and the route bends toward it.",S(P("M35 110Q120 -10 205 110")+L(35,110,120,25,1)+L(120,25,205,110,1)+C(120,25,5,1)+C(35,110,5,1)+C(205,110,5,1))],
-    ["Tuning","Trying numbers until the robot moves the way you want.","Raising one value until the turn stops wobbling.",F("try","watch","adjust")],
-    ["Overshoot","Going past the target before coming back.","The arm swings to 95 degrees, then settles at 90.",S(L(25,50,215,50,1)+P("M25 115Q70 10 100 30T150 58T215 50")+T(195,38,"target"))],
-    ["Timeout","A time limit that keeps code from waiting forever.","If the ball never arrives in 2 seconds, drive on.",`while (!hasBall()\n    && timer.seconds() < 2) {\n  intake.setPower(1);\n}`]],
-    {videos:[["eekMcqp1mho","Writing a Pedro Pathing auto","Starter Stack FTC"],["YSukggRAsm4","Setting up and tuning Pedro Pathing 3","Pedro Pathing"]]})])]},
+    ["Control point","A spot that pulls a curve toward it without being touched.","Move it up and the route swings wider.",S(P("M35 110Q120 10 205 110")+C(120,20,7,1)+A(120,45,120,30)+T(120,130,"never reaches it"))],
+    ["Heading interpolation","The rule for which way the robot faces along a path.","It can turn slowly from 0 to 90 degrees while driving.",S(P("M30 105Q120 105 210 35")+A(40,102,70,102)+A(115,90,137,72)+A(195,48,197,20))],
+    ["Pose factory","A helper that makes positions in degrees and can flip them for you.","p.of(48, 48, 90) means x 48, y 48, facing up.",`PoseFactory p = PoseFactory.degrees();\nPose score = p.of(48, 48, 90);`],
+    ["Command","One robot job that can be lined up with others.","Follow a path, then shoot, then park.",`schedule(sequential(\n  follow(follower, toScore()),\n  shooter.fire(),\n  follow(follower, toPark())));`]],
+    {videos:[["5kZFd3xaNjU","Pedro 3: tuning and pathing","Luminary FTC 36633"],["gdkefs_VL-w","How to write a Pedro auto (older version, same ideas)","Brogan M. Pratt"]]})])]},
  {id:"comp",name:"Competition",blurb:"Strategy, driving and what to do on match day.",units:[
   unit("comp1","Strategy and scouting","Beginner",[
    lesson("Planning",[
-    ["Strategy","A plan for scoring the most points.","Fill one goal first, then help your partner.",F("read","choose","practice")],
+    ["Strategy","A plan for scoring the most points.","Tip your own hive first, then help your partner.",F("read","choose","practice")],
     ["Cycle","One full trip: pick up, drive, score, go back.","Eight seconds each means about 15 in two minutes.",S(C(120,70,45)+A(160,48,166,62)+A(80,92,74,78)+T(120,20,"pick up")+T(120,132,"score"))],
     ["Endgame","The last part of a match, with its own points.","Park or climb before time runs out.",S(R(20,60,200,20)+R(180,60,40,20,1)+T(200,50,"last")+T(200,100,"seconds"))],
     ["Penalty","Points given to the other side when you break a rule.","Holding too many game pieces costs you.",S(R(95,20,60,45,1)+L(95,20,95,120)+T(125,47,"foul"))],
@@ -426,7 +486,7 @@ const SITE={
    lesson("Learning about other teams",[
     ["Scouting","Watching robots and writing down what they can do.","Team 1234 scores six times and always parks.",S(MAN(60,50)+R(75,60,30,38,1)+BOT(155,60))],
     ["Alliance selection","When top teams pick partners for the playoffs.","You choose a robot that is good at what yours is not.",S(BOT(30,50)+A(82,65,130,35)+A(82,65,130,95)+BOT(145,15)+BOT(145,85))],
-    ["Ranking points","Points from matches that set your place in the standings.","Winning gives you more, and so do bonus goals.",S(R(40,80,40,40,1)+R(100,40,40,80,1)+R(160,95,40,25,1)+T(120,30,"1")+T(60,70,"2")+T(180,85,"3"))],
+    ["Ranking points","Extra credit from matches that sets your place in the standings.","Winning gives you more, and so do bonus goals.",S(R(40,80,40,40,1)+R(100,40,40,80,1)+R(160,95,40,25,1)+T(120,30,"1")+T(60,70,"2")+T(180,85,"3"))],
     ["Pit","Your team's table where you fix and show the robot.","Judges and other teams stop by to talk.",S(P("M40 40L120 15L200 40",1)+L(50,40,50,120)+L(190,40,190,120)+R(75,85,90,12,1)+T(120,70,"5703"))],
     ["Queueing","Lining up near the field before your match.","Leave your table two matches early.",S([30,95,160].map(x=>BOT(x,50)).join("")+A(20,110,215,110))]])]),
   unit("comp2","Match day","Intermediate",[
@@ -447,7 +507,7 @@ const SITE={
    lesson("What goes in it",[
     ["Portfolio","A short booklet that shows judges your season.","One cover plus up to 15 pages.",S(R(80,30,80,95,1)+R(88,22,80,95)+R(96,14,80,95)+T(136,60,"5703"))],
     ["Engineering notebook","Your daily record of what you did and learned.","\"Oct 4: the claw dropped 3 of 10. Adding rubber.\"",S(R(65,15,110,110,1)+L(80,15,80,125)+[40,58,76,94].map(y=>L(92,y,165,y)).join(""))],
-    ["Design process","The steps from problem to finished part.","Our notebook shows each one with photos.",F("ask","build","test")],
+    ["Design process","The steps from problem to finished part.","Find the problem, try ideas, test, then improve.",F("ask","build","test")],
     ["Test data","Numbers that prove something works.","19 of 20 shots scored from the back wall.",S(L(40,115,210,115)+L(40,115,40,20)+R(60,80,28,35,1)+R(105,55,28,60,1)+R(150,30,28,85,1))],
     ["Trade-off","Giving up one good thing to get another.","We chose a lighter arm that lifts a little less.",S(L(50,60,190,60)+L(120,60,120,115)+R(40,60,40,20,1)+R(160,60,40,20,1)+T(60,50,"light")+T(180,50,"strong"))]],
     {videos:[["JdFP0lxH3rE","How to write a portfolio","GreenAms Robotics Team"]]}),
@@ -456,7 +516,7 @@ const SITE={
     ["Heading","A short title that tells readers what a page is about.","\"Why we changed our intake\"",S(R(55,10,130,120)+R(68,24,90,10,1)+[52,66,80,94,108].map(y=>L(68,y,172,y)).join(""))],
     ["White space","Empty areas that make a page calm and clear.","Two photos on a page instead of nine.",S(R(25,20,80,100)+R(135,20,80,100)+[30,50,70,90].map(y=>R(32,y,30,15,1)+R(68,y,30,15,1)).join("")+R(150,40,50,30,1)+L(150,85,200,85))],
     ["Proofread","Reading carefully to catch mistakes before printing.","Someone outside the team reads it out loud.",S(R(40,20,90,100)+[42,60,78,96].map(y=>L(52,y,118,y)).join("")+C(160,65,24)+L(177,82,205,110))],
-    ["Page limit","The most pages judges will accept.","Page 16 will not count, so choose your best work.",S(R(40,25,60,80,1)+T(70,70,"15")+YES(70,125)+R(140,25,60,80)+T(170,70,"16")+NO(170,122))]],
+    ["Page limit","The most content judges will read.","Sheet 16 will not count, so choose your best work.",S(R(40,25,60,80,1)+T(70,70,"15")+YES(70,125)+R(140,25,60,80)+T(170,70,"16")+NO(170,122))]],
     {videos:[["x9LPjs6KLDE","Portfolio workshop, fall 2026","TARDIS 5356"]]})]),
   unit("team2","Judging and awards","Intermediate",[
    lesson("Talking to judges",[
@@ -494,22 +554,83 @@ const SITE={
   ["Arms and lifts",["Linear slide","Continuous rigging","Cascade rigging","Four-bar linkage","Counterbalance"]],
   ["Intakes and shooters",["Intake","Compliant wheel","Transfer","Flywheel","Hood","Turret"]]
  ],
- // CAD practice. The drawing is practice/<id>.svg and the answer model is in practice/models.js.
- // To add your own: put the drawing and an STL in the practice folder and add
- // {id:"mypart",name:"My part",level:"Beginner",tip:"...",steps:["..."],drawing:"practice/mypart.png",model:"practice/mypart.stl"}
+ // CAD practice. To add your own part, upload a drawing picture and an STL, then add a line like this:
+ // {id:"mypart",name:"My part",level:"Beginner",tip:"...",steps:["..."],drawing:"mypart.png",model:"mypart.stl",video:""}
+ // video = your tutorial: a YouTube ID or a file such as "plate.mp4". It works on every part, so add video:"..." to any line below.
  practice:[
-  {id:"plate",name:"Mounting plate",level:"Beginner",tip:"A flat plate with four M3 holes. The best place to start.",steps:["Sketch a 64 x 40 rectangle centered on the origin.","Extrude it 4 mm.","Round the four corners with a 4 mm fillet.","Add one 3.4 mm hole, then copy it with a rectangular pattern."]},
-  {id:"spacer",name:"Shaft spacer",level:"Beginner",tip:"A tube that keeps a wheel away from the frame.",steps:["Sketch two circles with the same center: 14 and 8.2 mm.","Extrude only the ring between them, 12 mm."]},
-  {id:"slotbar",name:"Slotted bar",level:"Beginner",tip:"The slot lets you slide a part before you tighten it.",steps:["Sketch an 80 x 16 slot shape, which has round ends.","Extrude it 5 mm.","Add two holes. The first one is 8 mm from the left end.","Cut the long slot. It is 3.4 wide with 28 between the centers of its ends."]},
-  {id:"gusset",name:"Corner gusset",level:"Beginner",tip:"A brace that stops a frame corner from bending.",steps:["Sketch the outline. Start at the corner and draw the 56 mm sides first.","Extrude it 4 mm.","Add three 3.4 mm holes, 8 mm from the edges.","Cut the 14 mm hole to save weight."]},
-  {id:"servo",name:"Servo plate",level:"Intermediate",tip:"Practice size only. Measure your own servo before printing one for the robot.",steps:["Sketch and extrude the 72 x 36 plate, 4 mm thick.","Round the corners with a 3 mm fillet.","Cut the 41 x 21 window in the middle.","Add four 4.4 mm holes beside the window and four 3.4 mm holes in the corners."]},
-  {id:"bracket",name:"L bracket",level:"Intermediate",tip:"Joins two parts at a right angle.",steps:["Sketch the L shape from the side view.","Extrude it 40 mm.","Add the 5 mm fillet inside the corner.","Add two holes in each leg."]},
-  {id:"channel",name:"Channel",level:"Intermediate",tip:"A short piece of U channel, like the ones in our kit.",steps:["Sketch the U from the right side view. The walls and base are 3 mm.","Extrude it 64 mm.","Cut three 8 mm holes in the base.","Cut three 3.4 mm holes through both walls at once."]},
-  {id:"bearing",name:"Bearing block",level:"Intermediate",tip:"Holds a bearing so a shaft can spin above a plate.",steps:["Make the 56 x 20 x 6 base.","Sketch the tower on the front: straight sides, then a 16 mm radius top.","Extrude it 20 mm and join it to the base.","Cut the 13 mm hole and the two screw holes."]},
-  {id:"hub",name:"Hex hub",level:"Intermediate",tip:"Slides on a 5 mm hex shaft and bolts to a gear or wheel.",steps:["Extrude a 32 mm circle 5 mm tall.","Add a 16 mm circle on top so the total height is 17.","Cut the hex hole with the polygon tool.","Add one 3.4 mm hole and copy it with a circular pattern."]},
-  {id:"sideplate",name:"Side plate with pockets",level:"Advanced",tip:"Cut away what you do not need, and keep the triangles.",steps:["Make the 120 x 48 x 5 plate with 6 mm corners.","Sketch the two triangles on the left half.","Cut them, then mirror the cut to the right half.","Add the four screw holes."]},
-  {id:"wheel",name:"Roller wheel",level:"Advanced",tip:"A light wheel: hub, thin web and rim.",steps:["Sketch half of the cross-section and use Revolve.","The web is 4 mm thick and sits in the middle of the 16 mm width.","Cut the hex hole.","Cut one 8 mm hole and pattern it five times."]},
-  {id:"camera",name:"Angled camera mount",level:"Advanced",tip:"Holds a camera on a plate that leans at 60 degrees.",steps:["Sketch the whole side shape, with the 60 degree angle.","Extrude it 36 mm.","Add the two base holes, 8 mm from the edge.","Sketch on the sloped face and cut the 8 mm hole straight through it."]}
+  {id:"plate",name:"Mounting plate",level:"Beginner",skills:["Extrude","Fillet","Pattern"],tip:"A flat plate with four M3 holes. The best place to start.",steps:["Sketch a 64 x 40 rectangle centered on the origin.","Extrude it 4 mm.","Round the four corners with a 4 mm fillet.","Add one 3.4 mm hole, then copy it with a rectangular pattern."]},
+  {id:"spacer",name:"Shaft spacer",level:"Beginner",skills:["Extrude"],tip:"A tube that keeps a wheel away from the frame.",steps:["Sketch two circles with the same center: 14 and 8.2 mm.","Extrude only the ring between them, 12 mm."]},
+  {id:"slotbar",name:"Slotted bar",level:"Beginner",skills:["Extrude"],tip:"The slot lets you slide a part before you tighten it.",steps:["Sketch an 80 x 16 slot shape, which has round ends.","Extrude it 5 mm.","Add two holes. The first one is 8 mm from the left end.","Cut the long slot. It is 3.4 wide with 28 between the centers of its ends."]},
+  {id:"gusset",name:"Corner gusset",level:"Beginner",skills:["Extrude"],tip:"A brace that stops a frame corner from bending.",steps:["Sketch the outline. Start at the corner and draw the 56 mm sides first.","Extrude it 4 mm.","Add three 3.4 mm holes, 8 mm from the edges.","Cut the 14 mm hole to save weight."]},
+  {id:"bracket",name:"L bracket",level:"Beginner",skills:["Extrude","Fillet"],tip:"Joins two parts at a right angle.",steps:["Sketch the L shape from the side view.","Extrude it 40 mm.","Add the 5 mm fillet inside the corner.","Add two holes in each leg."]},
+  {id:"channel",name:"Channel",level:"Beginner",skills:["Extrude"],tip:"A short piece of U channel, like the ones in our kit.",steps:["Sketch the U from the right side view. The walls and base are 3 mm.","Extrude it 64 mm.","Cut three 8 mm holes in the base.","Cut three 3.4 mm holes through both walls at once."]},
+  {id:"servo",name:"Servo plate",level:"Beginner",skills:["Extrude","Fillet"],tip:"Practice size only. Measure your own servo before printing one for the robot.",steps:["Sketch and extrude the 72 x 36 plate, 4 mm thick.","Round the corners with a 3 mm fillet.","Cut the 41 x 21 window in the middle.","Add four 4.4 mm holes beside the window and four 3.4 mm holes in the corners."]},
+  {id:"bearing",name:"Bearing block",level:"Beginner",skills:["Extrude"],tip:"Holds a bearing so a shaft can spin above a plate.",steps:["Make the 56 x 20 x 6 base.","Sketch the tower on the front: straight sides, then a 16 mm radius top.","Extrude it 20 mm and join it to the base.","Cut the 13 mm hole and the two screw holes."]},
+  {id:"hub",name:"Hex hub",level:"Intermediate",skills:["Extrude","Pattern"],tip:"Slides on a 5 mm hex shaft and bolts to a gear or wheel.",steps:["Extrude a 32 mm circle 5 mm tall.","Add a 16 mm circle on top so the total height is 17.","Cut the hex hole with the polygon tool.","Add one 3.4 mm hole and copy it with a circular pattern."]},
+  {id:"sideplate",name:"Side plate with pockets",level:"Intermediate",skills:["Extrude","Mirror"],tip:"Cut away what you do not need, and keep the triangles.",steps:["Make the 120 x 48 x 5 plate with 6 mm corners.","Sketch the two triangles on the left half.","Cut them, then mirror the cut to the right half.","Add the four screw holes."]},
+  {id:"wheel",name:"Roller wheel",level:"Intermediate",skills:["Revolve","Pattern"],tip:"A light wheel: hub, thin web and rim.",steps:["Sketch half of the cross-section and use Revolve.","The web is 4 mm thick and sits in the middle of the 16 mm width.","Cut the hex hole.","Cut one 8 mm hole and pattern it five times."]},
+  {id:"camera",name:"Angled camera mount",level:"Intermediate",skills:["Extrude","Angles"],tip:"Holds a camera on a plate that leans at 60 degrees.",steps:["Sketch the whole side shape, with the 60 degree angle.","Extrude it 36 mm.","Add the two base holes, 8 mm from the edge.","Sketch on the sloped face and cut the 8 mm hole straight through it."]},
+  {id:"pulley",name:"Grooved pulley",level:"Intermediate",skills:["Revolve","Fillet","Chamfer","Pattern"],tip:"A belt pulley with a web, six holes and a keyway. Almost all of it is one revolve.",steps:["Sketch half of the cross-section on the XZ plane, groove and hub pockets included, then Revolve it.","Fillet the four edges where the web meets the hub and rim, R2.","Chamfer both rim edges and both ends of the bore, 1 mm.","Cut one 5 mm hole through the web, on a 39 mm circle.","Circular Pattern that hole feature, 6 copies around the axis.","Cut the keyway: a 3 mm wide rectangle reaching 6.4 mm from the center."]},
+  {id:"housing",name:"Flanged bearing housing",level:"Intermediate",skills:["Revolve","Pattern","Fillet","Chamfer"],tip:"A stepped bore, four ribs and four counterbored holes. Draw one of each and pattern it.",steps:["Revolve one profile: the 90 mm flange, the 52 mm boss and both bore steps.","Fillet where the boss meets the flange, R3.","Sketch one triangle rib on the XZ plane and extrude it 6 mm, symmetric.","Circular Pattern the rib, 4 copies.","Cut one hole with its counterbore at 45 degrees, on a 72 mm circle.","Circular Pattern both hole features together, 4 copies.","Trim the two flats so the flange is 82 mm across.","Finish with the 1 mm chamfers."]},
+  {id:"clevis",name:"Clevis mount",level:"Intermediate",skills:["Extrude","Mirror","Fillet","Chamfer"],tip:"Two ears that hold a pivot. Model one side and mirror it.",steps:["Extrude the 90 x 50 base with 8 mm corners.","Sketch one ear on a plane 12 mm from the center and extrude it 10 mm.","Add the 24 mm boss on the outer face, then cut the 12 mm bore through boss and ear.","Add the 6 mm rib, symmetric about the middle plane.","Mirror the ear, boss, bore and rib across the YZ plane.","Fillet the inside corners at the base of the ears, R4.","Chamfer the outer edge of both bosses, 1.5 mm.","Add the four counterbored holes.","Cut the center slot."]},
+  {id:"geneva",name:"Geneva wheel",level:"Advanced",skills:["Pattern","Fillet","Chamfer"],tip:"Turns steady spin into six steps. The slots and scallops have to sit at the right angles.",steps:["Extrude a 104 mm circle 8 mm.","Cut one slot with a round end.","Circular Pattern the slot, 6 copies.","Cut one 22 mm radius scallop between two slots, then pattern it 6 times.","Cut one 9 mm hole and pattern it 6 times.","Add the 24 mm hub, 10 mm tall.","Fillet the hub base and chamfer its top.","Cut the D-shaped bore, then the small radial hole into the flat."]},
+  {id:"handwheel",name:"Spoked handwheel",level:"Advanced",skills:["Revolve","Loft","Pattern","Chamfer"],tip:"A round rim on five spokes that change shape from hub to rim.",steps:["Sketch a 14 mm circle 70 mm from the axis and Revolve it into the rim.","Revolve the hub below the rim, with its bore.","On two offset planes sketch the two ellipses, then Loft one spoke.","Circular Pattern the spoke, 5 copies.","Extrude the handle boss on the rim.","Cut the 5 mm hole in the boss.","Chamfer the bore and the boss.","Cut the keyway in the hub."]},
+  {id:"duct",name:"Square to round duct",level:"Advanced",skills:["Loft","Shell","Pattern","Chamfer"],tip:"A square opening that turns into a round one, with a flange on both ends.",steps:["Sketch the square and the circle on two planes, then Loft between them.","Shell the loft 3 mm, picking both flat ends so they stay open.","Add the square flange, round its corners and cut its opening.","Extrude the round top flange as a ring.","Cut the four bottom holes.","Cut one top hole and Circular Pattern it 6 times.","Chamfer the top outer edge."]},
+  {id:"elbow",name:"Flanged sensor elbow",level:"Advanced",skills:["Sweep","Revolve","Pattern"],tip:"A bent tube with two flanges and an angled boss for a sensor.",steps:["Draw the path (20, a 50 radius bend, 20), sketch the ring at one end and Sweep.","Extrude the two flanges, one on each end.","Cut one hole in the bottom flange and pattern it 4 times.","Do the same four holes on the side flange.","Draw the 45 degree axis and Revolve the boss around it.","Revolve a cut around the same axis for the sensor hole."]},
+  {id:"angle_bracket",name:"Compound angle bracket",level:"Expert",skills:["Angles","Revolve","Mirror","Pattern"],tip:"A wall that leans at 60 degrees with a boss square to its face. Read view B with care.",steps:["Extrude the base and fillet its corners, R10.","On the XZ plane sketch the leaning wall at 60 degrees and extrude it 50 mm, symmetric.","Revolve the boss around an axis square to the sloped face, 32 mm up the slope.","Cut the bore, cut one small hole, then pattern it around the bore.","Add one rib behind the wall and Mirror it.","Add the four counterbored base holes."]},
+  {id:"impeller",name:"Centrifugal impeller",level:"Expert",skills:["Revolve","Loft","Pattern","Chamfer"],tip:"Seven curved blades on a cone. The blades are lofted between two outlines.",steps:["Revolve the disc and the cone-shaped hub from one profile.","Sketch the blade outline on a low plane and on the top plane, then Loft them.","Circular Pattern the blade, 7 copies.","Cut the D-shaped bore.","Add the radial hole and chamfer the bottom edge."]},
+  {id:"gearbox",name:"Two bearing gearbox housing",level:"Expert",skills:["Shell","Mirror","Fillet","Pattern"],tip:"A thin case with bearing seats, ribs, bosses, ears and a side port. Plan your order before you start.",steps:["Extrude the 120 x 80 x 36 box and round the upright corners, R12.","Shell it 4 mm with the top face removed.","Add one screw boss in a corner with its pilot hole.","Mirror it across both middle planes to make four.","Add the two bearing seats and their ribs.","Cut each bearing pocket and shaft hole.","Add one mounting ear with its slot and Mirror it.","Cut the port through the side wall and add its collar."]},
+  {id:"piston",name:"Piston",level:"Expert",skills:["Revolve","Mirror","Extrude"],tip:"Grooves, a hollow inside and two pin bosses hidden under the crown.",steps:["Revolve the outside, the three ring grooves and the hollow inside from one sketch.","Add one pin boss inside.","Join the boss to the crown with a web.","Mirror the boss and web.","Cut the pin hole straight through both bosses."],asm:"engine"},
+  {id:"rod",name:"Connecting rod",level:"Advanced",skills:["Extrude","Mirror"],tip:"Tapered shank with pockets on both faces and a split big end.",steps:["Extrude the big end, the tapered shank and the small end, each symmetric.","Add the two bolt ears.","Cut one tapered pocket and Mirror it to the other face.","Cut away everything below the split line.","Bore both ends.","Cut the two bolt holes."],asm:"engine"},
+  {id:"rod_cap",name:"Rod cap",level:"Intermediate",skills:["Extrude","Chamfer"],tip:"The bottom half of the big end. Its holes must line up with the rod.",steps:["Extrude the big end circle, 16 wide.","Add the two bolt ears.","Cut away everything above the split line.","Bore it 24 mm.","Cut the bolt holes and counterbore them from below."],asm:"engine"},
+  {id:"pin",name:"Wrist pin",level:"Beginner",skills:["Extrude","Chamfer"],tip:"The hollow pin that joins the piston to the rod.",steps:["Extrude a ring, 40 mm long, symmetric.","Chamfer both outer edges, 0.8 mm."],asm:"engine"}
+ ],
+ // Assemblies: parts with asm:"id" are listed on the assembly page, not under a level
+ assemblies:[
+  {id:"engine",name:"Engine piston assembly",level:"Expert",skills:["Assembly","Revolve","Mirror"],tip:"Four parts that fit together: piston, pin, rod and cap. Model all four, then check each one.",parts:["piston","rod","rod_cap","pin"]}
+ ],
+ // Which part to model to practice each tool: [tool, what it does, parts]
+ techniques:[
+  ["Extrude","Pulls a flat sketch into a solid, or cuts with it.",["plate","bracket","clevis"]],
+  ["Revolve","Spins half a cross-section around an axis. Use it for anything round.",["wheel","pulley","housing"]],
+  ["Loft","Blends one outline into another.",["handwheel","duct","impeller"]],
+  ["Sweep","Drags an outline along a path, such as a bent tube.",["elbow"]],
+  ["Shell","Hollows a solid and leaves a wall.",["duct","gearbox"]],
+  ["Fillet","Rounds an edge.",["pulley","geneva","gearbox"]],
+  ["Chamfer","Cuts a small flat on an edge.",["pulley","housing","handwheel"]],
+  ["Pattern","Copies a feature around a circle or along a line.",["hub","geneva","impeller"]],
+  ["Mirror","Copies a feature across a plane.",["sideplate","clevis","gearbox"]]
+ ],
+ // CAD video tutorials page (#videos). Upload each video to YouTube as Unlisted, then paste its link between the quotes: video:"https://youtu.be/..."
+ // A small .mp4 next to index.html also works, but GitHub refuses files over 25 MB.
+ cadVideos:[
+  ["Getting started",[
+   {id:"fusion",title:"Getting around Fusion",video:"",try:[],points:["Pan, orbit and zoom with the mouse, and the ViewCube", "New design, set units to mm, name it, save versions", "Where things are: toolbar, browser, timeline, data panel", "Bodies and components, and the difference between them", "Show, hide and select things"]},
+   {id:"keys",title:"Keyboard shortcuts",video:"",try:[],points:["S: search for any tool. This one matters most", "Sketch: L line, R rectangle, C circle, D dimension, T trim, O offset, P project, X construction", "Solid: E extrude, H hole, F fillet, Q press pull, M move", "Assembly: J joint, Shift+J as-built joint", "Other: I measure, A appearance, V show or hide, Shift+S add-ins, Ctrl+S save"]}
+  ]],
+  ["Sketches",[
+   {id:"sketch",title:"Sketching basics",video:"",try:["plate", "gusset"],points:["Pick a plane and start at the origin", "Lines, rectangles, circles, arcs, slots and polygons", "Dimension everything with D", "Trim, offset and sketch fillet", "Closed profiles: how to find a gap"]},
+   {id:"smart",title:"Sketches that do not break",video:"",try:["sideplate", "camera"],points:["Constraints: horizontal, vertical, coincident, tangent, equal, midpoint, symmetric", "Fully defined sketches: blue lines can move, black lines are locked", "Construction lines and center lines", "Project edges from a part you already have", "Change Parameters: name a size once and reuse it"]}
+  ]],
+  ["Solid tools",[
+   {id:"solid1",title:"Extrude, revolve, holes and edges",video:"",try:["wheel", "pulley", "housing"],points:["Extrude: new body, join, cut, symmetric, to object, through all", "Revolve half a cross-section around an axis", "Hole tool: M3 clearance 3.4 mm, counterbore", "Fillet and chamfer, and why they go near the end", "Press pull for quick size changes"]},
+   {id:"solid2",title:"Loft, sweep and shell",video:"",try:["handwheel", "duct", "elbow"],points:["Loft between two sketches on offset planes", "Sweep a profile along a path", "Shell: choose the open faces and the wall thickness", "Offset planes and planes at an angle", "Ribs, combine and split body"]},
+   {id:"copy",title:"Mirror and patterns",video:"",try:["clevis", "geneva", "impeller"],points:["Mirror features, faces and bodies", "Rectangular pattern", "Circular pattern around an axis", "Model one side or one spoke, then copy it", "Edit the original and watch the copies change"]},
+   {id:"fix",title:"Editing and fixing mistakes",video:"",try:["gearbox"],points:["Drag the timeline back and edit an old step", "Edit a sketch or a feature", "What yellow and red timeline icons mean and how to fix them", "Plan the order: base shape, cuts, patterns, then fillets", "Model one hard part from a drawing, mistakes included"]}
+  ]],
+  ["Assemblies and movement",[
+   {id:"parts",title:"Components and assemblies",video:"",try:[],points:["Make a new component before you model each part", "Ground the base part", "Insert your other designs, and STEP files from REV or goBILDA", "Insert McMaster-Carr parts", "Use only M3 screws and nuts"]},
+   {id:"joints",title:"Joints and movement",video:"",try:["engine"],points:["Joint and as-built joint, and when to use each", "Rigid, revolute, slider, cylindrical, pin-slot, planar and ball", "Set limits so parts stop where the real ones would", "Drive joints and drag parts to test them", "Motion link, then check for parts that hit each other (Inspect, Interference)", "Put the engine piston together as the example"]},
+   {id:"gears",title:"Gears",video:"",try:["gearbox"],points:["Driver, driven and gear ratio", "Run the SpurGear script (Shift+S)", "Module, number of teeth and pressure angle. Meshing gears need the same module", "Center distance = module x (teeth A + teeth B) / 2", "Add joints and a motion link so both gears turn", "Leave a little gap between teeth so printed gears do not bind"]},
+   {id:"addins",title:"Add-ins and scripts",video:"",try:[],points:["Open Scripts and Add-Ins (Shift+S), run one, and set it to run at start", "SpurGear, which comes with Fusion", "Getting more from the Autodesk app store", "Any add-ins our team uses", "Only install from people you trust: add-ins can change your files"]}
+  ]],
+  ["Drawings",[
+   {id:"drawings",title:"Reading and making drawings",video:"",try:["angle_bracket"],points:["Top, front and side views, and how they line up", "Hidden lines, center lines, diameter and radius marks", "Section views: what the hatching means", "Auxiliary views for slanted faces", "Make your own drawing from a design and dimension it"]}
+  ]],
+  ["3D printing",[
+   {id:"design3d",title:"Designing parts that print",video:"",try:["bracket", "bearing"],points:["Which way up to print: parts are weakest between layers", "Overhangs past about 45 degrees and when supports are needed", "Wall loops and infill for strength", "Hole and fit clearance. Print a fit test first", "M3 nut pockets and heat-set inserts", "Fillet inside corners so they do not crack"]},
+   {id:"slice",title:"Exporting and printing",video:"",try:["spacer", "hub"],points:["Save As Mesh (STL, mm, High), and when to send STEP instead", "Slice in Bambu Studio for the P2S with a PETG profile", "Keep PETG dry", "Orientation, supports, and checking the layer preview", "Watch the first layer", "Remove the part, clean the supports and check sizes with calipers"]}
+  ]]
  ],
  // More places to practice (these are not graded here)
  practiceLinks:[
@@ -518,7 +639,7 @@ const SITE={
   ["Onshape Learning Center","Free courses with short videos and exercises.","https://learn.onshape.com/"],
   ["Game Manual 0","A student-written guide to FTC robot design.","https://gm0.org/en/latest/"]
  ],
- // Put files in a folder called "cad" and set file, e.g. file:"cad/servo-mount.step"
+ // Past robots. Upload the file next to this one and set file, e.g. file:"robot-1.step"
  cad:[
   {name:"Servo mount",note:"Reusable part",file:""},
   {name:"Motor plate",note:"Reusable part",file:""},

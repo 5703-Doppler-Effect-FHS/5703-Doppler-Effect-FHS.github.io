@@ -96,7 +96,9 @@ for(const [k,[v,f]] of Object.entries(D.meshes)){
   g.setIndex(new THREE.BufferAttribute(new Uint16Array(bytes(f)),1));
   G[k]=toCreasedNormals(g,0.6);
 }
-const mesh=(k,m,parent)=>{const o=new THREE.Mesh(G[k],m);parent.add(o);return o};
+const NAME={encoder:'Encoder cap',can:'HD Hex motor',plate:'Motor plate',ring:'Ring gear, 55 teeth (stays still)',cover1:'Cartridge cover',cover2:'Cartridge cover',out_body:'Output stage',out_cap:'Output cap',out_hub:'Output, this turns your part'};
+const nameOf=k=>NAME[k]||(/^sun/.test(k)?'Sun gear, '+({3:29,4:21,5:13})[k.slice(3)]+' teeth':/^planet/.test(k)?'Planet gear, '+({3:13,4:17,5:21})[k.slice(6)]+' teeth':/^carrier/.test(k)?'Carrier, this drives the next stage':'');
+const mesh=(k,m,parent)=>{const o=new THREE.Mesh(G[k],m);o.userData.n=nameOf(k);parent.add(o);return o};
 function gearGeo(N,x0,x1,bore){ // involute spur gear, axis X (used for the 3:1 parts REV's CAD here did not include)
   const m=0.55,rp=m*N/2,rb=rp*Math.cos(Math.PI/9),ra=rp+m*.95,rf=rp-m*1.2;
   const inv=r=>{if(r<=rb)return 0;const a=Math.acos(rb/r);return Math.tan(a)-a};
@@ -121,12 +123,12 @@ function makeStage(g){
   o.arms=new THREE.Group();o.arms.position.x=13.6;root.add(o.arms);
   for(let j=0;j<4;j++){
     o.planets.push(mesh('planet'+g,M.planet,root));
-    const p=new THREE.Mesh(pinGeo,M.steel);root.add(p);o.pins.push(p);
+    const p=new THREE.Mesh(pinGeo,M.steel);p.userData.n='Planet pin';root.add(p);o.pins.push(p);
     const a=j*Math.PI/2,arm=new THREE.Mesh(new THREE.BoxGeometry(1,s.rc,1.1),armMat);
     arm.position.set(0,Math.cos(a)*s.rc/2,Math.sin(a)*s.rc/2);arm.rotation.x=a;o.arms.add(arm);
     const boss=new THREE.Mesh(cylX(1.9,1.3),armMat);boss.position.set(0,Math.cos(a)*s.rc,Math.sin(a)*s.rc);o.arms.add(boss);
   }
-  o.arms.add(new THREE.Mesh(cylX(1.6,1.3),armMat));
+  o.arms.add(new THREE.Mesh(cylX(1.6,1.3),armMat));o.arms.children.forEach(m=>m.userData.n='Carrier, this drives the next stage');
   o.m1=new THREE.Mesh(markGeo,markS);o.m2=new THREE.Mesh(markGeo,markC);o.m2.scale.setScalar(1.3);root.add(o.m1,o.m2);
   return o;
 }
@@ -152,7 +154,7 @@ let stack=[],view_='cut';
 const opts='<option value="0">none</option><option value="5">5:1</option><option value="4">4:1</option><option value="3">3:1</option>';
 ['c0','c1','c2'].forEach((id,i)=>{$(id).innerHTML=opts;$(id).value=[5,4,0][i];$(id).onchange=rebuild});
 function rebuild(){
-  stack.forEach(o=>world.remove(o.root));
+  if(stack.length)lightUp(null);stack.forEach(o=>world.remove(o.root));
   const gs=['c0','c1','c2'].map(id=>+$(id).value).filter(Boolean);
   stack=gs.map(g=>{const o=makeStage(g);world.add(o.root);return o});
   const cur=Math.min(+$('stage').value||0,Math.max(stack.length-1,0));
@@ -193,6 +195,19 @@ $('views').onclick=e=>{const b=e.target.closest('button');if(!b)return;view_=b.d
 $('stage').onchange=()=>{view_='face';[...$('views').children].forEach(c=>c.setAttribute('aria-pressed',c.dataset.v==='face'));layout();frame()};
 $('explode').oninput=()=>{layout()};$('explode').onchange=frame;
 let turns=0,last=performance.now();
+// click a part: its name shows on the part
+const ray=new THREE.Raycaster(),mp=new THREE.Vector2(),tv=new THREE.Vector3();let picked=null,pdx=0,pdy=0;
+if(getComputedStyle(view).position==='static')view.style.position='relative';
+const tag=document.createElement('div'),lead=document.createElement('div'),dot=document.createElement('div'),tp=new THREE.Vector3();
+tag.style.cssText='position:absolute;left:0;top:0;z-index:5;pointer-events:none;padding:8px 13px;border-radius:6px;background:#111a26;border:2px solid #4d94ff;color:#fff;font:700 16px/1.3 system-ui,sans-serif;box-shadow:0 3px 14px #0006;max-width:70%;width:max-content;box-sizing:border-box';
+lead.style.cssText='position:absolute;left:0;top:0;height:3px;background:#1f7aff;transform-origin:0 50%;z-index:4;pointer-events:none';
+dot.style.cssText='position:absolute;left:-8px;top:-8px;width:10px;height:10px;border-radius:50%;background:#fff;border:3px solid #1f7aff;z-index:4;pointer-events:none';
+tag.hidden=lead.hidden=dot.hidden=true;view.append(lead,dot,tag);
+const lightUp=o=>{if(picked&&picked.userData.keep){picked.material.dispose();picked.material=picked.userData.keep;picked.userData.keep=null}picked=o;tag.hidden=lead.hidden=dot.hidden=!o;if(!o)return;tag.textContent=o.userData.n;o.userData.keep=o.material;o.material=o.material.clone();o.material.emissive.set('#2f7fff');o.material.emissiveIntensity=.45};
+const shownAll=o=>{for(;o;o=o.parent)if(!o.visible)return false;return true};
+function placeName(){if(!picked)return;if(!shownAll(picked)||!picked.parent){lightUp(null);return}tp.copy(tv);picked.localToWorld(tp).project(cam);const W=view.clientWidth,H=view.clientHeight,x=(tp.x+1)/2*W,y=(1-tp.y)/2*H;const w=tag.offsetWidth,h=tag.offsetHeight,right=x+60+w<W-8?true:x-60-w>8?false:x<W/2,l=Math.max(8,Math.min(W-w-8,right?x+60:x-60-w));let t=y-56-h;if(t<8)t=y+56;t=Math.max(8,Math.min(H-h-8,t));const ex=Math.max(l,Math.min(l+w,x))-x,ey=Math.max(t,Math.min(t+h,y))-y,ox=view.clientLeft*0+ren.domElement.offsetLeft,oy=ren.domElement.offsetTop;tag.style.transform=`translate(${l+ox}px,${t+oy}px)`;dot.style.transform=`translate(${x+ox}px,${y+oy}px)`;lead.style.width=Math.hypot(ex,ey)+'px';lead.style.transform=`translate(${x+ox}px,${y+oy-1.5}px) rotate(${Math.atan2(ey,ex)}rad)`}
+ren.domElement.addEventListener('pointerdown',e=>{pdx=e.clientX;pdy=e.clientY});
+ren.domElement.addEventListener('pointerup',e=>{if(Math.hypot(e.clientX-pdx,e.clientY-pdy)>6)return;const r=ren.domElement.getBoundingClientRect();mp.set((e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2);ray.setFromCamera(mp,cam);const h=ray.intersectObject(world,true).find(q=>q.object.userData.n&&shownAll(q.object));lightUp(null);if(h){tv.copy(h.point);h.object.worldToLocal(tv);lightUp(h.object)}});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches)$('speed').value=0;
 function tick(t){
   const dt=Math.min((t-last)/1000,.05);last=t;
@@ -201,7 +216,7 @@ function tick(t){
   for(const o of stack)a=poseStage(o,a);
   hub.rotation.x=a;
   $('mt').textContent=turns.toFixed(1);$('ot').textContent=(a/2/Math.PI).toFixed(1);
-  ctl.update();ren.render(scene,cam);requestAnimationFrame(tick);
+  ctl.update();ren.render(scene,cam);placeName();requestAnimationFrame(tick);
 }
 new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();frame()}).observe(view);
 rebuild();frame();requestAnimationFrame(tick);

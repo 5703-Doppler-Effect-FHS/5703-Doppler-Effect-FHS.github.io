@@ -1,0 +1,40 @@
+Collect everyone's scores in one place (about 10 minutes, free)
+
+Without this, each computer only knows about the people who signed in on it.
+A mentor or coach should do these steps with a Google account the team keeps.
+
+1. Go to sheets.google.com and make a new blank sheet. Name it "Team scores".
+2. In the menu, pick Extensions, then Apps Script.
+3. Delete what is there. Paste in everything from scores-script.txt.
+4. Near the top, change TEAM_CODE and COACH_CODE to your own words.
+   Make them different. Give members the team code. Keep the coach code to coaches.
+5. Press Save.
+6. Press Deploy, then New deployment. Click the gear and pick Web app.
+   Execute as: Me
+   Who has access: Anyone
+7. Press Deploy and allow it when Google asks. It asks for Sheets and Drive.
+   Drive is where the design challenge files go. Copy the Web app URL.
+   It ends in /exec.
+8. Open settings.js and put the link between the quotes:
+   const SETTINGS={ scoresLink:"https://script.google.com/.../exec", season:"2026-27" };
+9. Upload settings.js to GitHub with your other files.
+
+Check it
+1. Open the website and join with a test name, like Test A.
+2. Take one pretest.
+3. Open Team stats, type the coach code, and look for Test A.
+4. To remove the test name, delete its rows in the Members and Scores tabs.
+
+Good to know
+- People who joined before you connected the sheet need to join again with the team code.
+  Join on the same computer as before and the old scores come along.
+- The sheet stores names, scores, survey answers, and a scrambled copy of each PIN. No emails.
+- Lesson reviews go to a Reviews tab with no name, only the date. Until the sheet is
+  connected, reviews stay on the computer where they were written.
+- Ask your school or coach before collecting students' scores.
+- Design challenge files go to a private Drive folder named "Design challenge files".
+  The Designs tab lists them. To remove someone's design, delete its row and its file.
+- Already connected an older script? Paste in the new one, put your two codes back,
+  then Deploy, Manage deployments, Edit, New version. Allow Drive when it asks.
+  If it never asks, press Run once with "folder" picked at the top.
+- If you change the script later: Deploy, Manage deployments, Edit, New version.

@@ -1,0 +1,208 @@
+// Team scores for the training website. Paste all of this into Apps Script in a Google Sheet.
+// Steps are in SETUP-SCORES.txt.
+
+// 1) Change both codes before you deploy.
+const TEAM_CODE = "change-me";    // members type this once, when they join
+const COACH_CODE = "change-me-too"; // coaches type this to see everyone's stats
+
+const KINDS = ["pre","post","ftcquiz","awardquiz","cad","check","cards","pairs","order","lab","skill","review","fix"];
+
+function doPost(e) {
+  let out;
+  const lock = LockService.getScriptLock();
+  try {
+    lock.waitLock(20000);
+    const b = JSON.parse(e.postData.contents);
+    const run = {join: join, signin: signin, sync: sync, team: team, totals: totals, review: review, gallery: gallery, upload: upload, file: file, unshare: unshare}[b.a];
+    if (!run || !Object.prototype.hasOwnProperty.call({join:1,signin:1,sync:1,team:1,totals:1,review:1,gallery:1,upload:1,file:1,unshare:1}, b.a)) fail("Unknown request.");
+    out = run(b);
+    out.ok = true;
+  } catch (x) {
+    out = {ok: false, error: x.said ? x.message : "The team sheet had a problem. Try again."};
+    if (!x.said) console.error(x);
+  } finally {
+    lock.releaseLock();
+  }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+function fail(msg) { const e = new Error(msg); e.said = 1; throw e; }
+
+function tab(name, head) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  let s = ss.getSheetByName(name);
+  if (!s) {
+    s = ss.insertSheet(name);
+    s.getRange(1, 1, s.getMaxRows(), head.length).setNumberFormat("@"); // keep everything as text
+    s.appendRow(head);
+    s.setFrozenRows(1);
+  }
+  return s;
+}
+const members = () => tab("Members", ["id","name","joined","salt","pinHash","token","wrong","lockedUntil","data"]);
+const scores = () => tab("Scores", ["time","id","name","type","what","score"]);
+const reviewTab = () => tab("Reviews", ["id","date","lesson","stars","why","improve"]);
+function body(s) { const n = s.getLastRow() - 1; return n > 0 ? s.getRange(2, 1, n, s.getLastColumn()).getValues() : []; }
+
+function hex(text) {
+  return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, text, Utilities.Charset.UTF_8)
+    .map(b => ((b + 256) % 256).toString(16).padStart(2, "0")).join("");
+}
+function find(id) {
+  const rows = body(members());
+  for (let i = 0; i < rows.length; i++) if (rows[i][0] === id) return {row: i + 2, v: rows[i]};
+  return null;
+}
+function idOf(name) { return String(name).toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, " ").trim().replace(/ /g, "_"); }
+
+// stop people from guessing codes: 20 wrong tries locks that code for 15 minutes
+function checkCode(given, real, label) {
+  if (real.indexOf("change-me") === 0) fail("The coach still needs to set the codes in the script.");
+  const cache = CacheService.getScriptCache(), key = "wrong-" + label, n = Number(cache.get(key) || 0);
+  if (n >= 20) fail("Too many wrong codes. Wait 15 minutes.");
+  if (String(given) !== real) { cache.put(key, String(n + 1), 900); fail("That " + label + " code is not right."); }
+}
+
+function join(b) {
+  checkCode(b.code, TEAM_CODE, "team");
+  const name = String(b.name || "").replace(/[^\p{L}\p{N} .'-]/gu, "").replace(/\s+/g, " ").trim().slice(0, 30);
+  if (name.length < 2 || !/^[\p{L}\p{N}]/u.test(name)) fail("Type your first name and last initial, like Sam R.");
+  if (!/^\d{4,8}$/.test(String(b.pin))) fail("Pick a PIN with 4 to 8 numbers.");
+  const id = idOf(name);
+  if (!id) fail("Please use letters in your name.");
+  if (find(id)) fail("That name is taken. Sign in instead, or add another letter.");
+  const salt = Utilities.getUuid(), token = Utilities.getUuid();
+  members().appendRow([id, name, new Date().toISOString(), salt, hex(salt + b.pin), token, "0", "0", "{}"]);
+  return {id: id, name: name, token: token};
+}
+
+function signin(b) {
+  const m = find(idOf(b.name || ""));
+  if (!m) fail("That name and PIN do not match.");
+  const v = m.v, sheet = members(), now = Date.now();
+  if (Number(v[7]) > now) fail("Too many wrong tries. Wait 15 minutes.");
+  if (hex(v[3] + b.pin) !== v[4]) {
+    const wrong = Number(v[6]) + 1;
+    sheet.getRange(m.row, 7, 1, 2).setValues([[wrong >= 5 ? "0" : String(wrong), wrong >= 5 ? String(now + 900000) : "0"]]);
+    fail("That name and PIN do not match.");
+  }
+  sheet.getRange(m.row, 7, 1, 2).setValues([["0", "0"]]);
+  let data = {};
+  try { data = JSON.parse(v[8] || "{}"); } catch (x) {}
+  data.log = body(scores()).filter(r => r[1] === v[0]).slice(-600)
+    .map(r => ({t: r[0], k: r[3], i: r[4], s: Number(r[5])}));
+  return {id: v[0], name: v[1], token: v[5], data: data};
+}
+
+function sync(b) {
+  const m = find(String(b.id));
+  if (!m || m.v[5] !== b.token) fail("Please sign out and sign in again.");
+  const sheet = scores(), seen = {};
+  body(sheet).forEach(r => { if (r[1] === m.v[0]) seen[r[0] + "|" + r[3] + "|" + r[4]] = 1; });
+  const add = [];
+  (Array.isArray(b.rows) ? b.rows : []).slice(0, 600).forEach(r => {
+    if (!r || KINDS.indexOf(r.k) < 0 || !/^[A-Za-z0-9_-]{1,40}$/.test(r.i) || !/^\d{4}-\d\d-\d\dT[\d:.]+Z$/.test(r.t)) return;
+    const s = Math.round(Number(r.s));
+    if (!(s >= 0 && s <= 100)) return;
+    const key = r.t + "|" + r.k + "|" + r.i;
+    if (seen[key]) return; // the same result sent twice is only counted once
+    seen[key] = 1;
+    add.push([r.t, m.v[0], m.v[1], r.k, r.i, String(s)]);
+  });
+  if (add.length) sheet.getRange(sheet.getLastRow() + 1, 1, add.length, 6).setNumberFormat("@").setValues(add);
+  if (b.data && typeof b.data === "object") {
+    const d = Object.assign({}, b.data);
+    delete d.log; delete d.queue; // scores are kept in the Scores tab
+    const text = JSON.stringify(d);
+    if (text.length < 45000) members().getRange(m.row, 9).setValue(text);
+  }
+  return {};
+}
+
+// lesson reviews have no name. Anyone on the site can send one, so there is a limit per hour.
+function review(b) {
+  const cache = CacheService.getScriptCache(), n = Number(cache.get("reviews") || 0);
+  if (n >= 300) fail("Too many reviews right now. Try again later.");
+  const stars = Number(b.stars), lesson = String(b.lesson || ""), rid = String(b.rid || "");
+  // a leading = + - @ would be read as a formula by the sheet
+  const clean = x => String(x || "").slice(0, 600).replace(/^([=+\-@])/, "'$1");
+  if (!/^[a-z0-9]{1,12}-\d{1,2}$/.test(lesson) || !/^[a-z0-9]{1,12}$/.test(rid) || !(stars >= 0.5 && stars <= 5 && stars * 2 % 1 === 0)) fail("That review could not be read.");
+  if (!clean(b.why).trim() || !clean(b.better).trim()) fail("That review could not be read.");
+  const s = reviewTab();
+  if (body(s).some(r => r[0] === rid)) return {};
+  const date = Utilities.formatDate(new Date(), "UTC", "yyyy-MM-dd");
+  s.getRange(s.getLastRow() + 1, 1, 1, 6).setNumberFormat("@").setValues([[rid, date, lesson, String(stars), clean(b.why), clean(b.better)]]);
+  cache.put("reviews", String(n + 1), 3600);
+  return {};
+}
+const allReviews = () => body(reviewTab()).map(r => ({t: r[1], lesson: r[2], stars: Number(r[3]), why: r[4], better: r[5]}));
+function profileOf(text) { try { return JSON.parse(text || "{}").profile || null; } catch (x) { return null; } }
+
+const allRows = () => body(scores()).map(r => ({m: r[1], t: r[0], k: r[3], i: r[4], s: Number(r[5])}));
+
+function team(b) {
+  checkCode(b.code, COACH_CODE, "coach");
+  return {members: body(members()).map(v => ({id: v[0], name: v[1], joined: v[2], profile: profileOf(v[8])})), rows: allRows(), reviews: allReviews()};
+}
+
+// numbers for the home page. No names.
+function totals() {
+  const rows = allRows().filter(r => r.k === "pre" || r.k === "post").sort((a, b) => a.t < b.t ? -1 : 1), pair = {};
+  rows.forEach(r => {
+    const x = pair[r.m + "|" + r.i] = pair[r.m + "|" + r.i] || {a: null, b: null};
+    if (r.k === "pre") { if (x.a === null && x.b === null) x.a = r.s; } else if (x.b === null) x.b = r.s;
+  });
+  const done = Object.keys(pair).map(k => pair[k]).filter(x => x.a !== null && x.b !== null);
+  const avg = k => done.length ? done.reduce((n, x) => n + x[k], 0) / done.length : null;
+  return {members: body(members()).length, tests: rows.length, before: avg("a"), after: avg("b")};
+}
+
+// ---------- design challenges: shared 3D files ----------
+// The files are kept in a private Google Drive folder, "Design challenge files". Only signed in members can load them.
+const designs = () => tab("Designs", ["uid","time","id","name","challenge","title","note","picture","file"]);
+function me(b) {
+  const m = find(String(b.id));
+  if (!m || m.v[5] !== b.token) fail("Please sign out and sign in again.");
+  return m.v;
+}
+function folder() {
+  const p = PropertiesService.getScriptProperties(), id = p.getProperty("folder");
+  if (id) { try { const f = DriveApp.getFolderById(id); if (!f.isTrashed()) return f; } catch (x) {} }
+  const f = DriveApp.createFolder("Design challenge files");
+  p.setProperty("folder", f.getId());
+  return f;
+}
+function gallery(b) {
+  const id = me(b)[0], ch = String(b.ch || "");
+  return {items: body(designs()).filter(r => r[0] && (!ch || r[4] === ch)).slice(ch ? -120 : -6).reverse()
+    .map(r => ({uid: r[0], t: r[1], name: r[3], ch: r[4], title: r[5], note: r[6], pic: r[7], mine: r[2] === id}))};
+}
+function upload(b) {
+  const v = me(b), s = designs(), rows = body(s), uid = String(b.uid || "");
+  const clean = (x, n) => String(x || "").trim().slice(0, n).replace(/^([=+\-@])/, "'$1");
+  const title = clean(b.title, 60), note = clean(b.note, 600), pic = String(b.pic || "");
+  if (!/^[a-z0-9]{8,30}$/.test(uid) || !/^[a-z]{2,12}$/.test(String(b.ch)) || !title || !note) fail("Please add a name and say how it works.");
+  if (rows.some(r => r[0] === uid)) return {};
+  if (rows.filter(r => r[2] === v[0]).length >= 40) fail("You have shared 40 designs. Remove an old one first.");
+  if (!b.data || b.data.length > 14000000) fail("That file is too big. Export it again with Medium or Low refinement.");
+  const f = folder().createFile(Utilities.newBlob(Utilities.base64Decode(b.data), "application/gzip", b.ch + "-" + uid + ".stl.gz"));
+  s.getRange(s.getLastRow() + 1, 1, 1, 9).setNumberFormat("@").setValues([[uid, new Date().toISOString(), v[0], v[1], b.ch, title, note,
+    /^data:image\/(png|jpeg|webp);base64,[A-Za-z0-9+\/=]+$/.test(pic) && pic.length < 45000 ? pic : "", f.getId()]]);
+  return {};
+}
+function design(uid) {
+  const rows = body(designs());
+  for (let i = 0; i < rows.length; i++) if (rows[i][0] && rows[i][0] === String(uid)) return {row: i + 2, v: rows[i]};
+  fail("That design is not there anymore.");
+}
+function file(b) {
+  me(b);
+  return {data: Utilities.base64Encode(DriveApp.getFileById(design(b.uid).v[8]).getBlob().getBytes())};
+}
+function unshare(b) {
+  const v = me(b), d = design(b.uid);
+  if (d.v[2] !== v[0]) fail("You can only remove your own designs.");
+  DriveApp.getFileById(d.v[8]).setTrashed(true);
+  designs().deleteRow(d.row);
+  return {};
+}

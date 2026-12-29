@@ -2,7 +2,7 @@
 const SETTINGS={
  // Paste the web app link from your Google Sheet here (see SETUP-SCORES.txt).
  // While this is empty, sign in still works, but scores stay on each computer.
- scoresLink:"",
+ scoresLink:"https://script.google.com/macros/s/AKfycbx5OLkL2T506nPaL-K70c4kJfCmSgeDPQtX_5Eop-3g_jbbbyHVMk69yV6a37CJiju1VQ/exec",
  season:"2026-27"
 };
 

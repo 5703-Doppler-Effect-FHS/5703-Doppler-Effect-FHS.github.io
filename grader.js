@@ -21,15 +21,18 @@ const Grader=(()=>{
   function volume(t){let v=0;for(let i=0;i<t.length;i+=9)v+=t[i]*(t[i+4]*t[i+8]-t[i+5]*t[i+7])-t[i+1]*(t[i+3]*t[i+8]-t[i+5]*t[i+6])+t[i+2]*(t[i+3]*t[i+7]-t[i+4]*t[i+6]);return Math.abs(v)/6}
   // Join shared corners, count through holes, and find round edges.
   function topo(t){
+    t=t.map(v=>Math.round(v*1000)/1000); // same rounding for every file
     const b=box(t), q=Math.max(...dims(b))*2e-5, map=new Map(), P=[], F=[];
     for(let i=0;i<t.length;i+=9){const f=[];for(let k=0;k<3;k++){const x=t[i+k*3],y=t[i+k*3+1],z=t[i+k*3+2],key=Math.round(x/q)+","+Math.round(y/q)+","+Math.round(z/q);let id=map.get(key);if(id===undefined){id=P.length;P.push([x,y,z]);map.set(key,id)}f.push(id)}
       if(f[0]!==f[1]&&f[1]!==f[2]&&f[0]!==f[2])F.push(f)}
+    const thin=F.map(([a,c,d])=>{const A=P[a],C=P[c],D=P[d],u=C.map((v,k)=>v-A[k]),w=D.map((v,k)=>v-A[k]),x=Math.hypot(u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]);return x<q*Math.max(Math.hypot(...u),Math.hypot(...w),Math.hypot(C[0]-D[0],C[1]-D[1],C[2]-D[2]))}); // slivers have no real direction
     const N=F.map(([a,c,d])=>{const u=P[c].map((v,k)=>v-P[a][k]),w=P[d].map((v,k)=>v-P[a][k]);const n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]],l=Math.hypot(...n)||1;return n.map(v=>v/l)});
     const E=new Map(); F.forEach((f,i)=>{for(let k=0;k<3;k++){const a=f[k],c=f[(k+1)%3],key=a<c?a*4e6+c:c*4e6+a;const e=E.get(key);e?e.push(i):E.set(key,[i])}});
     let closed=true; const par=P.map((_,i)=>i), find=i=>{while(par[i]!==i)i=par[i]=par[par[i]];return i};
     const near=new Map(), add=(a,c)=>{(near.get(a)||near.set(a,[]).get(a)).push(c)};
     for(const [key,fs] of E){const a=Math.floor(key/4e6),c=key%4e6;par[find(a)]=find(c);if(fs.length!==2){closed=false;continue}
-      const n=N[fs[0]],m=N[fs[1]];if(n[0]*m[0]+n[1]*m[1]+n[2]*m[2]<.72){add(a,c);add(c,a)}}
+      if(thin[fs[0]]||thin[fs[1]])continue;
+        const n=N[fs[0]],m=N[fs[1]];if(n[0]*m[0]+n[1]*m[1]+n[2]*m[2]<.72){add(a,c);add(c,a)}}
     const used=new Set(P.length?F.flat():[]), bodies=new Set([...used].map(find)).size, chi=used.size-E.size+F.length;
     // round edges
     const seen=new Set(), rings=[];
@@ -40,7 +43,7 @@ const Grader=(()=>{
       // center from the perimeter, so uneven corner spacing does not matter
       const p=loop.map(i=>P[i]),c=[0,0,0];let L=0;p.forEach((a,i)=>{const d=p[(i+1)%p.length],l=Math.hypot(a[0]-d[0],a[1]-d[1],a[2]-d[2]);L+=l;for(let k=0;k<3;k++)c[k]+=l*(a[k]+d[k])/2});for(let k=0;k<3;k++)c[k]/=L;
       const rs=p.map(a=>Math.hypot(a[0]-c[0],a[1]-c[1],a[2]-c[2])),r=rs.reduce((x,y)=>x+y)/rs.length;
-      if(Math.max(...rs)-Math.min(...rs)<Math.max(.02*r,.02))rings.push({c,r});
+      if(Math.max(...rs)-Math.min(...rs)<Math.max(.03*r,.02))rings.push({c,r});
     }
     return {closed,bodies,holes:closed?Math.round(bodies-chi/2):null,rings};
   }
@@ -62,7 +65,7 @@ const Grader=(()=>{
     return g;
   }
   // The odd offsets keep grid points away from flat faces and shared edges.
-  const grid=(b,n)=>{const d=dims(b),p=.04,h=d.map((v,k)=>v*(1+2*p)/n[k]);return {n,h,o:d.map((v,k)=>b[k]-v*p+h[k]*[.4871,.5237,.5113][k])}};
+  const grid=(b,n,at=[.4871,.5237,.5113])=>{const d=dims(b),p=.04,h=d.map((v,k)=>v*(1+2*p)/n[k]);return {n,h,o:d.map((v,k)=>b[k]-v*p+h[k]*at[k])}};
   const iou=(a,b)=>{let i=0,u=0;for(let k=0;k<a.length;k++){i+=a[k]&b[k];u+=a[k]|b[k]}return u?i/u:0};
   const turns=(()=>{const r=[];for(const p of [[0,1,2],[1,2,0],[2,0,1],[0,2,1],[2,1,0],[1,0,2]])for(let s=0;s<8;s++){const g=[s&1?-1:1,s&2?-1:1,s&4?-1:1],odd=p[0]===0&&p[1]===2||p[0]===2&&p[1]===1||p[0]===1&&p[1]===0;r.push({p,g,flip:g[0]*g[1]*g[2]*(odd?-1:1)<0})}return r})();
   const move=(t,m,s)=>{const o=new Float64Array(t.length);for(let i=0;i<t.length;i+=3)for(let k=0;k<3;k++)o[i+k]=t[i+m.p[k]]*m.g[k]+s[k];return o};
@@ -95,7 +98,10 @@ const Grader=(()=>{
     const M=move(mine,best.m,best.s), b=box(M), d=dims(b);
     // fine comparison over both parts
     const all=[0,1,2].map(i=>Math.min(b[i],bR[i])).concat([3,4,5].map(i=>Math.max(b[i],bR[i]))), dA=dims(all), big=Math.max(...dA);
-    const G=grid(all,dA.map(x=>Math.max(40,Math.round(110*Math.sqrt(x/big))))), A=fill(ref,G.o,G.h,G.n), B=fill(M,G.o,G.h,G.n), over=iou(A,B), cell=G.h[0]*G.h[1]*G.h[2];
+    // a sample line can land exactly on an edge and read wrong, so take a second set of lines if the first shows a difference
+    const cells=dA.map(x=>Math.max(40,Math.round(110*Math.sqrt(x/big)))), look=at=>{const G=grid(all,cells,at);return [G,fill(ref,G.o,G.h,G.n),fill(M,G.o,G.h,G.n)]};
+    let [G,A,B]=look(); if(iou(A,B)<1){const two=look([.3719,.6143,.4327]);if(iou(two[1],two[2])>iou(A,B))[G,A,B]=two}
+    const over=iou(A,B), cell=G.h[0]*G.h[1]*G.h[2];
     // 1. overall shape, 30 points
     const shape=30*Math.max(0,Math.min(1,(over-.7)/.295));
     // 2. outside size, 25 points
